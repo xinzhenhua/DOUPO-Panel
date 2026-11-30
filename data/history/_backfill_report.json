@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T08:35:52.291908+00:00",
+  "generatedAt": "2026-11-30T09:35:49.812297+00:00",
   "series": [
     {
       "key": "capital_rank",
@@ -38,12 +38,12 @@
       "perSeries": {
         "capital_gs_net": {
           "added": 0,
-          "total": 149,
+          "total": 150,
           "conflicts": 0
         },
         "capital_jpm_net": {
           "added": 0,
-          "total": 1098,
+          "total": 1099,
           "conflicts": 0
         },
         "capital_ubs_net": {
@@ -53,12 +53,12 @@
         },
         "capital_zl_net": {
           "added": 0,
-          "total": 1157,
+          "total": 1158,
           "conflicts": 1
         },
         "capital_gt_net": {
           "added": 0,
-          "total": 1151,
+          "total": 1152,
           "conflicts": 1
         }
       },
@@ -80,7 +80,7 @@
       "notes": [
         "estimated=只进了买或卖一边的前20，另一边用第20名顶替(与线上口径一致)，净持仓是下限估计；absent=两边都没进前20，不记0"
       ],
-      "ranAt": "2026-11-30T08:35:52.291908+00:00",
+      "ranAt": "2026-11-30T09:35:49.812297+00:00",
       "fromPreviousRun": false
     }
   ],
@@ -330,8 +330,8 @@
         "p20": 75.16,
         "p25": 81.82,
         "p50": 146.15,
-        "p75": 177.83,
-        "p80": 184.44,
+        "p75": 177.8,
+        "p80": 184.4,
         "p90": 196.31,
         "p95": 204.71
       },
@@ -506,31 +506,31 @@
       "share<0(远月升水)": 1.7
     },
     "meal_stock": {
-      "n": 46,
-      "nTotalInFile": 78,
+      "n": 47,
+      "nTotalInFile": 79,
       "nExcluded": 32,
       "excludedReason": "32个点在2024-01-05之前：Mysteel 2024年1月5日起网页端只发一版动态全样本数据，之前的旧口径不可比",
       "quantiles": {
-        "p5": 35.73,
-        "p10": 46.55,
-        "p20": 55.92,
-        "p25": 62.83,
-        "p50": 94.22,
-        "p75": 110.99,
-        "p80": 116.73,
-        "p90": 127.38,
+        "p5": 36.16,
+        "p10": 47.01,
+        "p20": 56.39,
+        "p25": 63.36,
+        "p50": 94.89,
+        "p75": 111.59,
+        "p80": 116.46,
+        "p90": 126.95,
         "p95": 129.64
       },
       "currentThresholds": {
-        "tight<50": 13.0,
-        "loose>100": 37.0
+        "tight<50": 12.8,
+        "loose>100": 38.3
       },
       "pointsPerYear": {
         "2024": 27,
         "2025": 1,
-        "2026": 18
+        "2026": 19
       },
-      "coverage": "样本不连续：跨1050天应有约151期，实际只有46期(30%)",
+      "coverage": "样本不连续：跨1057天应有约152期，实际只有47期(30%)",
       "spotChecks(独立来源Mysteel英文站周报)": [
         {
           "week": "2026-W05",
@@ -1288,7 +1288,7 @@
             "n": 79,
             "median": 175.8,
             "q1": 167.9,
-            "q3": 186.5
+            "q3": 185.75
           }
         ],
         "monthSufficiency": {
@@ -1403,7 +1403,7 @@
             "2026": {
               "n": 79,
               "skipped": 0,
-              "high": 31.6,
+              "high": 30.4,
               "low": 0.0
             }
           }
@@ -1462,7 +1462,7 @@
         },
         "agreement": {
           "n": 644,
-          "agreeShare": 42.7,
+          "agreeShare": 42.9,
           "opposite": 8
         },
         "thresholdSensitivity": {
@@ -1485,14 +1485,14 @@
               "hi": 80,
               "lo": 20,
               "n": 644,
-              "highShare": 23.8,
+              "highShare": 23.6,
               "lowShare": 23.4
             },
             {
               "hi": 75,
               "lo": 25,
               "n": 644,
-              "highShare": 28.7,
+              "highShare": 28.6,
               "lowShare": 29.8
             }
           ],
@@ -1528,8 +1528,8 @@
           ]
         },
         "autocorr": {
-          "rho": 0.792,
-          "effectiveN": 74.6,
+          "rho": 0.788,
+          "effectiveN": 76.2,
           "n": 644
         },
         "caveats": [
