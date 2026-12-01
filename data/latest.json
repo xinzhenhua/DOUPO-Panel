@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-01T07:07:06.012174+00:00",
+  "generatedAt": "2026-12-01T08:36:46.423376+00:00",
   "cbotPrice": {
     "available": true,
-    "price": 361.3,
-    "change": -3.3,
-    "changePct": -0.91,
+    "price": 360.4,
+    "change": -4.2,
+    "changePct": -1.15,
     "asOf": "2026-12-01T05:00:00+00:00",
     "source": "Yahoo Finance (非官方接口，仅供参考)"
   },
@@ -352,7 +352,7 @@
   },
   "mysteelMealStu": {
     "available": true,
-    "value": 13.62,
+    "value": 14.79,
     "month": "2026-12",
     "monthLabel": "2026年12月",
     "festival": {
@@ -364,28 +364,23 @@
       "name": null,
       "level": null
     },
-    "isForecast": true,
+    "isForecast": false,
     "usedFallbackMonth": false,
     "method": "stated",
     "methodLabel": "文章明示",
     "recordSource": "body",
-    "stockWan": 100.0,
-    "consumptionWan": 734.0,
-    "productionWan": 727.0,
+    "stockWan": null,
+    "consumptionWan": null,
+    "productionWan": null,
     "next": null,
     "trend": null,
-    "weeklyCheck": {
-      "stockWan": 112.18,
-      "stockDate": "2026-11-30",
-      "consumptionWan": 734.0,
-      "value": 15.28
-    },
-    "date": "2026-09-30",
-    "articleAgeDays": 62,
-    "articleTitle": "Mysteel：全国豆粕供需平衡表（2026年9月）",
+    "weeklyCheck": null,
+    "date": "2026-12-01",
+    "articleAgeDays": 0,
+    "articleTitle": "Mysteel：全国豆粕供需平衡表（2026年11月）",
     "bodiesFetched": 1,
     "source": "Mysteel文章(全国豆粕供需平衡表)",
-    "sourceUrl": "https://ncp.mysteel.com/a/26093016/53A7F3F2D720EAF5.html",
+    "sourceUrl": "https://ncp.mysteel.com/a/26120115/3640752E39649E67.html",
     "bodyNotes": [
       "2026-10-30: 正文取到了但没解析出单月记录(可能被截断/格式变了)"
     ],
@@ -394,7 +389,7 @@
       "minPoints": 12,
       "asOf": "2026-12",
       "since": "2024-05",
-      "percentile": 42.1,
+      "percentile": 47.4,
       "min": 5.94,
       "max": 20.95,
       "median": 15.12,
@@ -407,7 +402,7 @@
       "cohort": {
         "label": "平常月",
         "n": 15,
-        "percentile": 40.0,
+        "percentile": 46.7,
         "median": 15.12
       },
       "sparse": null,
@@ -932,14 +927,14 @@
       "available": true,
       "contractMonth": 9,
       "date": "2026-11-30",
-      "datesAligned": true,
+      "datesAligned": false,
       "mealSymbol": "M2709",
       "mealPrice": 2993.0,
       "oilSymbol": "Y2709",
-      "oilPrice": 8125.0,
+      "oilPrice": 8156.0,
       "beanSymbol": "B2709",
-      "beanPrice": 3686.0,
-      "grossMargin": 166.6,
+      "beanPrice": 3700.0,
+      "grossMargin": 158.4,
       "yieldMeal": 0.785,
       "yieldOil": 0.185,
       "source": "DCE豆粕/豆油/豆二盘面价格(新浪财经，经akshare获取)算出的盘面毛利，未扣加工费",
@@ -948,7 +943,7 @@
         "minPoints": 12,
         "asOf": "2026-11-30",
         "since": "2019-04-01",
-        "percentile": 65.9,
+        "percentile": 61.5,
         "min": 22.0,
         "max": 229.4,
         "median": 138.45,
@@ -961,28 +956,33 @@
     "may": {
       "available": true,
       "contractMonth": 5,
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "datesAligned": true,
       "mealSymbol": "M2705",
-      "mealPrice": 2903.0,
+      "mealPrice": 2917.0,
       "oilSymbol": "Y2705",
       "oilPrice": 8347.0,
       "beanSymbol": "B2705",
-      "beanPrice": 3642.0,
-      "grossMargin": 181.1,
+      "beanPrice": 3645.0,
+      "grossMargin": 189.0,
       "yieldMeal": 0.785,
       "yieldOil": 0.185,
       "source": "DCE豆粕/豆油/豆二盘面价格(新浪财经，经akshare获取)算出的盘面毛利，未扣加工费",
       "history": {
         "n": 638,
         "minPoints": 12,
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-01",
         "since": "2018-12-03",
-        "percentile": 83.9,
+        "percentile": 85.3,
         "min": 39.0,
         "max": 238.2,
         "median": 140.85,
-        "seasonal": null,
+        "seasonal": {
+          "month": 12,
+          "n": 176,
+          "percentile": 87.5,
+          "median": 119.95
+        },
         "cohort": null,
         "sparse": null,
         "window": null
@@ -991,33 +991,28 @@
     "jan": {
       "available": true,
       "contractMonth": 1,
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "datesAligned": true,
       "mealSymbol": "M2701",
-      "mealPrice": 3197.0,
+      "mealPrice": 3206.0,
       "oilSymbol": "Y2701",
-      "oilPrice": 8603.0,
+      "oilPrice": 8612.0,
       "beanSymbol": "B2701",
-      "beanPrice": 3909.0,
-      "grossMargin": 192.2,
+      "beanPrice": 3923.0,
+      "grossMargin": 186.9,
       "yieldMeal": 0.785,
       "yieldOil": 0.185,
       "source": "DCE豆粕/豆油/豆二盘面价格(新浪财经，经akshare获取)算出的盘面毛利，未扣加工费",
       "history": {
-        "n": 644,
+        "n": 645,
         "minPoints": 12,
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-01",
         "since": "2019-08-01",
-        "percentile": 86.6,
+        "percentile": 82.9,
         "min": -2.9,
         "max": 264.6,
-        "median": 146.15,
-        "seasonal": {
-          "month": 11,
-          "n": 149,
-          "percentile": 81.2,
-          "median": 147.1
-        },
+        "median": 146.2,
+        "seasonal": null,
         "cohort": null,
         "sparse": null,
         "window": null
@@ -1059,30 +1054,25 @@
     "jan": {
       "available": true,
       "contractMonth": 1,
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "datesAligned": true,
       "nearSymbol": "M2701",
-      "nearPrice": 3197.0,
+      "nearPrice": 3206.0,
       "farSymbol": "M2705",
-      "farPrice": 2903.0,
-      "spread": 294.0,
-      "spreadPct": 9.2,
+      "farPrice": 2917.0,
+      "spread": 289.0,
+      "spreadPct": 9.01,
       "source": "DCE豆粕近远月合约盘面价格(新浪财经，经akshare获取)",
       "history": {
-        "n": 644,
+        "n": 645,
         "minPoints": 12,
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-01",
         "since": "2019-08-01",
-        "percentile": 67.9,
+        "percentile": 67.1,
         "min": -2.27,
         "max": 15.36,
-        "median": 6.84,
-        "seasonal": {
-          "month": 11,
-          "n": 149,
-          "percentile": 70.5,
-          "median": 5.3
-        },
+        "median": 6.85,
+        "seasonal": null,
         "cohort": null,
         "sparse": null,
         "window": null
@@ -1095,30 +1085,30 @@
     "contracts": {
       "sep": {
         "cbotSymbol": "ZSN27.CBT",
-        "zsCents": 1272.5,
+        "zsCents": 1266.0,
         "zsDate": "2026-12-01",
         "zsExact": true,
         "zsNote": "",
         "mealSymbol": "M2709",
         "mealPrice": 2993.0,
-        "oilPrice": 8125.0,
+        "oilPrice": 8156.0,
         "priceDate": "2026-11-30",
         "primary": null,
         "brazil": {
-          "beanPrice": 3686.0,
-          "breakeven": 2971.8,
-          "impliedPremium": 34.2,
+          "beanPrice": 3700.0,
+          "breakeven": 2982.3,
+          "impliedPremium": 45.8,
           "available": true,
-          "zsCents": 1272.5,
+          "zsCents": 1266.0,
           "fx": 6.6525,
           "mealPrice": 2993.0,
-          "oilPrice": 8125.0,
-          "beanCost": 4044.9,
-          "mealCost": 3429.1,
-          "mealCostLow": 3254.3,
-          "mealCostHigh": 3603.8,
-          "gap": -436.1,
-          "gapPct": -12.7,
+          "oilPrice": 8156.0,
+          "beanCost": 4027.1,
+          "mealCost": 3399.0,
+          "mealCostLow": 3224.2,
+          "mealCostHigh": 3573.8,
+          "gap": -406.0,
+          "gapPct": -11.9,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1137,20 +1127,20 @@
           "note": "成本参照，不是回测过的信号：升贴水无历史数据无法回测；盘面低于理论成本不等于会涨(压榨利润可为负、成本也会跟着美豆变)。"
         },
         "us": {
-          "beanPrice": 3686.0,
-          "breakeven": 2971.8,
-          "impliedPremium": -81.4,
+          "beanPrice": 3700.0,
+          "breakeven": 2982.3,
+          "impliedPremium": -70.3,
           "available": true,
-          "zsCents": 1272.5,
+          "zsCents": 1266.0,
           "fx": 6.6525,
           "mealPrice": 2993.0,
-          "oilPrice": 8125.0,
-          "beanCost": 4738.0,
-          "mealCost": 4312.0,
-          "mealCostLow": 4120.2,
-          "mealCostHigh": 4503.8,
-          "gap": -1319.0,
-          "gapPct": -30.6,
+          "oilPrice": 8156.0,
+          "beanCost": 4718.5,
+          "mealCost": 4279.8,
+          "mealCostLow": 4088.0,
+          "mealCostHigh": 4471.5,
+          "gap": -1286.8,
+          "gapPct": -30.1,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1171,30 +1161,30 @@
       },
       "may": {
         "cbotSymbol": "ZSH27.CBT",
-        "zsCents": 1265.5,
+        "zsCents": 1259.0,
         "zsDate": "2026-12-01",
         "zsExact": true,
         "zsNote": "",
         "mealSymbol": "M2705",
-        "mealPrice": 2903.0,
+        "mealPrice": 2917.0,
         "oilPrice": 8347.0,
-        "priceDate": "2026-11-30",
+        "priceDate": "2026-12-01",
         "primary": "brazil",
         "brazil": {
-          "beanPrice": 3642.0,
-          "breakeven": 2863.4,
-          "impliedPremium": 25.2,
+          "beanPrice": 3645.0,
+          "breakeven": 2867.3,
+          "impliedPremium": 32.8,
           "available": true,
-          "zsCents": 1265.5,
+          "zsCents": 1259.0,
           "fx": 6.6525,
-          "mealPrice": 2903.0,
+          "mealPrice": 2917.0,
           "oilPrice": 8347.0,
-          "beanCost": 3899.5,
-          "mealCost": 3191.4,
-          "mealCostLow": 3016.7,
-          "mealCostHigh": 3366.2,
-          "gap": -288.4,
-          "gapPct": -9.0,
+          "beanCost": 3881.6,
+          "mealCost": 3168.7,
+          "mealCostLow": 2993.9,
+          "mealCostHigh": 3343.5,
+          "gap": -251.7,
+          "gapPct": -7.9,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1219,30 +1209,30 @@
       },
       "jan": {
         "cbotSymbol": "ZS=F",
-        "zsCents": 1264.25,
+        "zsCents": 1258.0,
         "zsDate": "2026-12-01",
         "zsExact": false,
         "zsNote": "取不到对应月份的CBOT合约，退回近月连续合约，基准合约可能和升贴水不一致，成本可能有偏差",
         "mealSymbol": "M2701",
-        "mealPrice": 3197.0,
-        "oilPrice": 8603.0,
-        "priceDate": "2026-11-30",
+        "mealPrice": 3206.0,
+        "oilPrice": 8612.0,
+        "priceDate": "2026-12-01",
         "primary": "us",
         "brazil": {
-          "beanPrice": 3909.0,
-          "breakeven": 3143.2,
-          "impliedPremium": 123.7,
+          "beanPrice": 3923.0,
+          "breakeven": 3159.0,
+          "impliedPremium": 135.1,
           "available": true,
-          "zsCents": 1264.25,
+          "zsCents": 1258.0,
           "fx": 6.6525,
-          "mealPrice": 3197.0,
-          "oilPrice": 8603.0,
-          "beanCost": 4228.1,
-          "mealCost": 3549.8,
-          "mealCostLow": 3375.0,
-          "mealCostHigh": 3724.6,
-          "gap": -352.8,
-          "gapPct": -9.9,
+          "mealPrice": 3206.0,
+          "oilPrice": 8612.0,
+          "beanCost": 4211.0,
+          "mealCost": 3525.8,
+          "mealCostLow": 3351.0,
+          "mealCostHigh": 3700.6,
+          "gap": -319.8,
+          "gapPct": -9.1,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1261,20 +1251,20 @@
           "note": "成本参照，不是回测过的信号：升贴水无历史数据无法回测；盘面低于理论成本不等于会涨(压榨利润可为负、成本也会跟着美豆变)。"
         },
         "us": {
-          "beanPrice": 3909.0,
-          "breakeven": 3143.2,
-          "impliedPremium": 0.9,
+          "beanPrice": 3923.0,
+          "breakeven": 3159.0,
+          "impliedPremium": 11.8,
           "available": true,
-          "zsCents": 1264.25,
+          "zsCents": 1258.0,
           "fx": 6.6525,
-          "mealPrice": 3197.0,
-          "oilPrice": 8603.0,
-          "beanCost": 4749.3,
-          "mealCost": 4213.7,
-          "mealCostLow": 4022.0,
-          "mealCostHigh": 4405.5,
-          "gap": -1016.7,
-          "gapPct": -24.1,
+          "mealPrice": 3206.0,
+          "oilPrice": 8612.0,
+          "beanCost": 4730.5,
+          "mealCost": 4187.6,
+          "mealCostLow": 3995.9,
+          "mealCostHigh": 4379.4,
+          "gap": -981.6,
+          "gapPct": -23.4,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -3128,7 +3118,7 @@
   "dceM09Daily": {
     "available": true,
     "symbol": "M2709",
-    "totalBarsReturned": 49,
+    "totalBarsReturned": 50,
     "bars": [
       {
         "date": "2026-09-15",
@@ -3619,6 +3609,16 @@
         "volume": 41959.0,
         "hold": 308306.0,
         "settle": 2990.0
+      },
+      {
+        "date": "2026-12-01",
+        "open": 2993.0,
+        "high": 3019.0,
+        "low": 2987.0,
+        "close": 3013.0,
+        "volume": 53969.0,
+        "hold": 299353.0,
+        "settle": 3005.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有延迟"
@@ -7962,7 +7962,7 @@
   "dceM05Daily": {
     "available": true,
     "symbol": "M2705",
-    "totalBarsReturned": 132,
+    "totalBarsReturned": 133,
     "bars": [
       {
         "date": "2026-05-20",
@@ -9283,6 +9283,16 @@
         "volume": 387645.0,
         "hold": 1207975.0,
         "settle": 2898.0
+      },
+      {
+        "date": "2026-12-01",
+        "open": 2897.0,
+        "high": 2921.0,
+        "low": 2893.0,
+        "close": 2917.0,
+        "volume": 356363.0,
+        "hold": 1223191.0,
+        "settle": 2909.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有延迟"
@@ -13626,7 +13636,7 @@
   "dceM01Daily": {
     "available": true,
     "symbol": "M2701",
-    "totalBarsReturned": 209,
+    "totalBarsReturned": 210,
     "bars": [
       {
         "date": "2026-01-19",
@@ -15717,6 +15727,16 @@
         "volume": 763056.0,
         "hold": 1648033.0,
         "settle": 3190.0
+      },
+      {
+        "date": "2026-12-01",
+        "open": 3185.0,
+        "high": 3221.0,
+        "low": 3185.0,
+        "close": 3206.0,
+        "volume": 738338.0,
+        "hold": 1615867.0,
+        "settle": 3205.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有延迟"
@@ -20060,105 +20080,105 @@
   "dceM09PositionRank": {
     "available": true,
     "symbol": "M2709",
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "tables": {
       "netLong": [
         {
           "rank": 1,
           "name": "国投期货",
-          "value": 27865,
-          "change": 1332,
+          "value": 26623,
+          "change": -1242,
           "isForeign": false
         },
         {
           "rank": 2,
           "name": "大越期货",
-          "value": 21848,
-          "change": 28,
+          "value": 21795,
+          "change": -53,
           "isForeign": false
         },
         {
           "rank": 3,
           "name": "广发期货",
-          "value": 17526,
-          "change": -224,
+          "value": 16177,
+          "change": -1349,
           "isForeign": false
         },
         {
           "rank": 4,
           "name": "盛达期货",
-          "value": 14972,
-          "change": 27,
+          "value": 15021,
+          "change": 49,
           "isForeign": false
         },
         {
           "rank": 5,
-          "name": "摩根大通（代客）",
-          "value": 12411,
-          "change": -1588,
+          "name": "摩根大通",
+          "value": 11780,
+          "change": -631,
           "isForeign": true
         },
         {
           "rank": 6,
           "name": "格林大华",
-          "value": 9235,
-          "change": -541,
+          "value": 8091,
+          "change": -1144,
           "isForeign": false
         },
         {
           "rank": 7,
           "name": "中泰期货",
-          "value": 5076,
-          "change": -351,
+          "value": 4771,
+          "change": -305,
           "isForeign": false
         },
         {
           "rank": 8,
-          "name": "国泰君安",
-          "value": 4725,
-          "change": -2067,
+          "name": "浙商期货",
+          "value": 4649,
+          "change": -58,
           "isForeign": false
         },
         {
           "rank": 9,
-          "name": "浙商期货",
-          "value": 4707,
-          "change": 14,
+          "name": "国泰君安",
+          "value": 3654,
+          "change": -1071,
           "isForeign": false
         },
         {
           "rank": 10,
           "name": "国元期货",
-          "value": 2517,
-          "change": null,
+          "value": 3450,
+          "change": 933,
           "isForeign": false
         },
         {
           "rank": 11,
-          "name": "中州期货",
-          "value": 2463,
-          "change": 122,
+          "name": "中财期货",
+          "value": 2308,
+          "change": -63,
           "isForeign": false
         },
         {
           "rank": 12,
-          "name": "中财期货",
-          "value": 2371,
-          "change": -31,
+          "name": "南华期货",
+          "value": 1636,
+          "change": -55,
           "isForeign": false
         },
         {
           "rank": 13,
-          "name": "南华期货",
-          "value": 1691,
-          "change": 117,
+          "name": "建信期货",
+          "value": 1173,
+          "change": -245,
           "isForeign": false
         },
         {
           "rank": 14,
-          "name": "建信期货",
-          "value": 1418,
-          "change": -227,
+          "name": "中州期货",
+          "value": 1161,
+          "change": -1302,
           "isForeign": false
         }
       ],
@@ -20166,218 +20186,232 @@
         {
           "rank": 1,
           "name": "中粮期货",
-          "value": 88525,
-          "change": 560,
+          "value": 69310,
+          "change": -19215,
           "isForeign": false
         },
         {
           "rank": 2,
           "name": "东证期货",
-          "value": 34439,
-          "change": -596,
+          "value": 33734,
+          "change": -705,
           "isForeign": false
         },
         {
           "rank": 3,
           "name": "高盛期货",
-          "value": 15001,
-          "change": -194,
+          "value": 15435,
+          "change": 434,
           "isForeign": true
         },
         {
           "rank": 4,
           "name": "宏源期货",
-          "value": 7742,
-          "change": -357,
+          "value": 8232,
+          "change": 490,
           "isForeign": false
         },
         {
           "rank": 5,
-          "name": "永安期货",
-          "value": 6451,
-          "change": -260,
+          "name": "中信期货",
+          "value": 7122,
+          "change": 2334,
           "isForeign": false
         },
         {
           "rank": 6,
-          "name": "华泰期货",
-          "value": 4850,
-          "change": 291,
+          "name": "永安期货",
+          "value": 6936,
+          "change": 485,
           "isForeign": false
         },
         {
           "rank": 7,
-          "name": "银河期货",
-          "value": 4846,
-          "change": -1634,
+          "name": "华泰期货",
+          "value": 5671,
+          "change": 821,
           "isForeign": false
         },
         {
           "rank": 8,
-          "name": "中信期货",
-          "value": 4788,
-          "change": 26,
+          "name": "银河期货",
+          "value": 5278,
+          "change": 432,
           "isForeign": false
         },
         {
           "rank": 9,
           "name": "大地期货",
-          "value": 1532,
-          "change": -68,
+          "value": 3443,
+          "change": 1911,
           "isForeign": false
         },
         {
           "rank": 10,
           "name": "五矿期货",
-          "value": 1392,
-          "change": -654,
+          "value": 2312,
+          "change": 920,
           "isForeign": false
         },
         {
           "rank": 11,
           "name": "正信期货",
-          "value": 1091,
-          "change": 26,
+          "value": 2014,
+          "change": 923,
+          "isForeign": false
+        },
+        {
+          "rank": 12,
+          "name": "国信期货",
+          "value": 209,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 13,
+          "name": "先融期货",
+          "value": 45,
+          "change": null,
           "isForeign": false
         }
       ],
       "longUp": [
         {
           "rank": 1,
-          "name": "国元期货",
-          "value": 4276,
-          "change": 3977,
+          "name": "华泰期货",
+          "value": 12369,
+          "change": 2209,
           "isForeign": false
         },
         {
           "rank": 2,
-          "name": "华泰期货",
-          "value": 10160,
-          "change": 1992,
+          "name": "国元期货",
+          "value": 5263,
+          "change": 987,
           "isForeign": false
         },
         {
           "rank": 3,
           "name": "银河期货",
-          "value": 4641,
-          "change": 1743,
+          "value": 4756,
+          "change": 115,
           "isForeign": false
         },
         {
           "rank": 4,
-          "name": "国投期货",
-          "value": 33846,
-          "change": 1303,
+          "name": "盛达期货",
+          "value": 16834,
+          "change": 103,
           "isForeign": false
         },
         {
           "rank": 5,
-          "name": "中州期货",
-          "value": 4260,
-          "change": 122,
+          "name": "大越期货",
+          "value": 23608,
+          "change": 1,
           "isForeign": false
         },
         {
           "rank": 6,
-          "name": "南华期货",
-          "value": 4073,
-          "change": 118,
+          "name": "永安期货",
+          "value": 2722,
+          "change": 1,
           "isForeign": false
         },
         {
           "rank": 7,
-          "name": "大地期货",
-          "value": 4382,
-          "change": 69,
-          "isForeign": false
-        },
-        {
-          "rank": 8,
-          "name": "广发期货",
-          "value": 22122,
-          "change": 40,
-          "isForeign": false
-        },
-        {
-          "rank": 9,
-          "name": "高盛期货",
-          "value": null,
-          "change": null,
-          "isForeign": true
-        },
-        {
-          "rank": 10,
-          "name": "永安期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 11,
-          "name": "招商期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 12,
-          "name": "宝城期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 13,
-          "name": "东吴期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 14,
-          "name": "冠通期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 15,
-          "name": "国联期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 16,
-          "name": "海通期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 17,
           "name": "宏源期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
-          "rank": 18,
+          "rank": 8,
+          "name": "先融期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 9,
+          "name": "物产中大",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 10,
+          "name": "五矿期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 11,
+          "name": "正信期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 12,
           "name": "国信期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
+          "rank": 13,
+          "name": "高盛期货",
+          "value": null,
+          "change": null,
+          "isForeign": true
+        },
+        {
+          "rank": 14,
+          "name": "海通期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 15,
+          "name": "一德期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 16,
+          "name": "招商期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 17,
+          "name": "国海良时",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 18,
+          "name": "冠通期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
           "rank": 19,
-          "name": "紫金天风",
+          "name": "东吴期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
           "rank": 20,
-          "name": "五矿期货",
+          "name": "大地期货",
           "value": null,
           "change": null,
           "isForeign": false
@@ -20386,140 +20420,140 @@
       "longDown": [
         {
           "rank": 1,
-          "name": "国泰君安",
-          "value": 32844,
-          "change": -2153,
+          "name": "国投期货",
+          "value": 32182,
+          "change": -1664,
           "isForeign": false
         },
         {
           "rank": 2,
-          "name": "摩根大通（代客）",
-          "value": 14170,
-          "change": -1617,
-          "isForeign": true
+          "name": "中州期货",
+          "value": 2974,
+          "change": -1286,
+          "isForeign": false
         },
         {
           "rank": 3,
           "name": "格林大华",
-          "value": 10994,
-          "change": -570,
+          "value": 9904,
+          "change": -1090,
           "isForeign": false
         },
         {
           "rank": 4,
-          "name": "中粮期货",
-          "value": 13120,
-          "change": -569,
+          "name": "国泰君安",
+          "value": 32067,
+          "change": -777,
           "isForeign": false
         },
         {
           "rank": 5,
-          "name": "中泰期货",
-          "value": 6835,
-          "change": -380,
-          "isForeign": false
+          "name": "摩根大通",
+          "value": 13593,
+          "change": -577,
+          "isForeign": true
         },
         {
           "rank": 6,
-          "name": "建信期货",
-          "value": 3177,
-          "change": -256,
+          "name": "东证期货",
+          "value": 4471,
+          "change": -566,
           "isForeign": false
         },
         {
           "rank": 7,
-          "name": "东证期货",
-          "value": 5037,
-          "change": -196,
+          "name": "中泰期货",
+          "value": 6584,
+          "change": -251,
           "isForeign": false
         },
         {
           "rank": 8,
-          "name": "中财期货",
-          "value": 4130,
-          "change": -60,
+          "name": "广发期货",
+          "value": 21916,
+          "change": -206,
           "isForeign": false
         },
         {
           "rank": 9,
-          "name": "中信期货",
-          "value": 10290,
-          "change": -48,
+          "name": "建信期货",
+          "value": 2986,
+          "change": -191,
           "isForeign": false
         },
         {
           "rank": 10,
-          "name": "浙商期货",
-          "value": 6466,
-          "change": -15,
+          "name": "中粮期货",
+          "value": 12938,
+          "change": -182,
           "isForeign": false
         },
         {
           "rank": 11,
-          "name": "盛达期货",
-          "value": 16731,
-          "change": -2,
+          "name": "中信期货",
+          "value": 10109,
+          "change": -181,
           "isForeign": false
         },
         {
           "rank": 12,
-          "name": "大越期货",
-          "value": 23607,
-          "change": -1,
+          "name": "中财期货",
+          "value": 4121,
+          "change": -9,
           "isForeign": false
         },
         {
           "rank": 13,
-          "name": "招商期货",
-          "value": null,
-          "change": null,
+          "name": "浙商期货",
+          "value": 6462,
+          "change": -4,
           "isForeign": false
         },
         {
           "rank": 14,
-          "name": "宝城期货",
-          "value": null,
-          "change": null,
+          "name": "南华期货",
+          "value": 4070,
+          "change": -3,
           "isForeign": false
         },
         {
           "rank": 15,
-          "name": "东吴期货",
+          "name": "大地期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
           "rank": 16,
-          "name": "冠通期货",
+          "name": "华闻期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
           "rank": 17,
-          "name": "国联期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 18,
-          "name": "海通期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 19,
           "name": "宏源期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
+          "rank": 18,
+          "name": "先融期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 19,
+          "name": "物产中大",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
           "rank": 20,
-          "name": "国信期货",
+          "name": "五矿期货",
           "value": null,
           "change": null,
           "isForeign": false
@@ -20531,98 +20565,105 @@
   "dceM05PositionRank": {
     "available": true,
     "symbol": "M2705",
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "tables": {
       "netLong": [
         {
           "rank": 1,
           "name": "永安期货",
-          "value": 53001,
-          "change": 5936,
+          "value": 51842,
+          "change": -1159,
           "isForeign": false
         },
         {
           "rank": 2,
           "name": "高盛期货",
-          "value": 37212,
-          "change": 1697,
+          "value": 39504,
+          "change": 2292,
           "isForeign": true
         },
         {
           "rank": 3,
           "name": "国富期货",
-          "value": 31703,
-          "change": 11704,
+          "value": 31689,
+          "change": -14,
           "isForeign": false
         },
         {
           "rank": 4,
           "name": "南华期货",
-          "value": 29686,
-          "change": 4086,
+          "value": 31380,
+          "change": 1694,
           "isForeign": false
         },
         {
           "rank": 5,
           "name": "国泰君安",
-          "value": 28966,
-          "change": 5033,
+          "value": 29621,
+          "change": 655,
           "isForeign": false
         },
         {
           "rank": 6,
           "name": "华泰期货",
-          "value": 28167,
-          "change": -1462,
+          "value": 25805,
+          "change": -2362,
           "isForeign": false
         },
         {
           "rank": 7,
-          "name": "银河期货",
-          "value": 16224,
-          "change": 2273,
+          "name": "东海期货",
+          "value": 14302,
+          "change": -323,
           "isForeign": false
         },
         {
           "rank": 8,
-          "name": "东海期货",
-          "value": 14625,
-          "change": 5125,
+          "name": "宏源期货",
+          "value": 13034,
+          "change": 66,
           "isForeign": false
         },
         {
           "rank": 9,
-          "name": "宏源期货",
-          "value": 12968,
-          "change": 360,
+          "name": "中泰期货",
+          "value": 12963,
+          "change": 133,
           "isForeign": false
         },
         {
           "rank": 10,
-          "name": "中泰期货",
-          "value": 12830,
-          "change": -1386,
+          "name": "银河期货",
+          "value": 9174,
+          "change": -7050,
           "isForeign": false
         },
         {
           "rank": 11,
           "name": "东吴期货",
-          "value": 5904,
-          "change": -1044,
+          "value": 5213,
+          "change": -691,
           "isForeign": false
         },
         {
           "rank": 12,
           "name": "国信期货",
-          "value": 4907,
-          "change": -70,
+          "value": 4264,
+          "change": -643,
           "isForeign": false
         },
         {
           "rank": 13,
-          "name": "方正中期",
-          "value": 4636,
-          "change": null,
+          "name": "广发期货",
+          "value": 3894,
+          "change": 6444,
+          "isForeign": false
+        },
+        {
+          "rank": 14,
+          "name": "中金财富",
+          "value": 2487,
+          "change": 2555,
           "isForeign": false
         }
       ],
@@ -20630,311 +20671,155 @@
         {
           "rank": 1,
           "name": "中粮期货",
-          "value": 173737,
-          "change": 4286,
+          "value": 182622,
+          "change": 8885,
           "isForeign": false
         },
         {
           "rank": 2,
           "name": "一德期货",
-          "value": 93155,
-          "change": -856,
+          "value": 93635,
+          "change": 480,
           "isForeign": false
         },
         {
           "rank": 3,
-          "name": "国投期货",
-          "value": 56010,
-          "change": 5697,
+          "name": "中信期货",
+          "value": 48441,
+          "change": -1439,
           "isForeign": false
         },
         {
           "rank": 4,
-          "name": "中信期货",
-          "value": 49880,
-          "change": 1677,
+          "name": "国投期货",
+          "value": 42596,
+          "change": -13414,
           "isForeign": false
         },
         {
           "rank": 5,
           "name": "五矿期货",
-          "value": 28824,
-          "change": 335,
+          "value": 31493,
+          "change": 2669,
           "isForeign": false
         },
         {
           "rank": 6,
           "name": "海通期货",
-          "value": 24733,
-          "change": 2081,
+          "value": 24926,
+          "change": 193,
           "isForeign": false
         },
         {
           "rank": 7,
           "name": "北京首创",
-          "value": 13997,
-          "change": 528,
+          "value": 14944,
+          "change": 947,
           "isForeign": false
         },
         {
           "rank": 8,
           "name": "中信建投",
-          "value": 9806,
-          "change": 31,
+          "value": 9743,
+          "change": -63,
           "isForeign": false
         },
         {
           "rank": 9,
-          "name": "摩根大通（代客）",
-          "value": 9308,
-          "change": 4077,
+          "name": "摩根大通",
+          "value": 9441,
+          "change": 133,
           "isForeign": true
         },
         {
           "rank": 10,
-          "name": "广发期货",
-          "value": 2550,
-          "change": -2482,
+          "name": "大地期货",
+          "value": 9436,
+          "change": 8840,
           "isForeign": false
         },
         {
           "rank": 11,
           "name": "东证期货",
-          "value": 1340,
-          "change": -276,
+          "value": 8433,
+          "change": 7093,
           "isForeign": false
         },
         {
           "rank": 12,
           "name": "新湖期货",
-          "value": 643,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 13,
-          "name": "大地期货",
-          "value": 596,
-          "change": -346,
-          "isForeign": false
-        },
-        {
-          "rank": 14,
-          "name": "中金财富",
-          "value": 68,
-          "change": -1444,
+          "value": 1972,
+          "change": 1329,
           "isForeign": false
         }
       ],
       "longUp": [
         {
           "rank": 1,
-          "name": "国富期货",
-          "value": 42676,
-          "change": 11485,
-          "isForeign": false
-        },
-        {
-          "rank": 2,
-          "name": "国泰君安",
-          "value": 128193,
-          "change": 9732,
-          "isForeign": false
-        },
-        {
-          "rank": 3,
-          "name": "永安期货",
-          "value": 87341,
-          "change": 7270,
-          "isForeign": false
-        },
-        {
-          "rank": 4,
-          "name": "东海期货",
-          "value": 25598,
-          "change": 4906,
-          "isForeign": false
-        },
-        {
-          "rank": 5,
-          "name": "南华期货",
-          "value": 40659,
-          "change": 3867,
-          "isForeign": false
-        },
-        {
-          "rank": 6,
-          "name": "广发期货",
-          "value": 30488,
-          "change": 2761,
-          "isForeign": false
-        },
-        {
-          "rank": 7,
-          "name": "银河期货",
-          "value": 35617,
-          "change": 2416,
-          "isForeign": false
-        },
-        {
-          "rank": 8,
-          "name": "高盛期货",
-          "value": 48185,
-          "change": 1478,
-          "isForeign": true
-        },
-        {
-          "rank": 9,
-          "name": "中金财富",
-          "value": 17989,
-          "change": 1208,
-          "isForeign": false
-        },
-        {
-          "rank": 10,
-          "name": "一德期货",
-          "value": 17780,
-          "change": 644,
-          "isForeign": false
-        },
-        {
-          "rank": 11,
-          "name": "方正中期",
-          "value": 15609,
-          "change": 642,
-          "isForeign": false
-        },
-        {
-          "rank": 12,
-          "name": "宏源期货",
-          "value": 23941,
-          "change": 141,
-          "isForeign": false
-        },
-        {
-          "rank": 13,
-          "name": "新湖期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 14,
-          "name": "大地期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 15,
-          "name": "中信建投",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 16,
-          "name": "五矿期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 17,
-          "name": "北京首创",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 18,
-          "name": "招商期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 19,
-          "name": "瑞达期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 20,
-          "name": "国元期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        }
-      ],
-      "longDown": [
-        {
-          "rank": 1,
           "name": "国投期货",
-          "value": 33608,
-          "change": -3565,
+          "value": 47761,
+          "change": 14153,
           "isForeign": false
         },
         {
           "rank": 2,
-          "name": "中信期货",
-          "value": 50305,
-          "change": -2564,
+          "name": "广发期货",
+          "value": 34405,
+          "change": 3917,
           "isForeign": false
         },
         {
           "rank": 3,
-          "name": "东吴期货",
-          "value": 16877,
-          "change": -2084,
-          "isForeign": false
+          "name": "高盛期货",
+          "value": 50097,
+          "change": 1912,
+          "isForeign": true
         },
         {
           "rank": 4,
-          "name": "华泰期货",
-          "value": 41033,
-          "change": -1616,
+          "name": "南华期货",
+          "value": 41973,
+          "change": 1314,
           "isForeign": false
         },
         {
           "rank": 5,
-          "name": "中泰期货",
-          "value": 23803,
-          "change": -1605,
+          "name": "中信期货",
+          "value": 51268,
+          "change": 963,
           "isForeign": false
         },
         {
           "rank": 6,
-          "name": "中粮期货",
-          "value": 30619,
-          "change": -1439,
+          "name": "中金财富",
+          "value": 18750,
+          "change": 761,
           "isForeign": false
         },
         {
           "rank": 7,
-          "name": "东证期货",
-          "value": 80476,
-          "change": -640,
+          "name": "一德期货",
+          "value": 17944,
+          "change": 164,
           "isForeign": false
         },
         {
           "rank": 8,
-          "name": "国信期货",
-          "value": 15880,
-          "change": -289,
+          "name": "国泰君安",
+          "value": 128200,
+          "change": 7,
           "isForeign": false
         },
         {
           "rank": 9,
-          "name": "摩根大通（代客）",
+          "name": "海通期货",
           "value": null,
           "change": null,
-          "isForeign": true
+          "isForeign": false
         },
         {
           "rank": 10,
-          "name": "海通期货",
+          "name": "新湖期货",
           "value": null,
           "change": null,
           "isForeign": false
@@ -20948,63 +20833,205 @@
         },
         {
           "rank": 12,
-          "name": "新湖期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 13,
-          "name": "浙商期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 14,
-          "name": "国元期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 15,
-          "name": "瑞达期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 16,
-          "name": "招商期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 17,
           "name": "北京首创",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
+          "rank": 13,
+          "name": "瑞达期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 14,
+          "name": "兴业期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 15,
+          "name": "招商期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 16,
+          "name": "方正中期",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 17,
+          "name": "冠通期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
           "rank": 18,
-          "name": "五矿期货",
+          "name": "国元期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
           "rank": 19,
+          "name": "摩根大通",
+          "value": null,
+          "change": null,
+          "isForeign": true
+        },
+        {
+          "rank": 20,
+          "name": "中信建投",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        }
+      ],
+      "longDown": [
+        {
+          "rank": 1,
+          "name": "中粮期货",
+          "value": 27487,
+          "change": -3132,
+          "isForeign": false
+        },
+        {
+          "rank": 2,
+          "name": "东证期货",
+          "value": 78470,
+          "change": -2006,
+          "isForeign": false
+        },
+        {
+          "rank": 3,
+          "name": "银河期货",
+          "value": 34344,
+          "change": -1273,
+          "isForeign": false
+        },
+        {
+          "rank": 4,
+          "name": "东吴期货",
+          "value": 15806,
+          "change": -1071,
+          "isForeign": false
+        },
+        {
+          "rank": 5,
+          "name": "国信期货",
+          "value": 14857,
+          "change": -1023,
+          "isForeign": false
+        },
+        {
+          "rank": 6,
+          "name": "华泰期货",
+          "value": 40298,
+          "change": -735,
+          "isForeign": false
+        },
+        {
+          "rank": 7,
+          "name": "东海期货",
+          "value": 24895,
+          "change": -703,
+          "isForeign": false
+        },
+        {
+          "rank": 8,
+          "name": "永安期货",
+          "value": 86935,
+          "change": -406,
+          "isForeign": false
+        },
+        {
+          "rank": 9,
+          "name": "国富期货",
+          "value": 42282,
+          "change": -394,
+          "isForeign": false
+        },
+        {
+          "rank": 10,
+          "name": "宏源期货",
+          "value": 23627,
+          "change": -314,
+          "isForeign": false
+        },
+        {
+          "rank": 11,
+          "name": "中泰期货",
+          "value": 23556,
+          "change": -247,
+          "isForeign": false
+        },
+        {
+          "rank": 12,
+          "name": "五矿期货",
+          "value": 14679,
+          "change": -34,
+          "isForeign": false
+        },
+        {
+          "rank": 13,
+          "name": "大地期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 14,
           "name": "中信建投",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
+          "rank": 15,
+          "name": "摩根大通",
+          "value": null,
+          "change": null,
+          "isForeign": true
+        },
+        {
+          "rank": 16,
+          "name": "海通期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 17,
+          "name": "国元期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 18,
+          "name": "冠通期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 19,
+          "name": "方正中期",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
           "rank": 20,
-          "name": "大地期货",
+          "name": "招商期货",
           "value": null,
           "change": null,
           "isForeign": false
@@ -21016,98 +21043,91 @@
   "dceM01PositionRank": {
     "available": true,
     "symbol": "M2701",
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "tables": {
       "netLong": [
         {
           "rank": 1,
           "name": "中信建投",
-          "value": 96438,
-          "change": 5800,
+          "value": 95022,
+          "change": -1416,
           "isForeign": false
         },
         {
           "rank": 2,
           "name": "中信期货",
-          "value": 89965,
-          "change": 5709,
+          "value": 79858,
+          "change": -10107,
           "isForeign": false
         },
         {
           "rank": 3,
-          "name": "一德期货",
-          "value": 52087,
-          "change": -1223,
-          "isForeign": false
-        },
-        {
-          "rank": 4,
           "name": "高盛期货",
-          "value": 51052,
-          "change": 2390,
+          "value": 51355,
+          "change": 303,
           "isForeign": true
         },
         {
+          "rank": 4,
+          "name": "一德期货",
+          "value": 50134,
+          "change": -1953,
+          "isForeign": false
+        },
+        {
           "rank": 5,
-          "name": "中泰期货",
-          "value": 39679,
-          "change": -2336,
+          "name": "新湖期货",
+          "value": 29943,
+          "change": 1152,
           "isForeign": false
         },
         {
           "rank": 6,
-          "name": "新湖期货",
-          "value": 28791,
-          "change": 1077,
+          "name": "中泰期货",
+          "value": 27984,
+          "change": -11695,
           "isForeign": false
         },
         {
           "rank": 7,
           "name": "银河期货",
-          "value": 27062,
-          "change": -1873,
+          "value": 25849,
+          "change": -1213,
           "isForeign": false
         },
         {
           "rank": 8,
           "name": "北京首创",
-          "value": 19663,
-          "change": 829,
+          "value": 19805,
+          "change": 142,
           "isForeign": false
         },
         {
           "rank": 9,
           "name": "海通期货",
-          "value": 9831,
-          "change": -2419,
+          "value": 9588,
+          "change": -243,
           "isForeign": false
         },
         {
           "rank": 10,
           "name": "招商期货",
-          "value": 6749,
-          "change": 1154,
+          "value": 7575,
+          "change": 826,
           "isForeign": false
         },
         {
           "rank": 11,
           "name": "宏源期货",
-          "value": 2755,
-          "change": null,
+          "value": 3879,
+          "change": 1124,
           "isForeign": false
         },
         {
           "rank": 12,
           "name": "建信期货",
-          "value": 2118,
-          "change": -67,
-          "isForeign": false
-        },
-        {
-          "rank": 13,
-          "name": "永安期货",
-          "value": 1231,
-          "change": 1116,
+          "value": 2874,
+          "change": 756,
           "isForeign": false
         }
       ],
@@ -21115,367 +21135,367 @@
         {
           "rank": 1,
           "name": "中粮期货",
-          "value": 99137,
-          "change": 2500,
+          "value": 100401,
+          "change": 1264,
           "isForeign": false
         },
         {
           "rank": 2,
           "name": "东证期货",
-          "value": 79215,
-          "change": 3447,
+          "value": 74542,
+          "change": -4673,
           "isForeign": false
         },
         {
           "rank": 3,
-          "name": "摩根大通（代客）",
-          "value": 71657,
-          "change": -6618,
+          "name": "摩根大通",
+          "value": 69361,
+          "change": -2296,
           "isForeign": true
         },
         {
           "rank": 4,
           "name": "广发期货",
-          "value": 54069,
-          "change": 2523,
+          "value": 56759,
+          "change": 2690,
           "isForeign": false
         },
         {
           "rank": 5,
           "name": "国投期货",
-          "value": 42093,
-          "change": 171,
+          "value": 43179,
+          "change": 1086,
           "isForeign": false
         },
         {
           "rank": 6,
           "name": "国泰君安",
-          "value": 31126,
-          "change": 3326,
+          "value": 42998,
+          "change": 11872,
           "isForeign": false
         },
         {
           "rank": 7,
           "name": "中金财富",
-          "value": 27256,
-          "change": -1932,
+          "value": 24224,
+          "change": -3032,
           "isForeign": false
         },
         {
           "rank": 8,
           "name": "国贸期货",
-          "value": 20975,
-          "change": 373,
+          "value": 20957,
+          "change": -18,
           "isForeign": false
         },
         {
           "rank": 9,
           "name": "南华期货",
-          "value": 20604,
-          "change": 6036,
+          "value": 15179,
+          "change": -5425,
           "isForeign": false
         },
         {
           "rank": 10,
           "name": "华泰期货",
-          "value": 12371,
-          "change": -1853,
+          "value": 10787,
+          "change": -1584,
           "isForeign": false
         },
         {
           "rank": 11,
-          "name": "五矿期货",
-          "value": 3923,
-          "change": 1591,
+          "name": "永安期货",
+          "value": 879,
+          "change": 2110,
           "isForeign": false
         },
         {
           "rank": 12,
-          "name": "大地期货",
-          "value": 1053,
-          "change": 820,
+          "name": "五矿期货",
+          "value": 146,
+          "change": -3777,
           "isForeign": false
         }
       ],
       "longUp": [
         {
           "rank": 1,
-          "name": "国泰君安",
-          "value": 154104,
-          "change": 6859,
+          "name": "五矿期货",
+          "value": 31130,
+          "change": 2266,
           "isForeign": false
         },
         {
           "rank": 2,
-          "name": "中信建投",
-          "value": 110545,
-          "change": 4983,
+          "name": "南华期货",
+          "value": 22710,
+          "change": 913,
           "isForeign": false
         },
         {
           "rank": 3,
-          "name": "中信期货",
-          "value": 182576,
-          "change": 1781,
+          "name": "一德期货",
+          "value": 81981,
+          "change": 503,
           "isForeign": false
         },
         {
           "rank": 4,
-          "name": "东证期货",
-          "value": 118366,
-          "change": 839,
+          "name": "新湖期货",
+          "value": 43290,
+          "change": 392,
           "isForeign": false
         },
         {
           "rank": 5,
-          "name": "招商期货",
-          "value": 20856,
-          "change": 337,
+          "name": "宏源期货",
+          "value": 17226,
+          "change": 364,
           "isForeign": false
         },
         {
           "rank": 6,
-          "name": "永安期货",
-          "value": 83501,
-          "change": 274,
+          "name": "招商期货",
+          "value": 20922,
+          "change": 66,
           "isForeign": false
         },
         {
           "rank": 7,
-          "name": "新湖期货",
-          "value": 42898,
-          "change": 260,
-          "isForeign": false
-        },
-        {
-          "rank": 8,
-          "name": "宏源期货",
-          "value": 16862,
-          "change": 215,
-          "isForeign": false
-        },
-        {
-          "rank": 9,
-          "name": "北京首创",
-          "value": 33770,
-          "change": 12,
-          "isForeign": false
-        },
-        {
-          "rank": 10,
-          "name": "广发期货",
+          "name": "东海期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
-          "rank": 11,
+          "rank": 8,
+          "name": "徽商期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 9,
           "name": "瑞达期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
+          "rank": 10,
+          "name": "中金财富",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 11,
+          "name": "摩根大通",
+          "value": null,
+          "change": null,
+          "isForeign": true
+        },
+        {
           "rank": 12,
-          "name": "兴证期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 13,
-          "name": "国富期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 14,
           "name": "大地期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
-          "rank": 15,
-          "name": "国贸期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 16,
+          "rank": 13,
           "name": "平安期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
-          "rank": 17,
-          "name": "中金财富",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 18,
-          "name": "摩根大通（代客）",
-          "value": null,
-          "change": null,
-          "isForeign": true
-        },
-        {
-          "rank": 19,
-          "name": "国信期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 20,
-          "name": "方正中期",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        }
-      ],
-      "longDown": [
-        {
-          "rank": 1,
-          "name": "银河期货",
-          "value": 66723,
-          "change": -4852,
-          "isForeign": false
-        },
-        {
-          "rank": 2,
-          "name": "中粮期货",
-          "value": 56248,
-          "change": -4852,
-          "isForeign": false
-        },
-        {
-          "rank": 3,
-          "name": "中泰期货",
-          "value": 53786,
-          "change": -3153,
-          "isForeign": false
-        },
-        {
-          "rank": 4,
-          "name": "海通期货",
-          "value": 32264,
-          "change": -3011,
-          "isForeign": false
-        },
-        {
-          "rank": 5,
-          "name": "华泰期货",
-          "value": 27160,
-          "change": -2752,
-          "isForeign": false
-        },
-        {
-          "rank": 6,
-          "name": "国投期货",
-          "value": 84983,
-          "change": -1867,
-          "isForeign": false
-        },
-        {
-          "rank": 7,
-          "name": "高盛期货",
-          "value": 73545,
-          "change": -1268,
-          "isForeign": true
-        },
-        {
-          "rank": 8,
-          "name": "建信期货",
-          "value": 16225,
-          "change": -884,
-          "isForeign": false
-        },
-        {
-          "rank": 9,
-          "name": "南华期货",
-          "value": 21797,
-          "change": -790,
-          "isForeign": false
-        },
-        {
-          "rank": 10,
-          "name": "一德期货",
-          "value": 81478,
-          "change": -478,
-          "isForeign": false
-        },
-        {
-          "rank": 11,
-          "name": "五矿期货",
-          "value": 28864,
-          "change": -354,
-          "isForeign": false
-        },
-        {
-          "rank": 12,
-          "name": "方正中期",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 13,
-          "name": "国信期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
           "rank": 14,
-          "name": "摩根大通（代客）",
+          "name": "国贸期货",
           "value": null,
           "change": null,
-          "isForeign": true
+          "isForeign": false
         },
         {
           "rank": 15,
-          "name": "中金财富",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 16,
           "name": "广发期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
+          "rank": 16,
+          "name": "国信期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
           "rank": 17,
-          "name": "平安期货",
+          "name": "冠通期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
           "rank": 18,
-          "name": "国贸期货",
+          "name": "建信期货",
+          "value": 16221,
+          "change": -4,
+          "isForeign": false
+        },
+        {
+          "rank": 19,
+          "name": "国投期货",
+          "value": 84757,
+          "change": -226,
+          "isForeign": false
+        },
+        {
+          "rank": 20,
+          "name": "北京首创",
+          "value": 33152,
+          "change": -618,
+          "isForeign": false
+        }
+      ],
+      "longDown": [
+        {
+          "rank": 1,
+          "name": "中泰期货",
+          "value": 41331,
+          "change": -12455,
+          "isForeign": false
+        },
+        {
+          "rank": 2,
+          "name": "国泰君安",
+          "value": 143363,
+          "change": -10741,
+          "isForeign": false
+        },
+        {
+          "rank": 3,
+          "name": "中信期货",
+          "value": 175355,
+          "change": -7221,
+          "isForeign": false
+        },
+        {
+          "rank": 4,
+          "name": "东证期货",
+          "value": 114589,
+          "change": -3777,
+          "isForeign": false
+        },
+        {
+          "rank": 5,
+          "name": "永安期货",
+          "value": 79935,
+          "change": -3566,
+          "isForeign": false
+        },
+        {
+          "rank": 6,
+          "name": "华泰期货",
+          "value": 23667,
+          "change": -3493,
+          "isForeign": false
+        },
+        {
+          "rank": 7,
+          "name": "中粮期货",
+          "value": 53486,
+          "change": -2762,
+          "isForeign": false
+        },
+        {
+          "rank": 8,
+          "name": "高盛期货",
+          "value": 71149,
+          "change": -2396,
+          "isForeign": true
+        },
+        {
+          "rank": 9,
+          "name": "中信建投",
+          "value": 108369,
+          "change": -2176,
+          "isForeign": false
+        },
+        {
+          "rank": 10,
+          "name": "海通期货",
+          "value": 31328,
+          "change": -936,
+          "isForeign": false
+        },
+        {
+          "rank": 11,
+          "name": "银河期货",
+          "value": 65794,
+          "change": -929,
+          "isForeign": false
+        },
+        {
+          "rank": 12,
+          "name": "北京首创",
+          "value": 33152,
+          "change": -618,
+          "isForeign": false
+        },
+        {
+          "rank": 13,
+          "name": "国投期货",
+          "value": 84757,
+          "change": -226,
+          "isForeign": false
+        },
+        {
+          "rank": 14,
+          "name": "建信期货",
+          "value": 16221,
+          "change": -4,
+          "isForeign": false
+        },
+        {
+          "rank": 15,
+          "name": "东海期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 16,
+          "name": "冠通期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 17,
+          "name": "国信期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 18,
+          "name": "广发期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
           "rank": 19,
-          "name": "大地期货",
+          "name": "国贸期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
           "rank": 20,
-          "name": "国富期货",
+          "name": "平安期货",
           "value": null,
           "change": null,
           "isForeign": false
@@ -22135,16 +22155,16 @@
         2927.0,
         2943.0,
         2978.0,
-        2993.0
+        2993.0,
+        3013.0
       ],
-      "ownCount": 49,
+      "ownCount": 50,
       "extendedCount": 203,
       "donor": "M2611",
       "symbol": "M2709"
     },
     "may": {
       "closes": [
-        2800.92,
         2802.92,
         2790.95,
         2803.92,
@@ -22403,16 +22423,16 @@
         2824.0,
         2844.0,
         2885.0,
-        2903.0
+        2903.0,
+        2917.0
       ],
-      "ownCount": 132,
-      "extendedCount": 128,
+      "ownCount": 133,
+      "extendedCount": 127,
       "donor": "M2607",
       "symbol": "M2705"
     },
     "jan": {
       "closes": [
-        2851.78,
         2841.3,
         2839.4,
         2864.16,
@@ -22671,10 +22691,11 @@
         3104.0,
         3126.0,
         3183.0,
-        3197.0
+        3197.0,
+        3206.0
       ],
-      "ownCount": 209,
-      "extendedCount": 51,
+      "ownCount": 210,
+      "extendedCount": 50,
       "donor": "M2603",
       "symbol": "M2701"
     }
@@ -22684,71 +22705,71 @@
     "mainContract": {
       "key": "jan",
       "symbol": "M2701",
-      "gross": 463479,
-      "liquidity": 890900,
-      "oi": 1648033.0
+      "gross": 459412,
+      "liquidity": 863278,
+      "oi": 1615867.0
     },
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "members": {
       "高盛期货": {
-        "net": 51052,
-        "change": 2390,
+        "net": 51355,
+        "change": 303,
         "side": "long",
-        "rank": 4,
+        "rank": 3,
         "foreign": true,
         "history": {
-          "n": 150,
+          "n": 151,
           "since": "2026-04-13",
           "run": {
             "direction": "up",
-            "days": 1,
-            "total": 2390,
+            "days": 2,
+            "total": 2693,
             "since": "2026-11-30",
             "contract": "M2701"
           },
           "change5": {
-            "change": 7507,
-            "from": "2026-11-23",
-            "to": "2026-11-30",
+            "change": 6455,
+            "from": "2026-11-24",
+            "to": "2026-12-01",
             "contract": "M2701",
             "n": 5
           },
           "change20": {
-            "change": -33703,
-            "from": "2026-11-02",
-            "to": "2026-11-30",
+            "change": -23519,
+            "from": "2026-11-03",
+            "to": "2026-12-01",
             "contract": "M2701",
             "n": 20
           }
         }
       },
       "摩根大通": {
-        "net": -71657,
-        "change": 6618,
+        "net": -69361,
+        "change": 2296,
         "side": "short",
         "rank": 3,
         "foreign": true,
         "history": {
-          "n": 1099,
+          "n": 1100,
           "since": "2022-01-04",
           "run": {
             "direction": "up",
-            "days": 3,
-            "total": 13461,
+            "days": 4,
+            "total": 15757,
             "since": "2026-11-26",
             "contract": "M2701"
           },
           "change5": {
-            "change": 18605,
-            "from": "2026-11-23",
-            "to": "2026-11-30",
+            "change": 11887,
+            "from": "2026-11-24",
+            "to": "2026-12-01",
             "contract": "M2701",
             "n": 5
           },
           "change20": {
-            "change": -8591,
-            "from": "2026-11-02",
-            "to": "2026-11-30",
+            "change": 4391,
+            "from": "2026-11-03",
+            "to": "2026-12-01",
             "contract": "M2701",
             "n": 20
           }
@@ -22762,50 +22783,62 @@
         "foreign": true
       },
       "中粮期货": {
-        "net": -99137,
-        "change": -2500,
+        "net": -100401,
+        "change": -1264,
         "side": "short",
         "rank": 1,
         "foreign": false,
         "history": {
-          "n": 1158,
+          "n": 1159,
           "since": "2022-01-03",
           "run": {
             "direction": "down",
-            "days": 3,
-            "total": -21034,
+            "days": 4,
+            "total": -22298,
             "since": "2026-11-26",
             "contract": "M2701"
           },
-          "change5": null,
+          "change5": {
+            "change": -5219,
+            "from": "2026-11-24",
+            "to": "2026-12-01",
+            "contract": "M2701",
+            "n": 5
+          },
           "change20": null
         }
       },
       "国投期货": {
-        "net": -42093,
-        "change": -171,
+        "net": -43179,
+        "change": -1086,
         "side": "short",
         "rank": 5,
         "foreign": false,
         "history": {
-          "n": 1152,
+          "n": 1153,
           "since": "2022-01-03",
           "run": {
             "direction": "down",
-            "days": 3,
-            "total": -2508,
+            "days": 4,
+            "total": -3594,
             "since": "2026-11-26",
             "contract": "M2701"
           },
-          "change5": null,
+          "change5": {
+            "change": -3405,
+            "from": "2026-11-24",
+            "to": "2026-12-01",
+            "contract": "M2701",
+            "n": 5
+          },
           "change20": null
         }
       }
     },
     "industry": {
-      "net": -141230,
-      "change": -2671,
-      "changePct": -1.89,
+      "net": -143580,
+      "change": -2350,
+      "changePct": -1.64,
       "members": [
         "中粮期货",
         "国投期货"
@@ -22833,29 +22866,29 @@
         "n": 60,
         "contract": "M2701",
         "high": 120000,
-        "code": "flat",
+        "code": "adding",
         "last": {
-          "d": "2026-11-30",
-          "v": 51052
+          "d": "2026-12-01",
+          "v": 51355
         },
         "run": {
           "direction": "up",
-          "days": 1,
-          "total": 2390,
+          "days": 2,
+          "total": 2693,
           "since": "2026-11-30"
         },
-        "dayChange": 2390,
+        "dayChange": 303,
         "change5": {
-          "change": 7507,
-          "from": "2026-11-23",
-          "to": "2026-11-30"
+          "change": 6455,
+          "from": "2026-11-24",
+          "to": "2026-12-01"
         },
         "peak": {
           "v": 152092,
           "d": "2026-09-30"
         },
-        "drawdown": 101040,
-        "drawdownPct": 66.4,
+        "drawdown": 100737,
+        "drawdownPct": 66.2,
         "acrossHoliday": false,
         "approx": false
       },
@@ -22865,27 +22898,27 @@
         "high": null,
         "code": "building",
         "last": {
-          "d": "2026-11-30",
-          "v": -71657
+          "d": "2026-12-01",
+          "v": -69361
         },
         "run": {
           "direction": "up",
-          "days": 3,
-          "total": 13461,
+          "days": 4,
+          "total": 15757,
           "since": "2026-11-26"
         },
-        "dayChange": 6618,
+        "dayChange": 2296,
         "change5": {
-          "change": 18605,
-          "from": "2026-11-23",
-          "to": "2026-11-30"
+          "change": 11887,
+          "from": "2026-11-24",
+          "to": "2026-12-01"
         },
         "peak": {
           "v": 14712,
           "d": "2026-09-09"
         },
-        "drawdown": 86369,
-        "drawdownPct": 587.1,
+        "drawdown": 84073,
+        "drawdownPct": 571.5,
         "acrossHoliday": false,
         "approx": false
       }
@@ -22893,13 +22926,13 @@
     "verdict": {
       "code": "neutral_flat",
       "level": "green",
-      "short": "外资中性(高盛净多头不在高位，CFTC不拥挤)(近5日基本持平)",
-      "label": "外资中性(高盛净多头不在高位，CFTC不拥挤)(近5日基本持平)",
+      "short": "外资中性(高盛净多头不在高位，CFTC不拥挤)(小幅加仓+2,693手，未到加仓线)",
+      "label": "外资中性(高盛净多头不在高位，CFTC不拥挤)(小幅加仓+2,693手，未到加仓线)",
       "lines": [
-        "高盛净多51,052手；09-30峰值152,092手，回落101,040手(66.4%)；近5个交易日+7,507手。",
-        "距文档的12万手警戒线：已低于警戒线68,948手。",
+        "高盛净多51,355手；09-30峰值152,092手，回落100,737手(66.2%)；连续2个交易日加仓累计+2,693手；近5个交易日+6,455手。",
+        "距文档的12万手警戒线：已低于警戒线68,645手。",
         "CFTC管理基金净多处近156周的88%分位，连续2周增加(周度数据，截至2026-11-24，未反映之后的交易日；CBOT美国市场，与国内高盛是否同向没有验证过)。",
-        "其他外资席位：摩根大通在加仓(连续3日累计+13,461手)，净空71,657手(摩根大通净持仓常在零附近来回，方向意义弱)。"
+        "其他外资席位：摩根大通在加仓(连续4日累计+15,757手)，净空69,361手(摩根大通净持仓常在零附近来回，方向意义弱)。"
       ],
       "evidence": [
         "历史检验(龙虎榜2022-01~2026-10，摩根大通+高盛+瑞银合计，v101.24 校准)：外资3日净加仓≥2万手后，未来10个交易日平均约+1.9%(约31个独立事件，胜率约68%，基准约+0.6%)，方向偏涨；但前半段(2022-24)约+3.5%、后半段(2025-26)约+0.9%，越近越弱，样本仍小；",
