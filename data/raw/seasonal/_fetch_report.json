@@ -1,5 +1,5 @@
 {
- "runAt": "2026-12-01 05:35 UTC",
+ "runAt": "2026-12-01 05:50 UTC",
  "jiangsu": {
   "ok": true,
   "windows": [
@@ -465,29 +465,28 @@
   "contracts": {
    "ok": true,
    "updated": [
+    "M2612",
     "M2701",
     "M2703",
     "M2705",
     "M2707",
     "M2708",
-    "M2709"
+    "M2709",
+    "M2711"
    ],
    "keptOld": [],
-   "failed": {
-    "M2611": "akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)",
-    "M2612": "akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)",
-    "M2711": "akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)"
-   },
+   "failed": {},
    "missing": [
     "M2704",
     "M2706",
     "M2712",
-    "M2801"
+    "M2801",
+    "M2803"
    ]
   }
  },
  "multi": {
-  "ok": false,
+  "ok": true,
   "symbols": {
    "RM0": {
     "ok": true,
@@ -518,8 +517,11 @@
     "last": "2026-11-30"
    },
    "A0": {
-    "ok": false,
-    "reason": "ReadTimeout: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)"
+    "ok": true,
+    "name": "豆一",
+    "rows": 5328,
+    "first": "2005-01-04",
+    "last": "2026-11-30"
    }
   }
  }
