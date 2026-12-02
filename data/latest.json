@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-02T12:25:49.707989+00:00",
+  "generatedAt": "2026-12-02T12:36:47.079916+00:00",
   "cbotPrice": {
     "available": true,
-    "price": 361.5,
-    "change": -6.0,
-    "changePct": -1.63,
+    "price": 361.8,
+    "change": -5.7,
+    "changePct": -1.55,
     "asOf": "2026-12-02T05:00:00+00:00",
     "source": "Yahoo Finance (非官方接口，仅供参考)"
   },
@@ -878,7 +878,10 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    }
+    },
+    "carried": true,
+    "carriedReason": "生猪价格(外三元)获取失败: akshare猪粮比/生猪产能接口调用失败(已重试2次): HTTPSConnectionPool(host='xt.yangzhu.vip', port=443): Max retries exceeded with url: /data/getzhujiahitsdata?ptype=1&areano=-1&datetype=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='xt.yangzhu.vip', port=443) at 0x709894843050>, 'Connection to x",
+    "carriedFrom": "2026-12-02T12:25:49.707989+00:00"
   },
   "sowInventory": {
     "available": true,
@@ -1094,7 +1097,7 @@
     "contracts": {
       "sep": {
         "cbotSymbol": "ZSN27.CBT",
-        "zsCents": 1283.5,
+        "zsCents": 1283.75,
         "zsDate": "2026-12-02",
         "zsExact": true,
         "zsNote": "",
@@ -1106,17 +1109,17 @@
         "brazil": {
           "beanPrice": 3740.0,
           "breakeven": 3002.0,
-          "impliedPremium": 40.5,
+          "impliedPremium": 40.2,
           "available": true,
-          "zsCents": 1283.5,
+          "zsCents": 1283.75,
           "fx": 6.6646,
           "mealPrice": 3033.0,
           "oilPrice": 8289.0,
-          "beanCost": 4082.3,
-          "mealCost": 3438.1,
-          "mealCostLow": 3263.0,
-          "mealCostHigh": 3613.2,
-          "gap": -405.1,
+          "beanCost": 4083.0,
+          "mealCost": 3438.9,
+          "mealCostLow": 3263.8,
+          "mealCostHigh": 3614.1,
+          "gap": -405.9,
           "gapPct": -11.8,
           "position": "below",
           "params": {
@@ -1138,17 +1141,17 @@
         "us": {
           "beanPrice": 3740.0,
           "breakeven": 3002.0,
-          "impliedPremium": -76.7,
+          "impliedPremium": -76.9,
           "available": true,
-          "zsCents": 1283.5,
+          "zsCents": 1283.75,
           "fx": 6.6646,
           "mealPrice": 3033.0,
           "oilPrice": 8289.0,
-          "beanCost": 4779.7,
-          "mealCost": 4326.4,
-          "mealCostLow": 4134.2,
-          "mealCostHigh": 4518.5,
-          "gap": -1293.4,
+          "beanCost": 4780.4,
+          "mealCost": 4327.3,
+          "mealCostLow": 4135.2,
+          "mealCostHigh": 4519.4,
+          "gap": -1294.3,
           "gapPct": -29.9,
           "position": "below",
           "params": {
@@ -1218,7 +1221,7 @@
       },
       "jan": {
         "cbotSymbol": "ZS=F",
-        "zsCents": 1277.5,
+        "zsCents": 1277.25,
         "zsDate": "2026-12-02",
         "zsExact": false,
         "zsNote": "取不到对应月份的CBOT合约，退回近月连续合约，基准合约可能和升贴水不一致，成本可能有偏差",
@@ -1230,18 +1233,18 @@
         "brazil": {
           "beanPrice": 3971.0,
           "breakeven": 3194.9,
-          "impliedPremium": 130.5,
+          "impliedPremium": 130.7,
           "available": true,
-          "zsCents": 1277.5,
+          "zsCents": 1277.25,
           "fx": 6.6646,
           "mealPrice": 3240.0,
           "oilPrice": 8719.0,
-          "beanCost": 4272.0,
-          "mealCost": 3578.4,
-          "mealCostLow": 3403.3,
-          "mealCostHigh": 3753.5,
-          "gap": -338.4,
-          "gapPct": -9.5,
+          "beanCost": 4271.4,
+          "mealCost": 3577.5,
+          "mealCostLow": 3402.4,
+          "mealCostHigh": 3752.6,
+          "gap": -337.5,
+          "gapPct": -9.4,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1262,17 +1265,17 @@
         "us": {
           "beanPrice": 3971.0,
           "breakeven": 3194.9,
-          "impliedPremium": 5.9,
+          "impliedPremium": 6.1,
           "available": true,
-          "zsCents": 1277.5,
+          "zsCents": 1277.25,
           "fx": 6.6646,
           "mealPrice": 3240.0,
           "oilPrice": 8719.0,
-          "beanCost": 4797.8,
-          "mealCost": 4248.1,
-          "mealCostLow": 4056.0,
-          "mealCostHigh": 4440.2,
-          "gap": -1008.1,
+          "beanCost": 4797.0,
+          "mealCost": 4247.1,
+          "mealCostLow": 4055.0,
+          "mealCostHigh": 4439.2,
+          "gap": -1007.1,
           "gapPct": -23.7,
           "position": "below",
           "params": {
@@ -23003,6 +23006,7 @@
     }
   },
   "carriedKeys": [
+    "hogRatio",
     "mysteelSoyImport",
     "spotBasis"
   ]
