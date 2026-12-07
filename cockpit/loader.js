@@ -256,7 +256,23 @@
         structure: s.structure ? { n: s.structure.n, direction: s.structure.direction, ratio: s.structure.ratio, thin: s.structure.thin } : null,
         tech: s.tech, dims: s.dims,
         vp: { status: s.vpStatus, reason: s.vpReason || null, signal: (() => { const v = s.votes.find(x => String(x.label).startsWith('量价关系')); return v && v.signal !== undefined ? v.signal : null; })() },
-        kline: s.bars.slice(-160).map(b => ({ d: String(b.date).slice(0, 10), o: b.open, h: b.high, l: b.low, c: b.close, v: b.volume, oi: b.hold })),
+        kline: (function(){
+          let bars = (s.bars || []).slice(-160).map(b => ({ d: String(b.date).slice(0, 10), o: b.open, h: b.high, l: b.low, c: b.close, v: b.volume, oi: b.hold }));
+          if (bars.length < 20 && inp.prices && inp.prices.contracts) {
+            const PK = { sep: 'M09', may: 'M05', jan: 'M01' }, pc = inp.prices.contracts[PK[c]] || {};
+            const mb = (pc.bars || []).filter(b => b && b.close != null && b.datetime);
+            if (mb.length) {
+              const byDay = {};
+              for (const b of mb) {
+                const d = String(b.datetime).slice(0, 10);
+                if (!byDay[d]) byDay[d] = { d, o: b.open, h: b.high, l: b.low, c: b.close, v: b.volume || 0, oi: b.hold || 0 };
+                else { const x = byDay[d]; x.h = Math.max(x.h, b.high); x.l = Math.min(x.l, b.low); x.c = b.close; x.v += (b.volume || 0); x.oi = b.hold || x.oi; }
+              }
+              bars = Object.values(byDay).sort((a,b) => a.d < b.d ? -1 : 1);
+            }
+          }
+          return bars;
+        })(),
         vpSeq: s.vpSeq,
       };
     }
