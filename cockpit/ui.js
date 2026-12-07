@@ -438,7 +438,15 @@ function acctSave(noBump) {
   if (!noBump) cloudQueue();
   return ok;
 }
-function planCloses() { const ck = (C().kline || []).map(b => b.c); if (ck.length >= 20) return ck; if (D.adj && D.adj.c.length >= 200) return D.adj.c; const hc = histCloses(); if (hc && hc.length >= 200) return hc; return ck; }
+function planCloses() {
+  // 优先用当前页面选中合约自己的日K（跟页面走）
+  const c = C(), kl = c.kline || [];
+  if (kl.length >= 20) return kl.map(b => b.c);
+  // 退路：从 prices.json 聚合的日线（loader 已填）或连续价
+  if (D.adj && D.adj.c.length >= 200 && (!c.symbol || String((D.adj.k||[])[D.adj.k.length-1]||'').toLowerCase() === String(c.symbol||'').toLowerCase())) return D.adj.c;
+  const hc = histCloses(); if (hc && hc.length >= 200) return hc;
+  return kl.map(b => b.c);
+}
 function planLastPx() { const b = (C().kline || []).slice(-1)[0]; if (b && b.c) return b.c; const hc = histCloses(); return hc && hc.length ? hc[hc.length - 1] : 3000; }
 const todayBJ = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 const sdName = s => s > 0 ? '多' : '空';
