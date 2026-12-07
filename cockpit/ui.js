@@ -269,7 +269,7 @@ function planPartsText(parts) {   // 「高盛 −15,392(多单) · 摩根大通
   return parts.map(one).join(' · ') + (parts.length > 1 ? ' → 最弱 ' + w.k.replace('期货', '') + ' ' + sgn(w.v) : '');
 }
 function planDataLine(g, used, lastD, fD, adjOn, parts) {
-  const pt = planPartsText(parts), seats = (pt || (used && used.length ? used.join('+') : '无')) + (fD ? '（' + fD.slice(5) + '）' : ''), px = lastD ? '价格 ' + lastD.slice(5) + (adjOn === true ? '(换月调整)' : adjOn === false ? '(原始主连)' : '') : '价格无数据';
+  const pt = planPartsText(parts), seats = (pt || (used && used.length ? used.join('+') : '无')) + (fD ? '（' + fD.slice(5) + '）' : ''), px = lastD ? '价格 ' + lastD.slice(5) + (C().symbol ? '(' + C().symbol + ')' : (adjOn === true ? '(换月调整)' : '')) : '价格无数据';
   if (g.level === 'bad') return { cls: 'bad', t: '✗ 数据不足 · ' + g.reasons.join('；') + ' · ' + px };
   if (g.level === 'part') return { cls: 'part', t: '⚠ 数据基本够用 · ' + [g.missing.length ? g.missing.join('、') + '缺数据按0算' : '', g.warn.join('；')].filter(Boolean).join('；') + ' · 外资 ' + seats + ' · ' + px };
   return { cls: 'ok', t: '✓ 数据齐全 · 外资 ' + seats + ' · ' + px };
@@ -438,7 +438,7 @@ function acctSave(noBump) {
   if (!noBump) cloudQueue();
   return ok;
 }
-function planCloses() { if (D.adj && D.adj.c.length >= 200) return D.adj.c; const hc = histCloses(); if (hc && hc.length >= 200) return hc; return (C().kline || []).map(b => b.c); }
+function planCloses() { const ck = (C().kline || []).map(b => b.c); if (ck.length >= 20) return ck; if (D.adj && D.adj.c.length >= 200) return D.adj.c; const hc = histCloses(); if (hc && hc.length >= 200) return hc; return ck; }
 function planLastPx() { const b = (C().kline || []).slice(-1)[0]; if (b && b.c) return b.c; const hc = histCloses(); return hc && hc.length ? hc[hc.length - 1] : 3000; }
 const todayBJ = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 const sdName = s => s > 0 ? '多' : '空';
@@ -1579,7 +1579,7 @@ ABOUT.sea = ['同期规律怎么看', `<p>每根柱子是该月份在历年里�
 ABOUT.cost = ['成本锚怎么看', `<p>所有数字都是<b>豆粕价格（元/吨）</b>：豆的成本按出粕率78.5%，扣掉豆油副产品（出油率18.5%）和压榨费150元换算而来。</p><ul><li><b>盈亏平衡价</b>：只用豆二、豆油盘面价算，最可靠。盘面高于它=压榨有利润；低于它=亏损、油厂减产，下方有支撑。</li><li><b>进口成本带</b>：用CBOT大豆+升贴水（±50美分）+关税+增值税9%+港杂100元推算。美豆关税13%，成本偏高，说明盘面是按更便宜的巴西豆定价的。</li><li>升贴水是4月快照，没有历史、无法回测；增值税、港杂是经验值未核实，所以进口成本带只当参考。</li></ul><p>成本锚是估值参照，<b>不是买卖信号</b>。</p>`];
 ABOUT.plan = ['交易计划怎么用', `<p>页面分「交易」和「研究」两个模式（右上角切换；空仓默认先看研究页，有持仓默认进交易页）：交易模式只留入场信号、持仓管理、账户权益、交易记录和K线；基本面趋势墙、市场状态、成本锚、证据页在研究模式。顶部「入场信号」和「持仓管理」两格就是结论。<b>系统不会替你下单</b>，它只做三件事：告诉你今天有没有入场信号、该开几手；你成交后记一笔，之后开仓价、持仓最高/最低价、浮盈亏、权益全部自动算；每天自动判定持仓该走还是继续拿。</p>
 <h3>完整交易逻辑（回测和页面是同一套）</h3>
-<ul><li><b>价格</b>：用「换月调整的主力连续价」（只做主力合约，主力按持仓量在1/5/9月之间轮换，换月日沿用前一天涨跌幅，不吃价差跳空）。信号和持仓涨跌都用它，收盘后看一次，操作在<b>下一个交易日</b>（入场挂限价单，平仓开盘市价）。</li>
+<ul><li><b>价格</b>：用当前页面选中合约的日K收盘价（手动或自动切换都生效）。分位、均线、反弹确认都在这个合约自己的历史上算。历史不足20日时退回换月调整连续价。信号收盘后看一次，操作在<b>下一个交易日</b>（入场挂限价单，平仓开盘市价）。</li>
 <li><b>外资</b> = 摩根大通、高盛期货、瑞银期货，各自「近5个交易日」持仓变化。龙虎榜每边只公布前20名：席位只有一边进前20时，只用进榜那一边的真实变化，不把顶替的第20名算进去；拿不到的席位不参与（回测里缺数据日按0）。</li>
 <li><b>外资去杠杆</b>：<b>任一</b>席位5日变化 ≤ −2万手（看单个席位，不看合计：席位之间会对冲，例如摩根加仓、高盛减仓）。</li>
 <li><b>做多</b>（四条同时满足）：①价格在近260日 ≤50% 分位；②反弹确认：今天收盘高于5日前，且比前10日最低价高1%以上；③外资没有去杠杆；④期货不高于现货（生意社基差 ≥ 0，v101.84 加）。</li>
@@ -1602,7 +1602,7 @@ ABOUT.plan = ['交易计划怎么用', `<p>页面分「交易」和「研究」�
 <p><b>提醒（邮件 + 微信）</b>：每天夜盘收盘后的那次同步会用同一套逻辑检查：出现新的入场信号、你的持仓该平了、数据不足，就发提醒——GitHub Issue（自动发邮件）、Server酱 / PushPlus（微信）、SMTP 邮件，哪个配了密钥发哪个。入场信号只在「从无到有」时发一次；离场提醒在你平仓并「记录持仓」之前每个交易日提醒一次。提醒里的操作都是<b>下一个交易日开盘</b>。</p>
 <p><b>为什么不是14:58下单</b>：回测对比过。龙虎榜收盘后才公布，14:58 只能用前一天的外资数据，加上价格波动，5年终值中位 754万；收盘后看、次日开盘成交 735万，差别在噪声之内，却要盯盘。所以只在收盘后看一次。</p>
 <p><b>历史开仓月份</b>：交易计划页底部「历史开仓月份」。信号出现频率有一定参考（1、2月最多，★★★☆☆），盈亏没有参考（★☆☆☆☆），不要因为月份加仓或放弃信号。</p>
-<p><b>价格口径</b>：信号、持仓涨跌用「换月调整价」（data/main_adj.json），原始主连在换月日会跳一个合约价差，拿它算会多出假信号（同样次日开盘成交，回测对比：317万 vs 735万）。缺这个文件时信号格会写明并作废信号。</p>
+<p><b>价格口径</b>：信号用当前页面选中合约的日K（跟页面走）。历史不足时退回换月调整连续价。页面切到不同合约，信号价格和分位会跟着变。</p>
 <p><b>记录存在哪</b>：只存在这台设备的浏览器里，换设备或清缓存会丢，所以页面底部有「备份下载 / 恢复备份」。</p>
 <p><b>局限</b>：39笔交易、样本内；外资信号只有2022年以后；不含涨跌停无法成交、大资金冲击成本和持仓限额。</p>`];
 function sigHelp() {
