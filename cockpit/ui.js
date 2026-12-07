@@ -441,10 +441,10 @@ function acctSave(noBump) {
 function planCloses() {
   // 优先用当前页面选中合约自己的日K（跟页面走）
   const c = C(), kl = c.kline || [];
-  if (kl.length >= 20) return kl.map(b => b.c);
-  // 退路：从 prices.json 聚合的日线（loader 已填）或连续价
-  if (D.adj && D.adj.c.length >= 200 && (!c.symbol || String((D.adj.k||[])[D.adj.k.length-1]||'').toLowerCase() === String(c.symbol||'').toLowerCase())) return D.adj.c;
-  const hc = histCloses(); if (hc && hc.length >= 200) return hc;
+  if (kl.length >= 5) return kl.map(b => b.c);
+  // 只有连续价最后合约和页面合约一致时才退回
+  const ak = D.adj && D.adj.k && D.adj.k.length ? String(D.adj.k[D.adj.k.length-1]||'').toLowerCase() : '';
+  if (D.adj && D.adj.c.length >= 200 && c.symbol && ak === String(c.symbol).toLowerCase()) return D.adj.c;
   return kl.map(b => b.c);
 }
 function planLastPx() { const b = (C().kline || []).slice(-1)[0]; if (b && b.c) return b.c; const hc = histCloses(); return hc && hc.length ? hc[hc.length - 1] : 3000; }
