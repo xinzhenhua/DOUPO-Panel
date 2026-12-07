@@ -439,13 +439,11 @@ function acctSave(noBump) {
   return ok;
 }
 function planCloses() {
-  // 优先用当前页面选中合约自己的日K（跟页面走）
-  const c = C(), kl = c.kline || [];
-  if (kl.length >= 5) return kl.map(b => b.c);
-  // 只有连续价最后合约和页面合约一致时才退回
-  const ak = D.adj && D.adj.k && D.adj.k.length ? String(D.adj.k[D.adj.k.length-1]||'').toLowerCase() : '';
-  if (D.adj && D.adj.c.length >= 200 && c.symbol && ak === String(c.symbol).toLowerCase()) return D.adj.c;
-  return kl.map(b => b.c);
+  // 跟页面选中的合约走，和K线图同一条（含当天已收盘的临时日线）。不用换月调整连续价。
+  const kn = klineNow();
+  if (kn && kn.length >= 5) return kn.map(b => +b.c);
+  const kl = (C().kline || []);
+  return kl.map(b => +b.c);
 }
 function planLastPx() { const b = (C().kline || []).slice(-1)[0]; if (b && b.c) return b.c; const hc = histCloses(); return hc && hc.length ? hc[hc.length - 1] : 3000; }
 const todayBJ = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
