@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T08:35:37.674880+00:00",
+  "generatedAt": "2026-12-07T09:35:38.482571+00:00",
   "series": [
     {
       "key": "capital_rank",
@@ -38,12 +38,12 @@
       "perSeries": {
         "capital_gs_net": {
           "added": 0,
-          "total": 154,
+          "total": 155,
           "conflicts": 0
         },
         "capital_jpm_net": {
           "added": 0,
-          "total": 1103,
+          "total": 1104,
           "conflicts": 0
         },
         "capital_ubs_net": {
@@ -53,12 +53,12 @@
         },
         "capital_zl_net": {
           "added": 0,
-          "total": 1162,
+          "total": 1163,
           "conflicts": 1
         },
         "capital_gt_net": {
           "added": 0,
-          "total": 1156,
+          "total": 1157,
           "conflicts": 1
         }
       },
@@ -80,7 +80,7 @@
       "notes": [
         "estimated=只进了买或卖一边的前20，另一边用第20名顶替(与线上口径一致)，净持仓是下限估计；absent=两边都没进前20，不记0"
       ],
-      "ranAt": "2026-12-07T08:35:37.674880+00:00",
+      "ranAt": "2026-12-07T09:35:38.482571+00:00",
       "fromPreviousRun": false
     }
   ],
@@ -444,16 +444,16 @@
       "share<0(远月升水)": 54.4
     },
     "term_spread_may": {
-      "n": 642,
+      "n": 643,
       "quantiles": {
         "p5": -4.7,
         "p10": -4.13,
-        "p20": -3.37,
+        "p20": -3.38,
         "p25": -3.17,
-        "p50": -1.88,
-        "p75": -0.73,
-        "p80": -0.41,
-        "p90": 0.62,
+        "p50": -1.89,
+        "p75": -0.74,
+        "p80": -0.42,
+        "p90": 0.61,
         "p95": 1.53
       },
       "pointsPerYear": {
@@ -465,7 +465,7 @@
         "2023": 80,
         "2024": 80,
         "2025": 80,
-        "2026": 60
+        "2026": 61
       },
       "medianByMonth(%)": {
         "01": -1.89,
@@ -507,31 +507,31 @@
       "share<0(远月升水)": 1.7
     },
     "meal_stock": {
-      "n": 47,
-      "nTotalInFile": 79,
+      "n": 48,
+      "nTotalInFile": 80,
       "nExcluded": 32,
       "excludedReason": "32个点在2024-01-05之前：Mysteel 2024年1月5日起网页端只发一版动态全样本数据，之前的旧口径不可比",
       "quantiles": {
-        "p5": 36.16,
-        "p10": 47.01,
-        "p20": 56.39,
-        "p25": 63.36,
-        "p50": 94.89,
-        "p75": 111.59,
-        "p80": 116.46,
-        "p90": 126.95,
+        "p5": 36.6,
+        "p10": 47.47,
+        "p20": 56.86,
+        "p25": 63.88,
+        "p50": 95.81,
+        "p75": 112.82,
+        "p80": 116.19,
+        "p90": 126.52,
         "p95": 129.64
       },
       "currentThresholds": {
-        "tight<50": 12.8,
-        "loose>100": 38.3
+        "tight<50": 12.5,
+        "loose>100": 39.6
       },
       "pointsPerYear": {
         "2024": 27,
         "2025": 1,
-        "2026": 19
+        "2026": 20
       },
-      "coverage": "样本不连续：跨1057天应有约152期，实际只有47期(30%)",
+      "coverage": "样本不连续：跨1064天应有约153期，实际只有48期(31%)",
       "spotChecks(独立来源Mysteel英文站周报)": [
         {
           "week": "2026-W05",
@@ -970,8 +970,8 @@
           {
             "year": 2027,
             "n": 4,
-            "median": 184.5,
-            "q1": 178.53,
+            "median": 185.1,
+            "q1": 179.43,
             "q3": 186.2
           }
         ],
@@ -1140,7 +1140,7 @@
             "2024": {
               "n": 80,
               "skipped": 0,
-              "high": 41.2,
+              "high": 42.5,
               "low": 8.8
             },
             "2025": {
@@ -1159,7 +1159,7 @@
         },
         "agreement": {
           "n": 642,
-          "agreeShare": 51.2,
+          "agreeShare": 51.4,
           "opposite": 17
         },
         "thresholdSensitivity": {
@@ -1212,7 +1212,7 @@
               "hi": 80,
               "lo": 20,
               "n": 642,
-              "highShare": 21.5,
+              "highShare": 21.7,
               "lowShare": 22.4
             },
             {
@@ -1862,9 +1862,9 @@
       },
       "term_spread_may": {
         "key": "term_spread_may",
-        "n": 642,
+        "n": 643,
         "from": "2018-12-03",
-        "to": "2026-12-04",
+        "to": "2026-12-07",
         "contractYears": 9,
         "levelDrift": [
           {
@@ -1925,9 +1925,9 @@
           },
           {
             "year": 2027,
-            "n": 4,
-            "median": -2.71,
-            "q1": -3.17,
+            "n": 5,
+            "median": -3.02,
+            "q1": -3.61,
             "q3": -2.41
           }
         ],
@@ -1987,7 +1987,7 @@
               "2023": 21,
               "2024": 22,
               "2025": 23,
-              "2026": 4
+              "2026": 5
             },
             "latestYear": "2026",
             "refNForLatestYear": 176,
@@ -2048,10 +2048,10 @@
               "low": 85.0
             },
             "2026": {
-              "n": 60,
+              "n": 61,
               "skipped": 0,
-              "high": 8.3,
-              "low": 61.7
+              "high": 8.2,
+              "low": 60.7
             }
           }
         },
@@ -2106,16 +2106,16 @@
               "low": 16.2
             },
             "2026": {
-              "n": 60,
+              "n": 61,
               "skipped": 0,
-              "high": 18.3,
-              "low": 1.7
+              "high": 18.0,
+              "low": 1.6
             }
           }
         },
         "agreement": {
-          "n": 642,
-          "agreeShare": 54.8,
+          "n": 643,
+          "agreeShare": 54.9,
           "opposite": 10
         },
         "thresholdSensitivity": {
@@ -2123,67 +2123,67 @@
             {
               "hi": 90,
               "lo": 10,
-              "n": 642,
+              "n": 643,
               "highShare": 11.8,
               "lowShare": 13.2
             },
             {
               "hi": 85,
               "lo": 15,
-              "n": 642,
-              "highShare": 20.6,
-              "lowShare": 19.5
+              "n": 643,
+              "highShare": 20.5,
+              "lowShare": 19.3
             },
             {
               "hi": 80,
               "lo": 20,
-              "n": 642,
-              "highShare": 23.1,
-              "lowShare": 23.4
+              "n": 643,
+              "highShare": 23.0,
+              "lowShare": 23.3
             },
             {
               "hi": 75,
               "lo": 25,
-              "n": 642,
+              "n": 643,
               "highShare": 26.3,
-              "lowShare": 26.9
+              "lowShare": 27.1
             }
           ],
           "levelAdjusted": [
             {
               "hi": 90,
               "lo": 10,
-              "n": 642,
-              "highShare": 14.5,
+              "n": 643,
+              "highShare": 14.6,
               "lowShare": 14.2
             },
             {
               "hi": 85,
               "lo": 15,
-              "n": 642,
+              "n": 643,
               "highShare": 18.2,
               "lowShare": 20.2
             },
             {
               "hi": 80,
               "lo": 20,
-              "n": 642,
+              "n": 643,
               "highShare": 22.6,
               "lowShare": 23.5
             },
             {
               "hi": 75,
               "lo": 25,
-              "n": 642,
-              "highShare": 26.8,
-              "lowShare": 26.6
+              "n": 643,
+              "highShare": 26.4,
+              "lowShare": 26.7
             }
           ]
         },
         "autocorr": {
-          "rho": 0.924,
-          "effectiveN": 25.3,
-          "n": 642
+          "rho": 0.926,
+          "effectiveN": 24.8,
+          "n": 643
         },
         "caveats": [
           "这些序列的点只存了榨利值/月差百分比，没有价格——信号之后N日涨跌的前向检验做不了(要靠每天记录的两个系统方向，见analyze_systems.py)",
