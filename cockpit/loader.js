@@ -257,7 +257,7 @@
         tech: s.tech, dims: s.dims,
         vp: { status: s.vpStatus, reason: s.vpReason || null, signal: (() => { const v = s.votes.find(x => String(x.label).startsWith('量价关系')); return v && v.signal !== undefined ? v.signal : null; })() },
         kline: (function(){
-          let bars = (s.bars || []).slice(-160).map(b => ({ d: String(b.date).slice(0, 10), o: b.open, h: b.high, l: b.low, c: b.close, v: b.volume, oi: b.hold }));
+          let bars = (s.bars || []).slice(-260).map(b => ({ d: String(b.date).slice(0, 10), o: b.open, h: b.high, l: b.low, c: b.close, v: b.volume, oi: b.hold }));
           // 优先用 latest.json 里的日线（dceM05Daily 等），数据更全
           if (bars.length < 20 && inp.latest) {
             const BK = { sep: 'dceM09Daily', may: 'dceM05Daily', jan: 'dceM01Daily' };

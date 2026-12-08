@@ -438,12 +438,21 @@ function acctSave(noBump) {
   if (!noBump) cloudQueue();
   return ok;
 }
-function planCloses() {
-  // 跟页面选中的合约走，和K线图同一条（含当天已收盘的临时日线）。不用换月调整连续价。
+function planContractCloses() {
   const kn = klineNow();
-  if (kn && kn.length >= 5) return kn.map(b => +b.c);
-  const kl = (C().kline || []);
-  return kl.map(b => +b.c);
+  if (kn && kn.length >= 1) return kn.map(b => +b.c).filter(x => x > 0);
+  return (C().kline || []).map(b => +b.c).filter(x => x > 0);
+}
+function planCloses() {
+  // 分位、均线、反弹：合约自己的日线够 200 根就用它。
+  // 新合约上市不满一年（比如 M2705 只有一百多根）时，用换月调整连续价，否则分位永远是空、信号永远出不来。
+  // 建议价不走这里，见 planSnap 里的 px，始终用当前页面合约收盘。
+  const own = planContractCloses();
+  if (own.length >= 200) return own;
+  if (D.adj && D.adj.c && D.adj.c.length >= 200) return D.adj.c;
+  const hc = histCloses();
+  if (hc && hc.length >= 200) return hc;
+  return own;
 }
 function planLastPx() { const b = (C().kline || []).slice(-1)[0]; if (b && b.c) return b.c; const hc = histCloses(); return hc && hc.length ? hc[hc.length - 1] : 3000; }
 const todayBJ = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
@@ -498,9 +507,9 @@ function shareHtml() {
   return h;
 }
 function planSnap() {
-  const A = acctGet(), cs = planCloses(), F = planForeign(D.capital && D.capital.members), h = D.adj ? D.adj : D.hist && D.hist.d && D.hist.d.length ? D.hist : { d: [], c: [] };
+  const A = acctGet(), cs = planCloses(), own = planContractCloses(), F = planForeign(D.capital && D.capital.members), h = D.adj ? D.adj : D.hist && D.hist.d && D.hist.d.length ? D.hist : { d: [], c: [] };
   const hl = h.d.length ? h.d[h.d.length - 1] : ((C().kline || []).slice(-1)[0] || {}).d || null, B = planBasis(D.spotBasis, hl), O = planOptGet(), sig = planSignals(cs, F.min, B.v, { contangoShort: O.cs, fxLong: O.fx, fmax: F.max });
-  const px = cs.length ? cs[cs.length - 1] : planLastPx();
+  const px = own.length ? own[own.length - 1] : (cs.length ? cs[cs.length - 1] : planLastPx());
   const any = planOpen(A.trades), pos = curPos(), other = any && !pos ? any : null; let hold = null, mg = null, holdAny = null;
   if (any) { const hs = holdSeries(any), ho = planHold(hs.h, any), ma = hs.own ? (hs.h.c.length >= 20 ? hs.h.c.slice(-20).reduce((a, b) => a + b, 0) / 20 : null) : (sig.ma20 == null ? null : sig.ma20 * ho.k); holdAny = ho;
     if (pos) { hold = ho; mg = planManage({ side: pos.side, entry: pos.entryPx, peak: ho.peak, last: ho.last, ma20: ma, fsum: F.min, fall: F.sum }); } }
