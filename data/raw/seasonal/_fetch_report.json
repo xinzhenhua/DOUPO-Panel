@@ -1,5 +1,5 @@
 {
- "runAt": "2026-12-08 14:06 UTC",
+ "runAt": "2026-12-08 15:11 UTC",
  "jiangsu": {
   "ok": true,
   "windows": [
@@ -436,31 +436,28 @@
  "spot_daily": {
   "ok": false,
   "candidates": [
+   "2026-12-08",
    "2026-12-07",
    "2026-12-04",
-   "2026-12-03",
-   "2026-12-02"
+   "2026-12-03"
   ],
   "fetched": [],
   "failed": {
+   "2026-12-08": "没有返回数据(非交易日、数据还没发布或被站点限流)",
    "2026-12-07": "没有返回数据(非交易日、数据还没发布或被站点限流)",
    "2026-12-04": "没有返回数据(非交易日、数据还没发布或被站点限流)",
-   "2026-12-03": "没有返回数据(非交易日、数据还没发布或被站点限流)",
-   "2026-12-02": "没有返回数据(非交易日、数据还没发布或被站点限流)"
+   "2026-12-03": "没有返回数据(非交易日、数据还没发布或被站点限流)"
   },
   "alreadyHad": []
  },
  "refresh": {
   "main": {
-   "ok": true,
-   "rows": 5336,
-   "first": "2005-01-04",
-   "last": "2026-12-07"
+   "ok": false,
+   "reason": "ReadTimeout: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)"
   },
   "contracts": {
    "ok": true,
    "updated": [
-    "M2612",
     "M2701",
     "M2703",
     "M2705",
@@ -470,7 +467,9 @@
     "M2711"
    ],
    "keptOld": [],
-   "failed": {},
+   "failed": {
+    "M2612": "akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)"
+   },
    "missing": [
     "M2704",
     "M2706",
@@ -486,37 +485,37 @@
    "RM0": {
     "ok": true,
     "name": "菜粕",
-    "rows": 3379,
+    "rows": 3380,
     "first": "2012-12-28",
-    "last": "2026-12-07"
+    "last": "2026-12-08"
    },
    "Y0": {
     "ok": true,
     "name": "豆油",
-    "rows": 5079,
+    "rows": 5080,
     "first": "2006-01-09",
-    "last": "2026-12-07"
+    "last": "2026-12-08"
    },
    "P0": {
     "ok": true,
     "name": "棕榈油",
-    "rows": 4647,
+    "rows": 4648,
     "first": "2007-10-29",
-    "last": "2026-12-07"
+    "last": "2026-12-08"
    },
    "C0": {
     "ok": true,
     "name": "玉米",
-    "rows": 5330,
+    "rows": 5331,
     "first": "2005-01-04",
-    "last": "2026-12-07"
+    "last": "2026-12-08"
    },
    "A0": {
     "ok": true,
     "name": "豆一",
-    "rows": 5333,
+    "rows": 5334,
     "first": "2005-01-04",
-    "last": "2026-12-07"
+    "last": "2026-12-08"
    }
   }
  }
