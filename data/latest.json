@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-10T16:40:20.813584+00:00",
+  "generatedAt": "2026-12-10T17:58:21.413423+00:00",
   "cbotPrice": {
     "available": true,
-    "price": 346.6,
-    "change": -6.7,
-    "changePct": -1.9,
+    "price": 343.5,
+    "change": -9.8,
+    "changePct": -2.77,
     "asOf": "2026-12-10T05:00:00+00:00",
     "source": "Yahoo Finance (非官方接口，仅供参考)"
   },
@@ -877,7 +877,10 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    }
+    },
+    "carried": true,
+    "carriedReason": "生猪价格(外三元)获取失败: akshare猪粮比/生猪产能接口调用失败(已重试2次): HTTPSConnectionPool(host='xt.yangzhu.vip', port=443): Max retries exceeded with url: /data/getzhujiahitsdata?ptype=1&areano=-1&datetype=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='xt.yangzhu.vip', port=443) at 0x784e14fb7bd0>, 'Connection to x",
+    "carriedFrom": "2026-12-10T16:40:20.813584+00:00"
   },
   "sowInventory": {
     "available": true,
@@ -1093,7 +1096,7 @@
     "contracts": {
       "sep": {
         "cbotSymbol": "ZSN27.CBT",
-        "zsCents": 1278.0,
+        "zsCents": 1275.5,
         "zsDate": "2026-12-10",
         "zsExact": true,
         "zsNote": "",
@@ -1105,18 +1108,18 @@
         "brazil": {
           "beanPrice": 3744.0,
           "breakeven": 3014.8,
-          "impliedPremium": 45.9,
+          "impliedPremium": 48.4,
           "available": true,
-          "zsCents": 1278.0,
+          "zsCents": 1275.5,
           "fx": 6.6722,
           "mealPrice": 3041.0,
           "oilPrice": 8256.0,
-          "beanCost": 4071.8,
-          "mealCost": 3432.3,
-          "mealCostLow": 3257.0,
-          "mealCostHigh": 3607.7,
-          "gap": -391.3,
-          "gapPct": -11.4,
+          "beanCost": 4064.9,
+          "mealCost": 3423.6,
+          "mealCostLow": 3248.3,
+          "mealCostHigh": 3598.9,
+          "gap": -382.6,
+          "gapPct": -11.2,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1137,18 +1140,18 @@
         "us": {
           "beanPrice": 3744.0,
           "breakeven": 3014.8,
-          "impliedPremium": -71.2,
+          "impliedPremium": -68.7,
           "available": true,
-          "zsCents": 1278.0,
+          "zsCents": 1275.5,
           "fx": 6.6722,
           "mealPrice": 3041.0,
           "oilPrice": 8256.0,
-          "beanCost": 4768.4,
-          "mealCost": 4319.8,
-          "mealCostLow": 4127.4,
-          "mealCostHigh": 4512.1,
-          "gap": -1278.8,
-          "gapPct": -29.6,
+          "beanCost": 4760.8,
+          "mealCost": 4310.2,
+          "mealCostLow": 4117.8,
+          "mealCostHigh": 4502.5,
+          "gap": -1269.2,
+          "gapPct": -29.4,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1169,7 +1172,7 @@
       },
       "may": {
         "cbotSymbol": "ZSH27.CBT",
-        "zsCents": 1277.0,
+        "zsCents": 1273.25,
         "zsDate": "2026-12-10",
         "zsExact": true,
         "zsNote": "",
@@ -1181,18 +1184,18 @@
         "brazil": {
           "beanPrice": 3675.0,
           "breakeven": 2890.4,
-          "impliedPremium": 21.9,
+          "impliedPremium": 25.6,
           "available": true,
-          "zsCents": 1277.0,
+          "zsCents": 1273.25,
           "fx": 6.6722,
           "mealPrice": 2934.0,
           "oilPrice": 8411.0,
-          "beanCost": 3942.4,
-          "mealCost": 3231.0,
-          "mealCostLow": 3055.7,
-          "mealCostHigh": 3406.3,
-          "gap": -297.0,
-          "gapPct": -9.2,
+          "beanCost": 3932.1,
+          "mealCost": 3217.9,
+          "mealCostLow": 3042.6,
+          "mealCostHigh": 3393.2,
+          "gap": -283.9,
+          "gapPct": -8.8,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1217,7 +1220,7 @@
       },
       "jan": {
         "cbotSymbol": "ZS=F",
-        "zsCents": 1281.75,
+        "zsCents": 1277.5,
         "zsDate": "2026-12-10",
         "zsExact": false,
         "zsNote": "取不到对应月份的CBOT合约，退回近月连续合约，基准合约可能和升贴水不一致，成本可能有偏差",
@@ -1229,18 +1232,18 @@
         "brazil": {
           "beanPrice": 3896.0,
           "breakeven": 3117.7,
-          "impliedPremium": 97.4,
+          "impliedPremium": 101.6,
           "available": true,
-          "zsCents": 1281.75,
+          "zsCents": 1277.5,
           "fx": 6.6722,
           "mealPrice": 3187.0,
           "oilPrice": 8641.0,
-          "beanCost": 4288.5,
-          "mealCost": 3617.7,
-          "mealCostLow": 3442.4,
-          "mealCostHigh": 3793.0,
-          "gap": -430.7,
-          "gapPct": -11.9,
+          "beanCost": 4276.8,
+          "mealCost": 3602.8,
+          "mealCostLow": 3427.5,
+          "mealCostHigh": 3778.1,
+          "gap": -415.8,
+          "gapPct": -11.5,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1261,18 +1264,18 @@
         "us": {
           "beanPrice": 3896.0,
           "breakeven": 3117.7,
-          "impliedPremium": -24.7,
+          "impliedPremium": -20.4,
           "available": true,
-          "zsCents": 1281.75,
+          "zsCents": 1277.5,
           "fx": 6.6722,
           "mealPrice": 3187.0,
           "oilPrice": 8641.0,
-          "beanCost": 4815.9,
-          "mealCost": 4289.6,
-          "mealCostLow": 4097.3,
-          "mealCostHigh": 4482.0,
-          "gap": -1102.6,
-          "gapPct": -25.7,
+          "beanCost": 4803.1,
+          "mealCost": 4273.3,
+          "mealCostLow": 4080.9,
+          "mealCostHigh": 4465.6,
+          "gap": -1086.3,
+          "gapPct": -25.4,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -21764,7 +21767,7 @@
         "available": true,
         "marketYear": 2026,
         "production": 186000.0,
-        "totalSupply": 224881.0,
+        "totalSupply": 224981.0,
         "countryName": "巴西",
         "debug": {
           "matchedCommodity": {
@@ -21791,7 +21794,7 @@
               "countryCode": "BR",
               "marketYear": "2026",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 4,
               "unitId": 4,
               "value": 50000.0
@@ -21801,7 +21804,7 @@
               "countryCode": "BR",
               "marketYear": "2026",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 20,
               "unitId": 8,
               "value": 37881.0
@@ -21811,7 +21814,7 @@
               "countryCode": "BR",
               "marketYear": "2026",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 28,
               "unitId": 8,
               "value": 186000.0
@@ -21821,27 +21824,27 @@
               "countryCode": "BR",
               "marketYear": "2026",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 57,
               "unitId": 8,
-              "value": 1000.0
+              "value": 1100.0
             },
             {
               "commodityCode": "2222000",
               "countryCode": "BR",
               "marketYear": "2026",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 86,
               "unitId": 8,
-              "value": 224881.0
+              "value": 224981.0
             },
             {
               "commodityCode": "2222000",
               "countryCode": "BR",
               "marketYear": "2026",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 88,
               "unitId": 8,
               "value": 118000.0
@@ -21851,7 +21854,7 @@
               "countryCode": "BR",
               "marketYear": "2026",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 7,
               "unitId": 8,
               "value": 65000.0
@@ -21861,7 +21864,7 @@
               "countryCode": "BR",
               "marketYear": "2026",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 149,
               "unitId": 8,
               "value": 0.0
@@ -21871,7 +21874,7 @@
               "countryCode": "BR",
               "marketYear": "2026",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 161,
               "unitId": 8,
               "value": 4600.0
@@ -21881,7 +21884,7 @@
               "countryCode": "BR",
               "marketYear": "2026",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 125,
               "unitId": 8,
               "value": 69600.0
@@ -21920,7 +21923,7 @@
               "countryCode": "AR",
               "marketYear": "2025",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 4,
               "unitId": 4,
               "value": 16038.0
@@ -21930,7 +21933,7 @@
               "countryCode": "AR",
               "marketYear": "2025",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 20,
               "unitId": 8,
               "value": 24671.0
@@ -21940,7 +21943,7 @@
               "countryCode": "AR",
               "marketYear": "2025",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 28,
               "unitId": 8,
               "value": 49260.0
@@ -21950,7 +21953,7 @@
               "countryCode": "AR",
               "marketYear": "2025",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 57,
               "unitId": 8,
               "value": 7496.0
@@ -21960,7 +21963,7 @@
               "countryCode": "AR",
               "marketYear": "2025",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 86,
               "unitId": 8,
               "value": 81427.0
@@ -21970,27 +21973,27 @@
               "countryCode": "AR",
               "marketYear": "2025",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 88,
               "unitId": 8,
-              "value": 8952.0
+              "value": 8954.0
             },
             {
               "commodityCode": "2222000",
               "countryCode": "AR",
               "marketYear": "2025",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 7,
               "unitId": 8,
-              "value": 42934.0
+              "value": 42943.0
             },
             {
               "commodityCode": "2222000",
               "countryCode": "AR",
               "marketYear": "2025",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 149,
               "unitId": 8,
               "value": 0.0
@@ -22000,7 +22003,7 @@
               "countryCode": "AR",
               "marketYear": "2025",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 161,
               "unitId": 8,
               "value": 5900.0
@@ -22010,10 +22013,10 @@
               "countryCode": "AR",
               "marketYear": "2025",
               "calendarYear": "2026",
-              "month": "11",
+              "month": "12",
               "attributeId": 125,
               "unitId": 8,
-              "value": 48834.0
+              "value": 48843.0
             }
           ]
         }
@@ -22127,13 +22130,13 @@
     "commodity": "Oilseed, Soybean",
     "marketYear": 2026,
     "marketYearLabel": "2026/27",
-    "wasdeVintage": "2026年11月版",
+    "wasdeVintage": "2026年12月版",
     "endingStocks": 8166.0,
     "production": 124478.0,
     "totalSupply": 133735.0,
-    "domesticConsumption": 78758.0,
-    "exports": 46811.0,
-    "crush": 75659.0,
+    "domesticConsumption": 78214.0,
+    "exports": 47355.0,
+    "crush": 75115.0,
     "totalUse": 125569.0,
     "stocksToUsePct": 6.5,
     "unit": "千公吨(USDA PSD标准单位)",
@@ -23121,6 +23124,7 @@
     }
   },
   "carriedKeys": [
+    "hogRatio",
     "mysteelSoyImport",
     "spotBasis"
   ]
