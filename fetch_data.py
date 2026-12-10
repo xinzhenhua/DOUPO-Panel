@@ -5285,6 +5285,38 @@ def carry_forward(result, prev, keys=CARRY_KEYS):
         carried.append(k)
     return carried
 
+
+# 三个合约的日线/小时线/15分钟线没有 value 字段，一次新浪超时就会把整段 K 线写成 available=false，
+# 页面上合约代号变空、K线只剩十几根，量价也跟着不可用。失败时沿用上次成功的整段。
+KLINE_CARRY_KEYS = (
+    "dceM09Daily", "dceM05Daily", "dceM01Daily",
+    "dceM09Hourly", "dceM05Hourly", "dceM01Hourly",
+    "dceM09Min15", "dceM05Min15", "dceM01Min15",
+)
+
+
+def carry_kline(result, prev, keys=KLINE_CARRY_KEYS):
+    """日线抓取失败时沿用上次有 bars 的整段。合约代码变了（换年）则不沿用。"""
+    carried = []
+    if not isinstance(prev, dict):
+        return carried
+    for k in keys:
+        new, old = result.get(k), prev.get(k)
+        if not isinstance(old, dict) or not old.get("available") or not old.get("bars"):
+            continue
+        if isinstance(new, dict) and new.get("available") and new.get("bars"):
+            continue
+        want = ((new or {}).get("debug") or {}).get("symbol") if isinstance(new, dict) else None
+        if want and old.get("symbol") and str(want).upper() != str(old.get("symbol")).upper():
+            continue
+        merged = dict(old)
+        merged["carried"] = True
+        merged["carriedReason"] = str((new or {}).get("reason") or (new or {}).get("error") or "本次抓取失败")[:300]
+        merged["carriedFrom"] = old.get("carriedFrom") or prev.get("generatedAt")
+        result[k] = merged
+        carried.append(k)
+    return carried
+
 # ---------------------------------------------------------------------------
 # 主流程
 # ---------------------------------------------------------------------------
@@ -5422,6 +5454,7 @@ def main():
         except Exception:  # noqa: BLE001
             prev_latest = {}
         carried = carry_forward(result, prev_latest)
+        carried += carry_kline(result, prev_latest)
         carried += apply_usda_carry(result, prev_latest)
         if carried:
             print(f"[WARN] 本次抓取失败，沿用上次成功的值: {', '.join(carried)}", file=sys.stderr)

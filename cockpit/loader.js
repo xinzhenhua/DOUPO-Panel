@@ -250,7 +250,7 @@
     for (const c of KEYS) {
       const s = S.contracts[c];
       D.contracts[c] = {
-        symbol: s.symbol,
+        symbol: s.symbol || ((inp.prices && inp.prices.contracts && inp.prices.contracts[{ sep: 'M09', may: 'M05', jan: 'M01' }[c]]) || {}).symbol || '',
         votes: s.votes.map(v => { const o = {}; for (const k of ['label', 'side', 'signal', 'weight', 'baseWeight', 'q', 'qwhy', 'note']) o[k] = v[k]; return o; }),
         pure: s.pure, confidence: s.confidence || '',
         structure: s.structure ? { n: s.structure.n, direction: s.structure.direction, ratio: s.structure.ratio, thin: s.structure.thin } : null,
