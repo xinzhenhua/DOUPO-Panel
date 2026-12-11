@@ -209,6 +209,7 @@ function planSignals(cs, fsum, basis, opt) {   // basis：planBasis(...).v；不
   o.via = o.fxGo ? 'fx' : o.cShortGo ? 'contango' : null;
   if (o.fxGo) o.longOK = true;
   if (o.cShortGo) o.shortOK = true;
+  if (typeof opt.fall === 'number' && isFinite(opt.fall) && opt.fall >= 0 && o.shortOK) { o.shortOK = false; o.shortBlocked = true; o.via = o.via === 'contango' ? null : o.via; o.cShortGo = false; }   // 平空条件（合计≥0）当天已经成立：再出做空就是刚开就平
   return o;
 }
 /* mode='real'：手数按你填的实际保证金算（占用=你说的资金占比）；mode='bt'：按回测的10%保证金/名义杠杆算（保证金高于10%时实际占用会更高）*/
@@ -240,6 +241,7 @@ function planWhy(sg) {
   if (sg.cShortGo) return '期货高于现货 + 价格趋势向下（候选规则，你已启用）：不要求外资去杠杆';
   if (sg.longOK) return '低位 + 反弹确认 + 外资没有去杠杆' + (sg.basisOK ? ' + 期货不高于现货' : '');
   if (sg.basisBlocked) return '低位 + 反弹确认 + 外资没有去杠杆，但期货高于现货（基差 ' + (sg.basis * 100).toFixed(2) + '%）：按基差过滤不做多';
+  if (sg.shortBlocked) return '最弱席位在去杠杆，但三家合计已经 ≥0：按平空规则当天就会被叫走，不出做空信号';
   if (sg.shortOK) return '外资去杠杆 + 收盘<MA20 + 价格分位 ' + sg.pct.toFixed(0) + '% ≥ ' + TPLAN.SHORT_PCT + '%（高位）';
   if (sg.delev) return sg.below20 ? '外资在去杠杆、价格在MA20下方，但价格分位 ' + (sg.pct == null ? '—' : sg.pct.toFixed(0) + '%') + ' 还不到 ' + TPLAN.SHORT_PCT + '%（不算高位）：不做多，也不做空' : '外资在去杠杆，但收盘还没跌到MA20下方：不做多，也不做空';
   if (sg.pct == null) return '历史价格不足，暂时算不出价格分位';
@@ -508,7 +510,7 @@ function shareHtml() {
 }
 function planSnap() {
   const A = acctGet(), cs = planCloses(), own = planContractCloses(), F = planForeign(D.capital && D.capital.members), h = D.adj ? D.adj : D.hist && D.hist.d && D.hist.d.length ? D.hist : { d: [], c: [] };
-  const hl = h.d.length ? h.d[h.d.length - 1] : ((C().kline || []).slice(-1)[0] || {}).d || null, B = planBasis(D.spotBasis, hl), O = planOptGet(), sig = planSignals(cs, F.min, B.v, { contangoShort: O.cs, fxLong: O.fx, fmax: F.max });
+  const hl = h.d.length ? h.d[h.d.length - 1] : ((C().kline || []).slice(-1)[0] || {}).d || null, B = planBasis(D.spotBasis, hl), O = planOptGet(), sig = planSignals(cs, F.min, B.v, { contangoShort: O.cs, fxLong: O.fx, fmax: F.max, fall: F.used.length ? F.sum : null });
   const px = own.length ? own[own.length - 1] : (cs.length ? cs[cs.length - 1] : planLastPx());
   const any = planOpen(A.trades), pos = curPos(), other = any && !pos ? any : null; let hold = null, mg = null, holdAny = null;
   if (any) { const hs = holdSeries(any), ho = planHold(hs.h, any), ma = hs.own ? (hs.h.c.length >= 20 ? hs.h.c.slice(-20).reduce((a, b) => a + b, 0) / 20 : null) : (sig.ma20 == null ? null : sig.ma20 * ho.k); holdAny = ho;
@@ -716,7 +718,7 @@ function renderSig() {
   let left, right;
   if (!s.pos) {
     left = `<button class="sg ${cls}" data-goplan="1" aria-label="入场信号：${head}。${esc(sub)}。点击查看交易计划"><div class="cl">入场信号（收盘后看一次）· 最近收盘${lastBarD()} ${fmtD(s.px)}</div><div class="hd">${head}</div><div class="sb">${esc(sub)}</div>${s.side && !blocked ? `<div class="sb sb2"><b>${esc(ENTRYNOTE(s.px, s.side))}</b></div>` : ''}${s.size && !blocked ? `<div class="sb sb2">${esc(LIMNOTE())}</div>` : ''}
-    <div class="scs${blocked ? ' dim' : ''}">${chip(sg.lowOK, '低位' + (sg.pct == null ? '' : ' ' + sg.pct.toFixed(0) + '%'))}${chip(sg.confirm, '反弹确认')}${chip(!sg.delev, '外资未去杠杆')}${basisChip(sg, s.B)}<span class="sc sep">空</span>${chip(sg.delev, '外资去杠杆')}${chip(sg.below20, '收盘&lt;MA20')}${chip(sg.highOK, '高位' + (sg.pct == null ? '' : ' ' + sg.pct.toFixed(0) + '%') + '≥' + TPLAN.SHORT_PCT)}${candChips(sg)}<span class="sc sep">外资5日 ${F.used.length ? '最弱 ' + F.minK.replace('期货', '') + ' ' + f2(F.min) + ' 手' : '无数据'}</span></div>${dsl}</button>`;
+    <div class="scs${blocked ? ' dim' : ''}">${chip(sg.lowOK, '低位' + (sg.pct == null ? '' : ' ' + sg.pct.toFixed(0) + '%'))}${chip(sg.confirm, '反弹确认')}${chip(!sg.delev, '外资未去杠杆')}${basisChip(sg, s.B)}<span class="sc sep">空</span>${chip(sg.delev, '外资去杠杆')}${chip(sg.below20, '收盘&lt;MA20')}${chip(sg.highOK, '高位' + (sg.pct == null ? '' : ' ' + sg.pct.toFixed(0) + '%') + '≥' + TPLAN.SHORT_PCT)}${sg.shortBlocked ? chip(false, '合计已回正，不出空') : ''}${candChips(sg)}<span class="sc sep">外资5日 ${F.used.length ? '最弱 ' + F.minK.replace('期货', '') + ' ' + f2(F.min) + ' 手' : '无数据'}</span></div>${dsl}</button>`;
     right = s.other ? (() => { const o = s.other, ck = ['sep', 'may', 'jan'].find(k => String((D.contracts[k] || {}).symbol || '').toLowerCase() === String(o.contract || (D.contracts[autoKey()] || {}).symbol || '').toLowerCase()); return `<button class="sg" ${ck ? `data-ck="${ck}"` : 'data-goplan="toggle"'} aria-label="持仓在另一个合约，点击切换过去"><div class="cl">持仓在另一个合约</div><div class="hd">${esc(o.contract || '—')}</div><div class="sb">${sdName(o.side)} ${fmtD(o.lots)} 手 · 点这里切过去看</div></button>`; })() : `<button class="sg" data-goplan="toggle" aria-label="持仓：空仓。点击展开或收起交易计划"><div class="cl">持仓</div><div class="hd">空仓</div><div class="sb">账户权益 ${fmtD(s.E.equity)} 元（自动）${s.side && s.size ? '<br>成交后点这里「记录开仓」' : ''}</div></button>`;
   } else {
     const m = s.mg, ho = s.hold, t = s.pos, sd = t.side > 0, out = m.action !== '持有', fl = planPnl(t, ho.last), noF = !F.used.length;
@@ -1599,7 +1601,7 @@ ABOUT.plan = ['交易计划怎么用', `<p>页面分「交易」和「研究」�
 <li><b>外资去杠杆</b>：<b>任一</b>席位5日变化 ≤ −2万手（看单个席位，不看合计：席位之间会对冲，例如摩根加仓、高盛减仓）。</li>
 <li><b>做多</b>（四条同时满足）：①价格在近260日 ≤50% 分位；②反弹确认：今天收盘高于5日前，且比前10日最低价高1%以上；③外资没有去杠杆；④期货不高于现货（生意社基差 ≥ 0，v101.84 加）。</li>
 <li><b>基差（v101.84）</b>：生意社豆粕现货价 ÷ 生意社主力合约价 − 1，和回测、本地自动交易同一个源。全品种回测里期货明显高于现货时做多平均是亏的；豆粕自己历史上只过滤 2 笔（回测夏普 1.10→1.12，回撤不变），但 2026 年期货高于现货的天数约一半，以后会常起作用。<b>取不到或数据日和价格日相差 7 天以上时这一条不起作用</b>，按原来三条判断。「期货升水+趋势向下」做空、「外资加杠杆直接做多」是两条候选规则，没有通过稳健性检验，默认不启用：信号条和条件表里只提示「候选（未启用）」，不作为信号、不发提醒；想用的话在「入场信号：数据和口径说明」最后看回测数据，再点「启用」开关（只对这台设备的网页生效）。</li>
-<li><b>做空</b>（三条同时满足，v101.89）：①外资去杠杆（任一席位5日变化 ≤ −2万手）；②收盘价 < MA20；③260日价格分位 ≥ 70%（高位）。离场同前（止损4%、外资三家合计回到≥0、站上MA20）。</li>
+<li><b>做空</b>（三条同时满足，v101.89）：①外资去杠杆（任一席位5日变化 ≤ −2万手）；②收盘价 < MA20；③260日价格分位 ≥ 70%（高位）。三家合计5日已经 ≥0 时不出信号——平空条件当天已经成立，再开就是刚开就平。离场仍是止损4%、外资三家合计回到≥0、站上MA20。</li>
 <li><b>平多</b>（任一触发）：亏4%止损；持仓期间最高浮盈到过 ≥8% 后，从最高价回落4%；外资去杠杆（任一席位 ≤ −2万手）。</li>
 <li><b>平空</b>（任一触发）：亏4%止损；持仓期间最高浮盈到过 ≥8% 后，从最低价反弹4%；外资<b>三家合计</b>5日变化 ≥0（外资回正）；价格站上MA20。</li>
 <li><b>入场价（挂条件单用）</b>：信号出现后，下一个交易日挂<b>限价单</b>：做多 ≤ 信号日收盘价、做空 ≥ 信号日收盘价，当日有效，没成交就作废、不追（第二天信号还在会重新给价）。跳空低开（做空是高开）时按开盘价成交，等于不追高。回测（收盘价限价）：5年终值中位 830万 / 夏普 1.11，95% 的信号能成交，不比开盘市价（735万）差。页面建议价是<b>收盘价回调 0.3%</b>（做空是反弹 0.3%）：成交率约 83%，没成交就作废，回测 5年终值中位 1022万，高于挂收盘价的 830万——但这是少数单的路径、样本小；想求稳就挂收盘价。回调 0.5% 成交率 58%（919万），回调 1% 成交率只剩 22%、终值掉到 337万——<b>回调不要挂得更深</b>。止损价按<b>实际成交价</b>×(1∓4%)重新算，页面给的止损价是按收盘价算的参考。</li>

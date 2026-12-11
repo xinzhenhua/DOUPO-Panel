@@ -139,6 +139,12 @@ let m7=P.planManage({side:-1,entry:3400,peak:3300,last:3540,ma20:3600,fsum:-3000
   eq('空单：最弱席位-2.5万但三家合计+0.5万 → 空单离场(外资回正，看合计)',P.planManage(Object.assign({fsum:-25000,fall:5000},base)).action,'空单离场');
   eq('空单：某席位回到≥0但合计仍<0 → 持有(看合计不看最弱)',P.planManage(Object.assign({fsum:0,fall:-5000},base)).action,'持有');
   eq('多单：最弱席位≤-2万 → 平多，不看合计',P.planManage({side:1,entry:3400,peak:3450,last:3420,ma20:3300,fsum:-25000,fall:5000}).action,'外资去杠杆·平多'); }
+{ const rise=Array.from({length:280},(_,i)=>3000+i), dip=rise.concat(Array.from({length:20},(_,i)=>rise[rise.length-1]-(i+1)*2));
+  const bare=P.planSignals(dip,-25000), blocked=P.planSignals(dip,-25000,null,{fall:5000}), open=P.planSignals(dip,-25000,null,{fall:-1000});
+  eq('高位且在MA20下、最弱≤-2万 → 做空前提成立',[bare.highOK,bare.below20,bare.shortOK],[true,true,true]);
+  eq('合计已≥0 → 不出做空信号',[blocked.shortOK,!!blocked.shortBlocked],[false,true]);
+  eq('合计仍<0 → 做空信号还在',open.shortOK,true);
+  eq('不传合计 → 和原来一样',bare.shortOK,true); }
 { const T=o=>Object.assign({side:1,lots:1,entryD:'2026-10-08',entryPx:3400},o);
   const tr=[T({id:'a',contract:'M2701'})];
   eq('持仓按合约：看 M2701 → 有',P.planOpenFor(tr,'M2701','M2701').id,'a'); eq('持仓按合约：看 M2705 → 没有',P.planOpenFor(tr,'M2705','M2701'),null);
