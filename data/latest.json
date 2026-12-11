@@ -22981,13 +22981,20 @@
           "n": 158,
           "since": "2026-04-13",
           "run": {
-            "direction": null,
-            "days": 0,
-            "total": 0,
-            "since": null,
+            "direction": "up",
+            "days": 7,
+            "total": 40335,
+            "since": "2026-12-02",
             "contract": "M2705"
           },
-          "change5": null,
+          "change5": {
+            "change": 30837,
+            "from": "2026-12-03",
+            "to": "2026-12-10",
+            "contract": "M2705",
+            "n": 5,
+            "approx": 1
+          },
           "change20": null
         }
       },
@@ -23001,13 +23008,19 @@
           "n": 1107,
           "since": "2022-01-04",
           "run": {
-            "direction": null,
-            "days": 0,
-            "total": 0,
-            "since": null,
+            "direction": "down",
+            "days": 4,
+            "total": -14212,
+            "since": "2026-12-07",
             "contract": "M2705"
           },
-          "change5": null,
+          "change5": {
+            "change": -11463,
+            "from": "2026-12-03",
+            "to": "2026-12-10",
+            "contract": "M2705",
+            "n": 5
+          },
           "change20": null
         }
       },
@@ -23016,7 +23029,20 @@
         "change": null,
         "side": null,
         "rank": null,
-        "foreign": true
+        "foreign": true,
+        "history": {
+          "n": 252,
+          "since": "2023-05-19",
+          "run": {
+            "direction": null,
+            "days": 0,
+            "total": 0,
+            "since": null,
+            "contract": null
+          },
+          "change5": null,
+          "change20": null
+        }
       },
       "中粮期货": {
         "net": -213254,
@@ -23028,13 +23054,19 @@
           "n": 1166,
           "since": "2022-01-03",
           "run": {
-            "direction": null,
-            "days": 0,
-            "total": 0,
-            "since": null,
+            "direction": "down",
+            "days": 7,
+            "total": -30632,
+            "since": "2026-12-02",
             "contract": "M2705"
           },
-          "change5": null,
+          "change5": {
+            "change": -23227,
+            "from": "2026-12-03",
+            "to": "2026-12-10",
+            "contract": "M2705",
+            "n": 5
+          },
           "change20": null
         }
       },
@@ -23048,13 +23080,19 @@
           "n": 1160,
           "since": "2022-01-03",
           "run": {
-            "direction": null,
-            "days": 0,
-            "total": 0,
-            "since": null,
+            "direction": "down",
+            "days": 7,
+            "total": -61405,
+            "since": "2026-12-02",
             "contract": "M2705"
           },
-          "change5": null,
+          "change5": {
+            "change": -46564,
+            "from": "2026-12-03",
+            "to": "2026-12-10",
+            "contract": "M2705",
+            "n": 5
+          },
           "change20": null
         }
       }
@@ -23087,32 +23125,78 @@
     "source": "大商所龙虎榜(东方财富，T+1)+日线持仓量(新浪)+CFTC；主力优先用日线持仓量最大的合约，辅以龙虎榜活跃度，并保留昨日主力粘性(≥最优的85%不换月)，避免外资5日序列被换月切断",
     "trend": {
       "高盛期货": {
-        "n": 1,
+        "n": 8,
         "contract": "M2705",
         "high": 120000,
-        "code": "insufficient",
+        "code": "building",
         "last": {
           "d": "2026-12-10",
           "v": 79839
-        }
+        },
+        "run": {
+          "direction": "up",
+          "days": 7,
+          "total": 40335,
+          "since": "2026-12-02"
+        },
+        "dayChange": 3814,
+        "change5": {
+          "change": 30837,
+          "from": "2026-12-03",
+          "to": "2026-12-10"
+        },
+        "peak": {
+          "v": 79839,
+          "d": "2026-12-10"
+        },
+        "drawdown": 0,
+        "drawdownPct": 0.0,
+        "acrossHoliday": false,
+        "approx": true
       },
       "摩根大通": {
-        "n": 1,
+        "n": 8,
         "contract": "M2705",
         "high": null,
-        "code": "insufficient",
+        "code": "retreating",
         "last": {
           "d": "2026-12-10",
           "v": -30609
-        }
+        },
+        "run": {
+          "direction": "down",
+          "days": 4,
+          "total": -14212,
+          "since": "2026-12-07"
+        },
+        "dayChange": -4848,
+        "change5": {
+          "change": -11463,
+          "from": "2026-12-03",
+          "to": "2026-12-10"
+        },
+        "peak": {
+          "v": -9441,
+          "d": "2026-12-01"
+        },
+        "drawdown": 21168,
+        "drawdownPct": null,
+        "acrossHoliday": false,
+        "approx": false
       }
     },
     "verdict": {
-      "code": "insufficient",
+      "code": "build",
       "level": "yellow",
-      "short": "外资多头高位(依据：CFTC管理基金净多到顶；高盛未进榜或不在高位)(趋势暂不可判：同合约连续历史仅1个交易日，攒够3日才判断)",
-      "label": "外资多头高位(依据：CFTC管理基金净多到顶；高盛未进榜或不在高位)(趋势暂不可判：同合约连续历史仅1个交易日，攒够3日才判断)",
-      "lines": [],
+      "short": "外资进场/加仓中",
+      "label": "外资进场/加仓中：高盛净多79,839手，连续7个交易日加仓累计+40,335手",
+      "lines": [
+        "近5个交易日高盛净多+30,837手。",
+        "注：这段里的部分点是下限估计(高盛只进了买方前20，卖方用第20名持仓顶替，该名次约2万多手)，绝对数值可能有几千到2万手的出入，所以看方向和量级，不要看个位数。",
+        "距文档的12万手警戒线：已低于警戒线40,161手。",
+        "CFTC管理基金净多处近156周的94%分位，连续3周增加(周度数据，截至2026-12-01，未反映之后的交易日；CBOT美国市场，与国内高盛是否同向没有验证过)。",
+        "其他外资席位：摩根大通在减仓(连续4日累计-14,212手)，净空30,609手(摩根大通净持仓常在零附近来回，方向意义弱)。"
+      ],
       "evidence": [
         "历史检验(龙虎榜2022-01~2026-10，摩根大通+高盛+瑞银合计，v101.24 校准)：外资3日净加仓≥2万手后，未来10个交易日平均约+1.9%(约31个独立事件，胜率约68%，基准约+0.6%)，方向偏涨；但前半段(2022-24)约+3.5%、后半段(2025-26)约+0.9%，越近越弱，样本仍小；",
         "外资3日净减仓(≥1/2/3万手)之后，未来表现和基准没有明显差别——减仓预示下跌没有证据，所以这里只描述'在撤退'，不写成看空信号；回测里'外资去杠杆时不进场/不加仓'没有降低回撤，只有'去杠杆即离场'能把回撤压低、同时明显压低收益；",

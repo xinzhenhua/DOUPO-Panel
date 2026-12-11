@@ -460,6 +460,123 @@ def change_real(points, n):
 CAPITAL_MEMBER_SERIES = {"高盛期货": "capital_gs_net", "摩根大通": "capital_jpm_net", "瑞银期货": "capital_ubs_net", "中粮期货": "capital_zl_net", "国投期货": "capital_gt_net"}
 
 
+def capital_lookback_path(base_dir=None):
+    return os.path.join(base_dir or HISTORY_DIR, "capital_seat_by_contract.json")
+
+
+def load_capital_lookback(base_dir=None):
+    """换月后新合约自己的席位历史。不写进按日一条的主序列，否则会盖掉上一个主力合约那几天的点。"""
+    try:
+        with open(capital_lookback_path(base_dir), encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_capital_lookback(data, base_dir=None):
+    os.makedirs(base_dir or HISTORY_DIR, exist_ok=True)
+    with open(capital_lookback_path(base_dir), "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def view_same_contract(points, contract, extra):
+    """只留这个合约的点，再用换月补档填上主序列里还没有的日期。算5日变化和趋势用这份，不改主序列。"""
+    own = [p for p in (points or []) if isinstance(p, dict) and (p.get("x") or {}).get("contract") == contract and _is_num(p.get("v"))]
+    have = {p.get("d") for p in own}
+    for p in extra or []:
+        if isinstance(p, dict) and p.get("d") not in have and (p.get("x") or {}).get("contract") == contract and _is_num(p.get("v")):
+            own.append(p)
+            have.add(p.get("d"))
+    own.sort(key=lambda p: p["d"])
+    return own
+
+
+def _recent_trading_days(day, n):
+    d = _to_date(day)
+    out = []
+    if d is None:
+        return out
+    for _ in range(n * 4 + 20):
+        if cn_calendar.dce_is_trading_day_ex(d):
+            out.append(d.isoformat())
+            if len(out) >= n:
+                break
+        d -= _timedelta(days=1)
+    return out
+
+
+def pull_capital_lookback(contract, day, base_dir=None, n=8):
+    """新主力同合约点数不够5日时，从东方财富补这个合约最近几个交易日的席位净持仓。失败只跳过，不影响主流程。"""
+    if not contract or not day:
+        return False
+    try:
+        import json as _json
+        import urllib.request
+        import dce_rank_files
+        import rank_backfill
+    except Exception:  # noqa: BLE001
+        return False
+    days = _recent_trading_days(day, n)
+    lb = load_capital_lookback(base_dir)
+    bucket = lb.setdefault(contract, {})
+    if not isinstance(bucket, dict):
+        bucket = {}
+        lb[contract] = bucket
+
+    def fetch(url):
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://data.eastmoney.com/"})
+        try:
+            with urllib.request.urlopen(req, timeout=15) as r:
+                return _json.loads(r.read().decode("utf-8")), None
+        except Exception as e:  # noqa: BLE001
+            return None, {"error": str(e)[:160]}
+
+    changed = False
+    done = bucket.setdefault("_days", [])
+    if not isinstance(done, list):
+        done = []
+        bucket["_days"] = done
+    for day_s in days:
+        if day_s in done:
+            continue
+        txt, _why = rank_backfill.em_day(fetch, contract, day_s)
+        if not txt:
+            continue
+        try:
+            parsed = dce_rank_files.parse_rank_text(txt)
+        except ValueError:
+            continue
+        for name in CAPITAL_MEMBER_SERIES:
+            have = {p.get("d") for p in (bucket.get(name) or []) if isinstance(p, dict)}
+            if day_s in have:
+                continue
+            net = dce_rank_files.member_net(parsed, name)
+            if not net or not _is_num(net.get("net")):
+                continue
+            legs = dce_rank_files.member_legs(parsed, name) or {}
+            x = {"contract": contract, "lookback": 1}
+            if _is_num(net.get("change")):
+                x["change"] = net["change"]
+            if _is_num(legs.get("L")) and _is_num(legs.get("S")):
+                x["L"], x["S"] = legs["L"], legs["S"]
+            if legs.get("est"):
+                x["est"] = legs["est"]
+            if net.get("approx") or legs.get("est"):
+                x["approx"] = 1
+            bucket.setdefault(name, []).append({"d": day_s, "v": net["net"], "x": x})
+            changed = True
+        done.append(day_s)
+        changed = True
+    if changed:
+        for name, pts in list(bucket.items()):
+            if isinstance(pts, list) and pts and isinstance(pts[0], dict):
+                bucket[name] = sorted(pts, key=lambda p: p.get("d") or "")
+        save_capital_lookback(lb, base_dir)
+    return changed
+
+
 def _prev_trading_day(day):
     d = _to_date(day)
     if d is None:
@@ -509,8 +626,10 @@ def _record_capital(result, base_dir, touched, note):
                 touched.append(key)
             pts_all = series["points"]
             series_points[name] = pts_all
-            m["history"] = {"n": len(pts_all), "since": pts_all[0]["d"] if pts_all else None, "run": consecutive_run(pts_all),
-                            "change5": change_real(pts_all, 5) or change_over(pts_all, 5, bridge=True), "change20": change_over(pts_all, 20)}
+            view = view_same_contract(pts_all, contract, ((load_capital_lookback(base_dir).get(contract) or {}).get(name)))
+            m["history"] = {"n": len(pts_all), "since": pts_all[0]["d"] if pts_all else None, "run": consecutive_run(view),
+                            "change5": change_real(view, 5) or change_over(view, 5, bridge=True), "change20": change_over(view, 20)}
+            series_points[name] = view
         except Exception as e:  # noqa: BLE001 - 历史是锦上添花
             note(key, e)
     try:

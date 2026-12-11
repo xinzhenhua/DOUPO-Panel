@@ -5466,6 +5466,15 @@ def main():
     #   出任何错都只打印警告——历史是锦上添花，绝不能让latest.json写不出来。
     try:
         import history_store
+        _mc = result.get("marketCapital") or {}
+        _sym = ((_mc.get("mainContract") or {}).get("symbol"))
+        _day = str(_mc.get("date") or "")[:10]
+        # 主力刚换月时，新合约在主序列里往往只有当天一个点，5日变化会空。先补这个合约自己最近几天的席位，再记历史。
+        if _sym and _day:
+            try:
+                history_store.pull_capital_lookback(_sym, _day, base_dir=os.path.join(os.path.dirname(OUTPUT_PATH), "history"))
+            except Exception as e:  # noqa: BLE001
+                print(f"[WARN] 换月席位补档失败(不影响其它数据): {type(e).__name__}: {e}", file=sys.stderr)
         history_store.update_and_attach(result, base_dir=os.path.join(os.path.dirname(OUTPUT_PATH), "history"))
     except Exception as e:  # noqa: BLE001
         print(f"[WARN] 历史序列更新失败(不影响其它数据): {type(e).__name__}: {e}", file=sys.stderr)
