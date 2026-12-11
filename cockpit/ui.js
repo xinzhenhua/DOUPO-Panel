@@ -230,9 +230,7 @@ function planManage(o) {   // o: {side, entry, peak, last, ma20, fsum=最弱席�
   const peakR = side * (o.peak / o.entry - 1) * 100;      // 持仓期间出现过的最高浮盈
   const trail = peakR >= TPLAN.ACT && (side > 0 ? o.last <= o.peak * (1 - TPLAN.TRAIL / 100) : o.last >= o.peak * (1 + TPLAN.TRAIL / 100));
   const delevOut = side > 0 && o.fsum <= TPLAN.DELEV;
-  const fxBack = (o.fall != null ? o.fall : o.fsum) >= 0;
-  const stillDelev = o.fsum <= TPLAN.DELEV;   // 开空的那条还在：最弱席位仍≤-2万。这时合计被别的席位对冲成正数，不能刚开就平
-  const shortOut = side < 0 && ((o.ma20 != null && o.last > o.ma20) || (fxBack && !stillDelev));
+  const shortOut = side < 0 && ((o.fall != null ? o.fall : o.fsum) >= 0 || (o.ma20 != null && o.last > o.ma20));
   const action = stop ? '止损' : trail ? '移动止盈' : delevOut ? '外资去杠杆·平多' : shortOut ? '空单离场' : '持有';
   return { r, peakR, stop, trail, delevOut, shortOut, action };
 }
@@ -723,11 +721,9 @@ function renderSig() {
   } else {
     const m = s.mg, ho = s.hold, t = s.pos, sd = t.side > 0, out = m.action !== '持有', fl = planPnl(t, ho.last), noF = !F.used.length;
     const stopPx = t.entryPx * (1 - (sd ? 1 : -1) * TPLAN.STOP / 100), stopGap = Math.abs((stopPx / ho.last - 1) * 100);
-    const why = !out ? '没有触发止损、移动止盈或外资离场' : m.action === '止损' ? `浮亏 ${(-m.r).toFixed(1)}%，已到 ${TPLAN.STOP}% 止损` : m.action === '移动止盈' ? `最高浮盈 ${m.peakR.toFixed(1)}% 后回落已到 ${TPLAN.TRAIL}%` : m.action === '外资去杠杆·平多' ? `${F.minK} 5日 ${f2(F.min)} 手，≤ ${f2(TPLAN.DELEV)}` : (ho.last > (sg.ma20 || 0) * (ho.k || 1) ? '收盘站上MA20' : `外资合计已回正（${f2(F.sum)} 手），且最弱席位已不再 ≤ ${f2(TPLAN.DELEV)}`);
+    const why = !out ? '没有触发止损、移动止盈或外资离场' : m.action === '止损' ? `浮亏 ${(-m.r).toFixed(1)}%，已到 ${TPLAN.STOP}% 止损` : m.action === '移动止盈' ? `最高浮盈 ${m.peakR.toFixed(1)}% 后回落已到 ${TPLAN.TRAIL}%` : m.action === '外资去杠杆·平多' ? `${F.minK} 5日 ${f2(F.min)} 手，≤ ${f2(TPLAN.DELEV)}` : `外资三家合计5日 ${f2(F.sum)} 手（≥0），或价格站上MA20`;
     const trailTxt = m.peakR >= TPLAN.ACT ? '移动止盈已启动' : `移动止盈未启动（最高浮盈 ${m.peakR.toFixed(1)}%<${TPLAN.ACT}%）`;
-    const still = F.min <= TPLAN.DELEV, fxExit = !sd && F.used.length && F.sum >= 0 && !still;
-    const fxTxt = !F.used.length ? '外资合计 无数据' : (still && F.sum >= 0 ? '合计 ' + f2(F.sum) + '，' + F.minK.replace('期货', '') + '仍去杠杆' : '外资合计 ' + f2(F.sum) + (F.sum >= 0 ? '（回正）' : '，未回正'));
-    const fch = sd ? chip(!m.delevOut, m.delevOut ? '外资去杠杆' : '外资未去杠杆') : chip(!fxExit, fxTxt) + (sg.ma20 != null ? chip(!(ho.last > sg.ma20 * ho.k), '未站上MA20') : '');
+    const fch = sd ? chip(!m.delevOut, m.delevOut ? '外资去杠杆' : '外资未去杠杆') : chip(!(F.used.length && F.sum >= 0), '外资合计 ' + (F.used.length ? f2(F.sum) : '无数据') + (F.sum >= 0 && F.used.length ? '（回正）' : '，未回正')) + (sg.ma20 != null ? chip(!(ho.last > sg.ma20 * ho.k), '未站上MA20') : '');
     left = `<button class="sg pos ${out ? 'exit' : 'hold'}" data-goplan="toggle" aria-label="持仓信号：${out ? '该平仓：' + m.action : '继续持有'}。点击展开或收起交易计划"><div class="cl">收盘${lastBarD()} ${fmtD(ho.last)}${liveTxt()}</div><div class="hd">${out ? '该平仓 · ' + esc(m.action) : '继续持有'}</div>${out ? `<div class="sb">${esc(why)}</div>` : ''}
     <div class="scs">${chip(!m.stop, '止损 ' + fmtD(stopPx) + '（距 ' + stopGap.toFixed(1) + '%）')}${chip(!m.trail, m.peakR >= TPLAN.ACT ? '移动止盈已启动' : '移动止盈未启动')}${fch}</div>${blocked ? dsl : ''}</button>`;
     POSLIVE = { t, ho, fl, r: m.r, eq: s.E.equity };
@@ -883,7 +879,7 @@ function planBodyHtml(s) {
       <button class="pbtn" data-act="open">记录开仓</button>`;
   } else {
     const t = s.pos, m = s.mg, ho = s.hold, out = m.action !== '持有', fl = planPnl(t, ho.last), sd = t.side > 0, usage = t.lots * TPLAN.TON * ho.last * (A.margin / 100) / (s.E.equity > 0 ? s.E.equity : 1);
-    const why2 = !out ? '没有触发止损、移动止盈或外资离场。' : m.action === '止损' ? `浮亏 ${(-m.r).toFixed(1)}%，已到 ${TPLAN.STOP}% 止损。` : m.action === '移动止盈' ? `持仓期间最高浮盈 ${m.peakR.toFixed(1)}%（≥${TPLAN.ACT}%），且从${sd ? '最高' : '最低'}价回落已到 ${TPLAN.TRAIL}%。` : m.action === '外资去杠杆·平多' ? `${esc(s.F.minK)} 5日变化 ${f2(s.F.min)} 手，≤ ${f2(TPLAN.DELEV)}。` : (ho.last > (s.sig.ma20 || 0) * (ho.k || 1) ? '收盘已站上MA20。' : `外资合计已回正（${f2(s.F.sum)} 手），且最弱席位已不再 ≤ ${f2(TPLAN.DELEV)}。`);
+    const why2 = !out ? '没有触发止损、移动止盈或外资离场。' : m.action === '止损' ? `浮亏 ${(-m.r).toFixed(1)}%，已到 ${TPLAN.STOP}% 止损。` : m.action === '移动止盈' ? `持仓期间最高浮盈 ${m.peakR.toFixed(1)}%（≥${TPLAN.ACT}%），且从${sd ? '最高' : '最低'}价回落已到 ${TPLAN.TRAIL}%。` : m.action === '外资去杠杆·平多' ? `${esc(s.F.minK)} 5日变化 ${f2(s.F.min)} 手，≤ ${f2(TPLAN.DELEV)}。` : `外资三家合计5日变化 ${f2(s.F.sum)} 手（≥0），或价格已站上MA20。`;
     const trigPx = sd ? ho.peak * (1 - TPLAN.TRAIL / 100) : ho.peak * (1 + TPLAN.TRAIL / 100), stopPx = t.entryPx * (1 - (sd ? 1 : -1) * TPLAN.STOP / 100), actPx = t.entryPx * (1 + (sd ? 1 : -1) * TPLAN.ACT / 100);
     const trailTxt = m.peakR >= TPLAN.ACT ? `已启动：${sd ? '跌破' : '涨过'} ${fmtD(trigPx)} 平仓（距现价 ${Math.abs((trigPx / ho.last - 1) * 100).toFixed(1)}%）` : `未启动（最高浮盈 ${m.peakR.toFixed(1)}% < ${TPLAN.ACT}%）；价格到 ${fmtD(actPx)} 后启动`;
     const dist = x => Math.abs((x / ho.last - 1) * 100).toFixed(1) + '%', card = (l, v, sub, tone, at) => `<div class="hvk${tone ? ' t' + tone : ''}"${at || ''}><i>${l}</i><b>${v}</b>${sub ? `<em>${sub}</em>` : ''}</div>`;
@@ -1603,9 +1599,9 @@ ABOUT.plan = ['交易计划怎么用', `<p>页面分「交易」和「研究」�
 <li><b>外资去杠杆</b>：<b>任一</b>席位5日变化 ≤ −2万手（看单个席位，不看合计：席位之间会对冲，例如摩根加仓、高盛减仓）。</li>
 <li><b>做多</b>（四条同时满足）：①价格在近260日 ≤50% 分位；②反弹确认：今天收盘高于5日前，且比前10日最低价高1%以上；③外资没有去杠杆；④期货不高于现货（生意社基差 ≥ 0，v101.84 加）。</li>
 <li><b>基差（v101.84）</b>：生意社豆粕现货价 ÷ 生意社主力合约价 − 1，和回测、本地自动交易同一个源。全品种回测里期货明显高于现货时做多平均是亏的；豆粕自己历史上只过滤 2 笔（回测夏普 1.10→1.12，回撤不变），但 2026 年期货高于现货的天数约一半，以后会常起作用。<b>取不到或数据日和价格日相差 7 天以上时这一条不起作用</b>，按原来三条判断。「期货升水+趋势向下」做空、「外资加杠杆直接做多」是两条候选规则，没有通过稳健性检验，默认不启用：信号条和条件表里只提示「候选（未启用）」，不作为信号、不发提醒；想用的话在「入场信号：数据和口径说明」最后看回测数据，再点「启用」开关（只对这台设备的网页生效）。</li>
-<li><b>做空</b>（三条同时满足，v101.89）：①外资去杠杆（任一席位5日变化 ≤ −2万手）；②收盘价 < MA20；③260日价格分位 ≥ 70%（高位）。</li>
+<li><b>做空</b>（三条同时满足，v101.89）：①外资去杠杆（任一席位5日变化 ≤ −2万手）；②收盘价 < MA20；③260日价格分位 ≥ 70%（高位）。离场同前（止损4%、外资三家合计回到≥0、站上MA20）。</li>
 <li><b>平多</b>（任一触发）：亏4%止损；持仓期间最高浮盈到过 ≥8% 后，从最高价回落4%；外资去杠杆（任一席位 ≤ −2万手）。</li>
-<li><b>平空</b>（任一触发）：亏4%止损；持仓期间最高浮盈到过 ≥8% 后，从最低价反弹4%；价格站上MA20；外资三家合计5日 ≥0 <b>并且</b>最弱席位已经不再 ≤ −2万。最弱席位还在去杠杆时不平，否则会出现刚按信号开空、马上又叫你平。</li>
+<li><b>平空</b>（任一触发）：亏4%止损；持仓期间最高浮盈到过 ≥8% 后，从最低价反弹4%；外资<b>三家合计</b>5日变化 ≥0（外资回正）；价格站上MA20。</li>
 <li><b>入场价（挂条件单用）</b>：信号出现后，下一个交易日挂<b>限价单</b>：做多 ≤ 信号日收盘价、做空 ≥ 信号日收盘价，当日有效，没成交就作废、不追（第二天信号还在会重新给价）。跳空低开（做空是高开）时按开盘价成交，等于不追高。回测（收盘价限价）：5年终值中位 830万 / 夏普 1.11，95% 的信号能成交，不比开盘市价（735万）差。页面建议价是<b>收盘价回调 0.3%</b>（做空是反弹 0.3%）：成交率约 83%，没成交就作废，回测 5年终值中位 1022万，高于挂收盘价的 830万——但这是少数单的路径、样本小；想求稳就挂收盘价。回调 0.5% 成交率 58%（919万），回调 1% 成交率只剩 22%、终值掉到 337万——<b>回调不要挂得更深</b>。止损价按<b>实际成交价</b>×(1∓4%)重新算，页面给的止损价是按收盘价算的参考。</li>
 <li><b>已有持仓时</b>不加仓；同一时间只持一个方向。</li>
 <li><b>占用阶梯</b>：权益<500万 55%（v102.22 起；此前 60%）；500~1500万 40%；1500~5000万 25%；其后 15%（页面底部可展开）。手数 = 权益×占用 ÷（每吨×10吨×保证金）。没有账户回撤熔断。</li>
