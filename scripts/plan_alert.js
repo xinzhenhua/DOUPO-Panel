@@ -19,6 +19,34 @@ const readText = p => { try { return fs.readFileSync(p, 'utf8'); } catch (_) { r
 const beijingToday = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 const f0 = n => Math.round(n).toLocaleString('en-US'), f2 = n => (n >= 0 ? '+' : '−') + Math.abs(Math.round(n)).toLocaleString('en-US');
 
+/* 和驾驶舱 autoKey 同一条：12–3月看5月合约，4–7月看9月，8–11月看1月。限价必须用这个合约自己的收盘，不能用换月调整连续价（换月后连续价还停在上一个合约的价位）。 */
+function autoKeyOf(nowMs) {
+  const stat = readJson(path.join(ROOT, 'cockpit', 'static.json')) || {};
+  const m = new Date((nowMs || Date.now()) + 8 * 3600e3).getUTCMonth() + 1;
+  for (const k of ['sep', 'may', 'jan']) if ((((stat.ctx || {})[k] || {}).recommendedMonths || []).includes(m)) return k;
+  return 'sep';
+}
+function tradeClose(latest, prices, nowMs) {
+  const key = autoKeyOf(nowMs);
+  const LK = { sep: 'dceM09Daily', may: 'dceM05Daily', jan: 'dceM01Daily' };
+  const PK = { sep: 'M09', may: 'M05', jan: 'M01' };
+  const MK = { sep: 'dceM09Min15', may: 'dceM05Min15', jan: 'dceM01Min15' };
+  const HK = { sep: 'dceM09Hourly', may: 'dceM05Hourly', jan: 'dceM01Hourly' };
+  const daily = (latest || {})[LK[key]] || {};
+  const pc = (((prices || {}).contracts) || {})[PK[key]] || {};
+  const sym = daily.symbol || pc.symbol || '';
+  const same = !!(pc.symbol && sym && String(pc.symbol).toLowerCase() === String(sym).toLowerCase());
+  const map = new Map();
+  const put = (d, c) => { d = String(d || '').slice(0, 10); c = +c; if (/^\d{4}-\d{2}-\d{2}$/.test(d) && c > 0) map.set(d, c); };
+  (daily.bars || []).forEach(b => b && put(b.date, b.close));
+  if (same) (pc.daily || []).forEach(b => b && put(b.date, b.close));
+  CL.provDaily((latest[MK[key]] || {}).bars, (latest[HK[key]] || {}).bars, same ? pc.bars : null).forEach(b => { if (!map.has(b.d)) put(b.d, b.c); });
+  const ds = [...map.keys()].sort();
+  if (!ds.length) return { key, symbol: sym || null, px: null, d: null };
+  const d = ds[ds.length - 1];
+  return { key, symbol: sym || null, px: map.get(d), d };
+}
+
 /* 持仓文件：{side:1|-1, lots, entryD, entryPx}；flat:true 或缺字段 = 空仓 */
 function normPosition(p) {
   if (!p || p.flat) return null;
@@ -51,7 +79,8 @@ function compute(dataDir, opts) {
   const B = P.planBasis(latest.spotBasis, lastD);   // v101.84：做多第④条，取不到 → B.v=null → 原规则
   const sig = cs.length >= 11 ? P.planSignals(cs, F.min, B.v) : { pct: null, ma20: null, ma60: null, confirm: false, delev: false, lowOK: false, trendDn: false, below20: false, highOK: false, longOK: false, shortOK: false };
   const side = gate.ok ? (sig.longOK ? 1 : sig.shortOK ? -1 : 0) : 0;
-  const px = cs.length ? cs[cs.length - 1] : null;
+  const trade = tradeClose(latest, opts.prices, opts.nowMs || Date.now());
+  const px = trade.px != null ? trade.px : (cs.length ? cs[cs.length - 1] : null);
   const pos = normPosition(opts.position);
   let hold = null, mg = null;
   if (pos && h.d.length) { hold = P.planHold(h, pos); mg = P.planManage({ side: pos.side, entry: pos.entryPx, peak: hold.peak, last: hold.last, ma20: sig.ma20 == null ? null : sig.ma20 * hold.k, fsum: F.min, fall: F.sum }); }
@@ -100,7 +129,7 @@ function compute(dataDir, opts) {
         body: L.n + ' ' + f0(L.v) + '，' + (lb ? '盘中价 ' : '收盘价 ') + f0(cur) + '。' });
     });
   }
-  return { today, priceDate: lastD, adj: !!adj, px, side, gate: { ok: gate.ok, level: gate.level, reasons: gate.reasons, warn: gate.warn }, fsum: F.min, fsumAll: F.sum, foreign: F.parts,
+  return { today, priceDate: trade.d || lastD, contract: trade.symbol, adj: !!adj, px, side, gate: { ok: gate.ok, level: gate.level, reasons: gate.reasons, warn: gate.warn }, fsum: F.min, fsumAll: F.sum, foreign: F.parts,
            sig: { pct: sig.pct, confirm: sig.confirm, delev: sig.delev, lowOK: sig.lowOK, below20: !!sig.below20, highOK: !!sig.highOK, trendDn: sig.trendDn, longOK: sig.longOK, shortOK: sig.shortOK, basisOK: sig.basisOK, basisBlocked: !!sig.basisBlocked, contangoShort: !!sig.contangoShort, basis: sig.basis },
            basis: B,
            position: pos, manage: mg ? { action: mg.action, r: mg.r, peakR: mg.peakR } : null, events: ev };
@@ -114,4 +143,4 @@ function main(argv) {
   console.error(`[提醒] 价格日 ${out.priceDate} · ${out.gate.ok ? '数据可用' : '数据不足'} · 入场信号 ${out.side || '无'} · 持仓 ${out.position ? (out.position.side > 0 ? '多' : '空') + out.position.lots + '手' : '空仓'} · 事件 ${out.events.length} 个`);
 }
 if (require.main === module) main(process.argv.slice(2));
-module.exports = { compute, normPosition, loadPlan };
+module.exports = { compute, normPosition, loadPlan, tradeClose, autoKeyOf };

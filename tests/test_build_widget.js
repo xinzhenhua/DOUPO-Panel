@@ -71,7 +71,7 @@ if (w.signal.state === 'long' || w.signal.state === 'short') {   // v102.14 有�
   eq('signal.en 止损 = 限价×(1∓4%)；signal.stop 同值', [e.stop, w.signal.stop], [Math.round(e.lim * (1 - sg * 0.04)), e.stop], 1);
   eq('signal.en 启动价 = 限价×(1±8%)', e.act, Math.round(e.lim * (1 + sg * 0.08)), 1);
 } else eq('无信号时 signal.en=null', w.signal.en, null);
-const px = w.signal.ref;   // 信号用的收盘参考价(换月调整价)
+const px = w.signal.ref;   // 信号用的收盘参考价（当前建议交易合约的收盘，不是换月调整连续价）
 const sym = w.contract.symbol;
 // 多单：开仓日取近半年里一个比现价低很多的日子，浮盈远超启动价8%（注意：开仓价和当天收盘差>2%会被页面逻辑按换月折算，所以必须用真实历史收盘价）
 const rows = fs.readFileSync(path.join(ROOT, 'data', 'raw', 'seasonal', 'M0_daily.csv'), 'utf8').trim().split('\n').slice(1).map(l => l.split(','));
