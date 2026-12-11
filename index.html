@@ -30,7 +30,7 @@
   --amber:#EBBB4A; --shadow:0 10px 32px rgba(0,0,0,.55);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
+html,body{height:100%;overflow-x:hidden;max-width:100%}
 body{background:var(--bg);color:var(--ink);font:400 14px/1.5 var(--font);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
 button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
@@ -97,7 +97,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px so
 
 
 /* ===== 交易信号条（首页） ===== */
-.sigbar{display:grid;grid-template-columns:1.55fr 1fr;border-bottom:1px solid var(--line);flex:none}
+.sigbar{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--line);flex:none;width:100%}
 .sg{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 20px;text-align:left;border-right:1px solid var(--line);min-width:0}
 .sg:last-child{border-right:0}
 .sg:hover{background:var(--focusS)}
@@ -135,7 +135,7 @@ body.mode-research .tradepane{display:none}
 .dsl.ok{background:rgba(46,160,90,.14);color:var(--ink)}.dsl.part{background:rgba(224,160,40,.18);color:var(--ink)}.dsl.bad{background:rgba(220,60,60,.18);color:var(--ink);font-weight:600}
 .sg.gate{background:color-mix(in srgb,var(--amber) 10%,transparent)} .sg.gate .hd{color:var(--amber)}
 .scs.dim{opacity:.45}
-@media(min-width:900px){.sigbar .hd{font-size:22px}}
+@media(min-width:900px){.sigbar{grid-template-columns:1.55fr 1fr}.sigbar .hd{font-size:22px}}
 
 /* ===== 检查条 ===== */
 .checks{display:flex;align-items:center;gap:2px;height:40px;padding:0 14px;border-bottom:1px solid var(--line);flex:none;overflow-x:auto;scrollbar-width:none}
@@ -151,8 +151,8 @@ body.mode-research .tradepane{display:none}
 .rule{margin-left:auto;font-size:12.5px;color:var(--ink3);padding:5px 10px;border-radius:4px;white-space:nowrap}
 .rule:hover{background:var(--focusS);color:var(--ink)}
 
-/* ===== 主体：左图表，右趋势墙 ===== */
-.main{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);flex:1 1 auto;min-height:0}
+/* 手机默认单列。两列只在宽屏打开，避免窄屏媒体查询没生效时右边空出 57% */
+.main{display:flex;flex-direction:column;width:100%;max-width:100%;flex:1 1 auto;min-height:0;min-width:0}
 .chart{border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0;min-height:0;padding:14px 20px 12px;overflow-y:auto}
 .ch-h{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex:none}
 .ch-h .t{font-weight:600;font-size:14px}
@@ -322,7 +322,8 @@ body.ex .why{display:block}
   .checks{height:44px;padding:0 8px;overflow-x:auto;flex-wrap:nowrap}
   .lp{padding:5px 9px}
   .sp1{display:none} .rule{margin-left:0}
-  .main{display:block}
+  .main{display:block;width:100%;max-width:100%}
+  .tb3x td.n{white-space:normal;overflow-wrap:anywhere}
   .chart{border-right:0;border-bottom:1px solid var(--line);padding:12px 14px}
   .kl{height:320px;flex:none}
   .wh{padding:8px 14px;height:auto;min-height:44px;flex-wrap:wrap;gap:6px 10px}
@@ -429,6 +430,7 @@ body.cc-on{overflow:hidden}
 .dsl{white-space:normal}
 .plgrid{display:flex;flex-direction:column}.ps1{order:1}.ps2{order:2}.ps3{order:3}.ps4{order:4}.ps5{order:5}
 @media(min-width:900px){
+ .main{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
  body.mode-trade .main{grid-template-columns:minmax(0,34fr) minmax(0,66fr)}
  body.mode-trade .plgrid{display:block;column-count:2;column-gap:28px;column-fill:balance}
  .ps{break-inside:avoid;min-width:0}
@@ -555,7 +557,7 @@ body.v-ru.mode-research .rutr{display:none}
 .ruapp .rutr table{width:100%}.ruapp .rutr .tb3x td,.ruapp .rutr .tb3x th{white-space:normal}
 @media(max-width:899px){.rutr{padding:6px 14px 28px}.ruapp .rutr .tbpl{font-size:12.5px}.ruapp .rucheck{padding:8px 0}}
 /* ===== 橡胶页：复用豆粕页的信号条/背景卡/价格图/趋势墙样式，下面只补差异 ===== */
-.ruapp .main{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);flex:none;min-height:0}
+.ruapp .main{display:flex;flex-direction:column;width:100%;max-width:100%;flex:none;min-height:0;min-width:0}
 .ruapp .chart{overflow:visible}
 .ruapp .rwall .tiles.blocks{flex:none}
 .ruapp .rwall .blk{flex:none}
@@ -584,6 +586,7 @@ body.v-ru.mode-research .rutr{display:none}
 
 /* v102.10 橡胶页（电脑）一屏装下、不滚动；规则：以后每个新品种的电脑页都必须一屏，说明类内容放「说明与明细」弹层 */
 @media(min-width:900px){
+  .ruapp .main{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
   body.v-ru .ruapp{display:flex;flex-direction:column;overflow:hidden;min-height:0}
   body.v-ru .ruapp>.sigbar{flex:none}
   body.v-ru:not(.mode-trade) .ruapp .rure{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
