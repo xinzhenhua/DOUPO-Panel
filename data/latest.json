@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15T14:07:00.618111+00:00",
+  "generatedAt": "2026-12-15T15:07:11.234203+00:00",
   "cbotPrice": {
     "available": true,
-    "price": 338.7,
-    "change": -4.3,
-    "changePct": -1.25,
+    "price": 338.0,
+    "change": -5.0,
+    "changePct": -1.46,
     "asOf": "2026-12-15T05:00:00+00:00",
     "source": "Yahoo Finance (非官方接口，仅供参考)"
   },
@@ -876,7 +876,10 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    }
+    },
+    "carried": true,
+    "carriedReason": "生猪价格(外三元)获取失败: akshare猪粮比/生猪产能接口调用失败(已重试2次): HTTPSConnectionPool(host='xt.yangzhu.vip', port=443): Max retries exceeded with url: /data/getzhujiahitsdata?ptype=1&areano=-1&datetype=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='xt.yangzhu.vip', port=443) at 0x7ec349d74ed0>, 'Connection to x",
+    "carriedFrom": "2026-12-15T14:07:00.618111+00:00"
   },
   "sowInventory": {
     "available": true,
@@ -1088,11 +1091,11 @@
   },
   "costAnchor": {
     "available": true,
-    "fx": 6.692,
+    "fx": 6.6986,
     "contracts": {
       "sep": {
         "cbotSymbol": "ZSN27.CBT",
-        "zsCents": 1249.5,
+        "zsCents": 1250.25,
         "zsDate": "2026-12-15",
         "zsExact": true,
         "zsNote": "",
@@ -1104,18 +1107,18 @@
         "brazil": {
           "beanPrice": 3642.0,
           "breakeven": 2930.6,
-          "impliedPremium": 33.6,
+          "impliedPremium": 31.5,
           "available": true,
-          "zsCents": 1249.5,
-          "fx": 6.692,
+          "zsCents": 1250.25,
+          "fx": 6.6986,
           "mealPrice": 2963.0,
           "oilPrice": 8062.0,
-          "beanCost": 4004.9,
-          "mealCost": 3392.9,
-          "mealCostLow": 3217.0,
-          "mealCostHigh": 3568.7,
-          "gap": -429.9,
-          "gapPct": -12.7,
+          "beanCost": 4010.8,
+          "mealCost": 3400.4,
+          "mealCostLow": 3224.4,
+          "mealCostHigh": 3576.4,
+          "gap": -437.4,
+          "gapPct": -12.9,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1136,18 +1139,18 @@
         "us": {
           "beanPrice": 3642.0,
           "breakeven": 2930.6,
-          "impliedPremium": -80.0,
+          "impliedPremium": -81.9,
           "available": true,
-          "zsCents": 1249.5,
-          "fx": 6.692,
+          "zsCents": 1250.25,
+          "fx": 6.6986,
           "mealPrice": 2963.0,
           "oilPrice": 8062.0,
-          "beanCost": 4695.9,
-          "mealCost": 4273.2,
-          "mealCostLow": 4080.3,
-          "mealCostHigh": 4466.1,
-          "gap": -1310.2,
-          "gapPct": -30.7,
+          "beanCost": 4702.7,
+          "mealCost": 4281.9,
+          "mealCostLow": 4088.8,
+          "mealCostHigh": 4475.0,
+          "gap": -1318.9,
+          "gapPct": -30.8,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1168,7 +1171,7 @@
       },
       "may": {
         "cbotSymbol": "ZSH27.CBT",
-        "zsCents": 1242.5,
+        "zsCents": 1241.0,
         "zsDate": "2026-12-15",
         "zsExact": true,
         "zsNote": "",
@@ -1180,17 +1183,17 @@
         "brazil": {
           "beanPrice": 3551.0,
           "breakeven": 2782.9,
-          "impliedPremium": 7.6,
+          "impliedPremium": 7.9,
           "available": true,
-          "zsCents": 1242.5,
-          "fx": 6.692,
+          "zsCents": 1241.0,
+          "fx": 6.6986,
           "mealPrice": 2844.0,
           "oilPrice": 8197.0,
-          "beanCost": 3858.5,
-          "mealCost": 3174.7,
-          "mealCostLow": 2998.8,
-          "mealCostHigh": 3350.5,
-          "gap": -330.7,
+          "beanCost": 3858.1,
+          "mealCost": 3174.1,
+          "mealCostLow": 2998.1,
+          "mealCostHigh": 3350.1,
+          "gap": -330.1,
           "gapPct": -10.4,
           "position": "below",
           "params": {
@@ -1216,7 +1219,7 @@
       },
       "jan": {
         "cbotSymbol": "ZS=F",
-        "zsCents": 1244.25,
+        "zsCents": 1243.5,
         "zsDate": "2026-12-15",
         "zsExact": false,
         "zsNote": "取不到对应月份的CBOT合约，退回近月连续合约，基准合约可能和升贴水不一致，成本可能有偏差",
@@ -1228,17 +1231,17 @@
         "brazil": {
           "beanPrice": 3765.0,
           "breakeven": 2999.9,
-          "impliedPremium": 83.4,
+          "impliedPremium": 82.8,
           "available": true,
-          "zsCents": 1244.25,
-          "fx": 6.692,
+          "zsCents": 1243.5,
+          "fx": 6.6986,
           "mealPrice": 3086.0,
           "oilPrice": 8433.0,
-          "beanCost": 4197.4,
-          "mealCost": 3550.7,
-          "mealCostLow": 3374.9,
-          "mealCostHigh": 3726.5,
-          "gap": -464.7,
+          "beanCost": 4199.4,
+          "mealCost": 3553.2,
+          "mealCostLow": 3377.2,
+          "mealCostHigh": 3729.2,
+          "gap": -467.2,
           "gapPct": -13.1,
           "position": "below",
           "params": {
@@ -1260,18 +1263,18 @@
         "us": {
           "beanPrice": 3765.0,
           "breakeven": 2999.9,
-          "impliedPremium": -34.1,
+          "impliedPremium": -34.6,
           "available": true,
-          "zsCents": 1244.25,
-          "fx": 6.692,
+          "zsCents": 1243.5,
+          "fx": 6.6986,
           "mealPrice": 3086.0,
           "oilPrice": 8433.0,
-          "beanCost": 4716.4,
-          "mealCost": 4211.8,
-          "mealCostLow": 4018.9,
-          "mealCostHigh": 4404.7,
-          "gap": -1125.8,
-          "gapPct": -26.7,
+          "beanCost": 4718.6,
+          "mealCost": 4214.7,
+          "mealCostLow": 4021.6,
+          "mealCostHigh": 4407.8,
+          "gap": -1128.7,
+          "gapPct": -26.8,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1291,7 +1294,7 @@
         }
       }
     },
-    "fxDate": "2026-12-14",
+    "fxDate": "2026-12-15",
     "source": "CBOT美豆对应月份合约(Yahoo,非官方) + Frankfurter汇率 + 榨利卡盘面价"
   },
   "brazilPlantingProgress": {
@@ -2429,6 +2432,7 @@
           "lon": -90.6646,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-90.6646%2C+%22y%22%3A+42.5006%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
+          "error": "HTTP 504: Gateway Time-out",
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point3": {
@@ -2450,6 +2454,7 @@
           "lon": -91.6656,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-91.6656%2C+%22y%22%3A+41.9779%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
+          "error": "HTTP 504: Gateway Time-out",
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point6": {
@@ -5370,11 +5375,11 @@
       {
         "datetime": "2026-12-15 23:00:00",
         "open": 2955.0,
-        "high": 2955.0,
-        "low": 2951.0,
+        "high": 2957.0,
+        "low": 2950.0,
         "close": 2955.0,
-        "volume": 44.0,
-        "hold": 365014.0
+        "volume": 327.0,
+        "hold": 366205.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -5384,33 +5389,6 @@
     "symbol": "M2709",
     "totalBarsReturned": 300,
     "bars": [
-      {
-        "datetime": "2026-11-26 22:15:00",
-        "open": 2957.0,
-        "high": 2958.0,
-        "low": 2955.0,
-        "close": 2958.0,
-        "volume": 1526.0,
-        "hold": 312938.0
-      },
-      {
-        "datetime": "2026-11-26 22:30:00",
-        "open": 2958.0,
-        "high": 2961.0,
-        "low": 2958.0,
-        "close": 2961.0,
-        "volume": 1630.0,
-        "hold": 312371.0
-      },
-      {
-        "datetime": "2026-11-26 22:45:00",
-        "open": 2961.0,
-        "high": 2963.0,
-        "low": 2960.0,
-        "close": 2962.0,
-        "volume": 887.0,
-        "hold": 311796.0
-      },
       {
         "datetime": "2026-11-26 23:00:00",
         "open": 2963.0,
@@ -8078,11 +8056,38 @@
       {
         "datetime": "2026-12-15 22:15:00",
         "open": 2955.0,
-        "high": 2955.0,
+        "high": 2956.0,
         "low": 2951.0,
+        "close": 2956.0,
+        "volume": 3087.0,
+        "hold": 365965.0
+      },
+      {
+        "datetime": "2026-12-15 22:30:00",
+        "open": 2956.0,
+        "high": 2957.0,
+        "low": 2954.0,
         "close": 2955.0,
-        "volume": 44.0,
-        "hold": 365014.0
+        "volume": 1470.0,
+        "hold": 366455.0
+      },
+      {
+        "datetime": "2026-12-15 22:45:00",
+        "open": 2954.0,
+        "high": 2957.0,
+        "low": 2951.0,
+        "close": 2951.0,
+        "volume": 1995.0,
+        "hold": 366374.0
+      },
+      {
+        "datetime": "2026-12-15 23:00:00",
+        "open": 2951.0,
+        "high": 2957.0,
+        "low": 2950.0,
+        "close": 2955.0,
+        "volume": 327.0,
+        "hold": 366205.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -11144,11 +11149,11 @@
       {
         "datetime": "2026-12-15 23:00:00",
         "open": 2837.0,
-        "high": 2837.0,
+        "high": 2841.0,
         "low": 2834.0,
-        "close": 2836.0,
-        "volume": 3.0,
-        "hold": 1865424.0
+        "close": 2837.0,
+        "volume": 6133.0,
+        "hold": 1861571.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -11158,33 +11163,6 @@
     "symbol": "M2705",
     "totalBarsReturned": 300,
     "bars": [
-      {
-        "datetime": "2026-11-26 22:15:00",
-        "open": 2857.0,
-        "high": 2862.0,
-        "low": 2857.0,
-        "close": 2861.0,
-        "volume": 12.0,
-        "hold": 1174420.0
-      },
-      {
-        "datetime": "2026-11-26 22:30:00",
-        "open": 2861.0,
-        "high": 2866.0,
-        "low": 2861.0,
-        "close": 2865.0,
-        "volume": 44.0,
-        "hold": 1175072.0
-      },
-      {
-        "datetime": "2026-11-26 22:45:00",
-        "open": 2865.0,
-        "high": 2867.0,
-        "low": 2863.0,
-        "close": 2867.0,
-        "volume": 1565.0,
-        "hold": 1173228.0
-      },
       {
         "datetime": "2026-11-26 23:00:00",
         "open": 2867.0,
@@ -13854,9 +13832,36 @@
         "open": 2837.0,
         "high": 2837.0,
         "low": 2834.0,
-        "close": 2836.0,
-        "volume": 3.0,
-        "hold": 1865424.0
+        "close": 2837.0,
+        "volume": 17236.0,
+        "hold": 1867230.0
+      },
+      {
+        "datetime": "2026-12-15 22:30:00",
+        "open": 2837.0,
+        "high": 2838.0,
+        "low": 2836.0,
+        "close": 2838.0,
+        "volume": 2837.0,
+        "hold": 1865211.0
+      },
+      {
+        "datetime": "2026-12-15 22:45:00",
+        "open": 2838.0,
+        "high": 2840.0,
+        "low": 2834.0,
+        "close": 2835.0,
+        "volume": 30321.0,
+        "hold": 1863639.0
+      },
+      {
+        "datetime": "2026-12-15 23:00:00",
+        "open": 2834.0,
+        "high": 2841.0,
+        "low": 2834.0,
+        "close": 2837.0,
+        "volume": 6133.0,
+        "hold": 1861571.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -17688,11 +17693,11 @@
       {
         "datetime": "2026-12-15 23:00:00",
         "open": 3066.0,
-        "high": 3068.0,
-        "low": 3063.0,
+        "high": 3069.0,
+        "low": 3061.0,
         "close": 3065.0,
-        "volume": 2.0,
-        "hold": 800341.0
+        "volume": 3514.0,
+        "hold": 788583.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -17702,33 +17707,6 @@
     "symbol": "M2701",
     "totalBarsReturned": 300,
     "bars": [
-      {
-        "datetime": "2026-11-26 22:15:00",
-        "open": 3145.0,
-        "high": 3148.0,
-        "low": 3142.0,
-        "close": 3148.0,
-        "volume": 32.0,
-        "hold": 1697324.0
-      },
-      {
-        "datetime": "2026-11-26 22:30:00",
-        "open": 3148.0,
-        "high": 3152.0,
-        "low": 3147.0,
-        "close": 3151.0,
-        "volume": 9.0,
-        "hold": 1696995.0
-      },
-      {
-        "datetime": "2026-11-26 22:45:00",
-        "open": 3152.0,
-        "high": 3153.0,
-        "low": 3148.0,
-        "close": 3153.0,
-        "volume": 1664.0,
-        "hold": 1696555.0
-      },
       {
         "datetime": "2026-11-26 23:00:00",
         "open": 3152.0,
@@ -20399,8 +20377,35 @@
         "high": 3068.0,
         "low": 3063.0,
         "close": 3065.0,
-        "volume": 2.0,
-        "hold": 800308.0
+        "volume": 5723.0,
+        "hold": 800162.0
+      },
+      {
+        "datetime": "2026-12-15 22:30:00",
+        "open": 3066.0,
+        "high": 3066.0,
+        "low": 3063.0,
+        "close": 3065.0,
+        "volume": 8934.0,
+        "hold": 797800.0
+      },
+      {
+        "datetime": "2026-12-15 22:45:00",
+        "open": 3065.0,
+        "high": 3067.0,
+        "low": 3061.0,
+        "close": 3062.0,
+        "volume": 11020.0,
+        "hold": 795466.0
+      },
+      {
+        "datetime": "2026-12-15 23:00:00",
+        "open": 3063.0,
+        "high": 3069.0,
+        "low": 3061.0,
+        "close": 3065.0,
+        "volume": 3514.0,
+        "hold": 788583.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -23273,6 +23278,7 @@
     }
   },
   "carriedKeys": [
+    "hogRatio",
     "mysteelSoyImport",
     "spotBasis"
   ]
