@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15T10:46:46.790254+00:00",
+  "generatedAt": "2026-12-15T11:21:14.960171+00:00",
   "cbotPrice": {
     "available": true,
-    "price": 338.5,
-    "change": -4.5,
-    "changePct": -1.31,
+    "price": 338.2,
+    "change": -4.8,
+    "changePct": -1.4,
     "asOf": "2026-12-15T05:00:00+00:00",
     "source": "Yahoo Finance (非官方接口，仅供参考)"
   },
@@ -876,10 +876,7 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    },
-    "carried": true,
-    "carriedReason": "生猪价格(外三元)获取失败: akshare猪粮比/生猪产能接口调用失败(已重试2次): HTTPSConnectionPool(host='xt.yangzhu.vip', port=443): Max retries exceeded with url: /data/getzhujiahitsdata?ptype=1&areano=-1&datetype=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='xt.yangzhu.vip', port=443) at 0x79a4447782d0>, 'Connection to x",
-    "carriedFrom": "2026-12-15T09:36:21.676231+00:00"
+    }
   },
   "sowInventory": {
     "available": true,
@@ -959,8 +956,39 @@
       }
     },
     "may": {
-      "available": false,
-      "reason": "以下合约价格缺失，无法计算压榨利润: 豆粕M2705(akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10))"
+      "available": true,
+      "contractMonth": 5,
+      "date": "2026-12-15",
+      "datesAligned": true,
+      "mealSymbol": "M2705",
+      "mealPrice": 2844.0,
+      "oilSymbol": "Y2705",
+      "oilPrice": 8197.0,
+      "beanSymbol": "B2705",
+      "beanPrice": 3551.0,
+      "grossMargin": 198.0,
+      "yieldMeal": 0.785,
+      "yieldOil": 0.185,
+      "source": "DCE豆粕/豆油/豆二盘面价格(新浪财经，经akshare获取)算出的盘面毛利，未扣加工费",
+      "history": {
+        "n": 648,
+        "minPoints": 12,
+        "asOf": "2026-12-15",
+        "since": "2018-12-03",
+        "percentile": 87.5,
+        "min": 39.0,
+        "max": 238.2,
+        "median": 141.6,
+        "seasonal": {
+          "month": 12,
+          "n": 176,
+          "percentile": 88.6,
+          "median": 119.95
+        },
+        "cohort": null,
+        "sparse": null,
+        "window": null
+      }
     },
     "jan": {
       "available": true,
@@ -1064,7 +1092,7 @@
     "contracts": {
       "sep": {
         "cbotSymbol": "ZSN27.CBT",
-        "zsCents": 1245.75,
+        "zsCents": 1247.0,
         "zsDate": "2026-12-15",
         "zsExact": true,
         "zsNote": "",
@@ -1076,18 +1104,18 @@
         "brazil": {
           "beanPrice": 3642.0,
           "breakeven": 2930.6,
-          "impliedPremium": 37.3,
+          "impliedPremium": 36.1,
           "available": true,
-          "zsCents": 1245.75,
+          "zsCents": 1247.0,
           "fx": 6.692,
           "mealPrice": 2963.0,
           "oilPrice": 8062.0,
-          "beanCost": 3994.5,
-          "mealCost": 3379.7,
-          "mealCostLow": 3203.8,
-          "mealCostHigh": 3555.5,
-          "gap": -416.7,
-          "gapPct": -12.3,
+          "beanCost": 3998.0,
+          "mealCost": 3384.1,
+          "mealCostLow": 3208.2,
+          "mealCostHigh": 3559.9,
+          "gap": -421.1,
+          "gapPct": -12.4,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1108,18 +1136,18 @@
         "us": {
           "beanPrice": 3642.0,
           "breakeven": 2930.6,
-          "impliedPremium": -76.2,
+          "impliedPremium": -77.5,
           "available": true,
-          "zsCents": 1245.75,
+          "zsCents": 1247.0,
           "fx": 6.692,
           "mealPrice": 2963.0,
           "oilPrice": 8062.0,
-          "beanCost": 4684.6,
-          "mealCost": 4258.7,
-          "mealCostLow": 4065.8,
-          "mealCostHigh": 4451.6,
-          "gap": -1295.7,
-          "gapPct": -30.4,
+          "beanCost": 4688.3,
+          "mealCost": 4263.5,
+          "mealCostLow": 4070.6,
+          "mealCostHigh": 4456.4,
+          "gap": -1300.5,
+          "gapPct": -30.5,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1138,9 +1166,57 @@
           "note": "成本参照，不是回测过的信号：升贴水无历史数据无法回测；盘面低于理论成本不等于会涨(压榨利润可为负、成本也会跟着美豆变)。"
         }
       },
+      "may": {
+        "cbotSymbol": "ZSH27.CBT",
+        "zsCents": 1241.5,
+        "zsDate": "2026-12-15",
+        "zsExact": true,
+        "zsNote": "",
+        "mealSymbol": "M2705",
+        "mealPrice": 2844.0,
+        "oilPrice": 8197.0,
+        "priceDate": "2026-12-15",
+        "primary": "brazil",
+        "brazil": {
+          "beanPrice": 3551.0,
+          "breakeven": 2782.9,
+          "impliedPremium": 8.6,
+          "available": true,
+          "zsCents": 1241.5,
+          "fx": 6.692,
+          "mealPrice": 2844.0,
+          "oilPrice": 8197.0,
+          "beanCost": 3855.8,
+          "mealCost": 3171.1,
+          "mealCostLow": 2995.3,
+          "mealCostHigh": 3347.0,
+          "gap": -327.1,
+          "gapPct": -10.3,
+          "position": "below",
+          "params": {
+            "asof": "2026-10-10",
+            "premium_step": 50,
+            "vat": 0.09,
+            "port_fee": 100,
+            "crush_fee": 150,
+            "label": "巴西豆",
+            "tariff": 0.03,
+            "premium_cents": 119,
+            "premium_confirmed": false,
+            "source_note": "关税3%(最惠国)、压榨费150(Mysteel)；升贴水250美分取公开报价区间(约220~310)中间偏低，增值税9%、港杂100为经验口径",
+            "ship": "2027年2~3月船期",
+            "note": "巴西2月130~135(中值132.5)、3月100~112(中值106)，平均约119，对CBOT 3月(H)。阿根廷豆没有单独报价。Mysteel 2026-04-22快照(使用者提供，未逐条核实)；升贴水波动频繁，两周可变20美分以上"
+          },
+          "note": "成本参照，不是回测过的信号：升贴水无历史数据无法回测；盘面低于理论成本不等于会涨(压榨利润可为负、成本也会跟着美豆变)。"
+        },
+        "us": {
+          "available": false,
+          "reason": "该合约对应的船期没有这个豆源的报价(或不是主要来源)，不编数"
+        }
+      },
       "jan": {
         "cbotSymbol": "ZS=F",
-        "zsCents": 1243.0,
+        "zsCents": 1243.75,
         "zsDate": "2026-12-15",
         "zsExact": false,
         "zsNote": "取不到对应月份的CBOT合约，退回近月连续合约，基准合约可能和升贴水不一致，成本可能有偏差",
@@ -1152,17 +1228,17 @@
         "brazil": {
           "beanPrice": 3765.0,
           "breakeven": 2999.9,
-          "impliedPremium": 84.6,
+          "impliedPremium": 83.9,
           "available": true,
-          "zsCents": 1243.0,
+          "zsCents": 1243.75,
           "fx": 6.692,
           "mealPrice": 3086.0,
           "oilPrice": 8433.0,
-          "beanCost": 4194.0,
-          "mealCost": 3546.3,
-          "mealCostLow": 3370.5,
-          "mealCostHigh": 3722.1,
-          "gap": -460.3,
+          "beanCost": 4196.0,
+          "mealCost": 3549.0,
+          "mealCostLow": 3373.1,
+          "mealCostHigh": 3724.8,
+          "gap": -463.0,
           "gapPct": -13.0,
           "position": "below",
           "params": {
@@ -1184,18 +1260,18 @@
         "us": {
           "beanPrice": 3765.0,
           "breakeven": 2999.9,
-          "impliedPremium": -32.9,
+          "impliedPremium": -33.6,
           "available": true,
-          "zsCents": 1243.0,
+          "zsCents": 1243.75,
           "fx": 6.692,
           "mealPrice": 3086.0,
           "oilPrice": 8433.0,
-          "beanCost": 4712.6,
-          "mealCost": 4207.0,
-          "mealCostLow": 4014.1,
-          "mealCostHigh": 4399.9,
-          "gap": -1121.0,
-          "gapPct": -26.6,
+          "beanCost": 4714.8,
+          "mealCost": 4209.9,
+          "mealCostLow": 4017.0,
+          "mealCostHigh": 4402.8,
+          "gap": -1123.9,
+          "gapPct": -26.7,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -23197,7 +23273,6 @@
     }
   },
   "carriedKeys": [
-    "hogRatio",
     "mysteelSoyImport",
     "spotBasis"
   ]
