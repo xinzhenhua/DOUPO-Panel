@@ -57,13 +57,19 @@ if (w.signal.en) eq('signal.en 含建议手数/占用/止损亏（有账户权�
 { const hs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'history', 'systems_' + w.contract.key + '.json'), 'utf8')).points; const last = hs[hs.length - 1];
   if (w.fund && last && last.v != null) eq('小组件基本面 = 仪表盘基本面卡同一个数(快照 v)', w.fund.cp, Math.round(last.v * 100)); }
 eq('文件很小(<2KB)', JSON.stringify(w).length < 2048, true);
-{ const c = w.signal.chk, A = require(path.join(ROOT, 'scripts', 'plan_alert.js')).compute(tmp, { nowMs: mk(10), prices, position: { flat: true } });
-  eq('chk 做多4条/做空3条，每项 [ok,值]', [c.L.length, c.S.length, c.L.every(x => x.length === 2), c.S.every(x => x.length === 2)], [4, 3, true, true]);
-  eq('chk 做多四条 = lowOK/confirm/非去杠杆/基差', c.L.map(x => x[0]), [A.sig.lowOK ? 1 : 0, A.sig.confirm ? 1 : 0, A.sig.delev ? 0 : 1, A.basis.v == null ? null : (A.basis.v >= 0 ? 1 : 0)]);
-  eq('chk 做空三条 = 去杠杆/收盘<MA20/分位≥70', c.S.map(x => x[0]), [A.sig.delev ? 1 : 0, A.sig.below20 ? 1 : 0, A.sig.highOK ? 1 : 0]);
-  eq('chk 与 signal.longOK 一致：四条全满足 ⇔ 做多', c.L.every(x => x[0] !== 0), !!A.sig.longOK);
-  eq('fx = 最弱外资席位5日变化 + 去杠杆线 -20000', [w.signal.fx.v, w.signal.fx.line], [Math.round(A.fsum), -20000]);
-  eq('数据等级 lv 取自 gate.level', w.signal.lv, A.gate.level); }
+{ const A = require(path.join(ROOT, 'scripts', 'plan_alert.js')).compute(tmp, { nowMs: mk(10), prices, position: { flat: true } });
+  if (!A.gate.ok) {
+    eq('信号用到的数据抓取失败 → 小组件是数据不足，不给打勾表', [w.signal.state, w.signal.chk, w.signal.lv], ['nodata', null, 'bad']);
+    eq('原因写明生意社或换月调整价', /生意社|换月调整价/.test(w.signal.why), true);
+  } else {
+    const c = w.signal.chk;
+    eq('chk 做多4条/做空3条，每项 [ok,值]', [c.L.length, c.S.length, c.L.every(x => x.length === 2), c.S.every(x => x.length === 2)], [4, 3, true, true]);
+    eq('chk 做多四条 = lowOK/confirm/非去杠杆/基差', c.L.map(x => x[0]), [A.sig.lowOK ? 1 : 0, A.sig.confirm ? 1 : 0, A.sig.delev ? 0 : 1, A.basis.v == null ? null : (A.basis.v >= 0 ? 1 : 0)]);
+    eq('chk 做空三条 = 去杠杆/收盘<MA20/分位≥70', c.S.map(x => x[0]), [A.sig.delev ? 1 : 0, A.sig.below20 ? 1 : 0, A.sig.highOK ? 1 : 0]);
+    eq('chk 与 signal.longOK 一致：四条全满足 ⇔ 做多', c.L.every(x => x[0] !== 0), !!A.sig.longOK);
+    eq('fx = 最弱外资席位5日变化 + 去杠杆线 -20000', [w.signal.fx.v, w.signal.fx.line], [Math.round(A.fsum), -20000]);
+    eq('数据等级 lv 取自 gate.level', w.signal.lv, A.gate.level);
+  } }
 
 if (w.signal.state === 'long' || w.signal.state === 'short') {   // v102.14 有信号时：限价=收盘价回调/反弹0.3%，止损/启动价从限价算
   const sg = w.signal.state === 'long' ? 1 : -1, e = w.signal.en;
@@ -80,11 +86,14 @@ w = run({ side: 1, lots: 10, entryD: lowRow[0], entryPx: +lowRow[4], contract: s
 eq('多单浮盈远超启动价 → 有移动止损线', typeof w.position.trail, 'number');
 eq('多单移动止损线在开仓价上方(已锁盈)', w.position.trail > w.position.entryPx, true);
 eq('持仓有动作字段', typeof w.position.action, 'string');
-eq('该平/持有 与 动作一致', w.position.action === '持有' ? w.signal.state === 'hold' : (w.signal.state === 'exit' && w.signal.label === '该平：' + w.position.action), true);
+if (w.signal.state === 'nodata') eq('数据不足时大字是数据不足，持仓动作另记、不当成可以跟的信号', [w.signal.state, typeof w.position.action], ['nodata', 'string']);
+else eq('该平/持有 与 动作一致', w.position.action === '持有' ? w.signal.state === 'hold' : (w.signal.state === 'exit' && w.signal.label === '该平：' + w.position.action), true);
 // 多单亏损：开在比现价高10%且开仓日附近不存在这个价 → 被页面逻辑折算，不在此断言；改测止损价公式
 w = run({ side: -1, lots: 1, entryD: '2026-10-09', entryPx: 3386, contract: sym });
 eq('持仓止损价 = 开仓价×1.04(空单)', w.position.stop, Math.round(3386 * 1.04));
-eq('没到启动价 → 无移动止损', w.position.trail, null);
+const fresh = rows[rows.length - 1];
+w = run({ side: -1, lots: 1, entryD: fresh[0], entryPx: +fresh[4], contract: sym });
+eq('刚开仓、最高浮盈还没到8% → 无移动止损', w.position.trail, null);
 
 w = run({ side: -1, lots: 5, entryD: '2026-10-09', entryPx: 3386, contract: sym });   // 空单(开仓价3386)，当前价更低 → 浮盈为正
 eq('空单浮盈 → r 为正', w.position.r > 0, true);
@@ -127,7 +136,7 @@ eq('空单浮盈 → r 为正', w.position.r > 0, true);
   eq('planWhy：被基差拦下时写原因（小组件 why 同一函数）', PA.loadPlan().planWhy({ basisBlocked: true, basis: -0.0123 }).includes('期货高于现货（基差 -1.23%）'), true);
   const L2 = Object.assign({}, L, { spotBasis: { available: false, reason: '断网' } }); fs.writeFileSync(path.join(tmp, 'latest.json'), JSON.stringify(L2));
   const A2 = PA.compute(tmp, { nowMs: mk(10), prices });
-  eq('没有基差 → 不过滤（basisOK 不出现），信号和以前一样', [A2.basis.v, A2.sig.basisOK, A2.side], [null, undefined, A.sig.basisOK === false && A.sig.basisBlocked ? A2.side : A.side]);
+  eq('生意社基差获取失败 → 信号作废，不再悄悄当成不过滤', [A2.basis.v, A2.gate.ok, A2.side, /生意社/.test((A2.gate.reasons || []).join(''))], [null, false, 0, true]);
   fs.writeFileSync(path.join(tmp, 'latest.json'), JSON.stringify(L)); }
 
 // 数据缺失：没有 latest.json → gate 不通过，状态 nodata（不能硬给观望）

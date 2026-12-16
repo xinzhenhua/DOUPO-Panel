@@ -2,6 +2,7 @@ const fs=require('fs'), path=require('path'); const src=fs.readFileSync(path.joi
 const a=src.indexOf('/* PLAN_BEGIN'), b=src.indexOf('/* PLAN_END */'); if(a<0||b<0){console.log('❌ 找不到 TPLAN 标记');process.exit(1)}
 const code=src.slice(a,b)+'\nreturn {planNeed,TPLAN,planEntry,planTier,planPct,planMA,planConfirm,planForeign,planSignals,planBasis,planSize,planManage,planWhy,planFee,planPnl,planOpen,planOpenFor,planHold,planEquity,planStats,planGate,planDataLine,planPartsText,planExpect,planWilson,planRng,TBT,planSrc,planAdvice,planPath,planReview,planSlip,planReasonOf,PLAN_REASONS,monthAmpCalc};';
 const P=new Function(code)(); let pass=0,fail=0;
+globalThis.C = () => ({ symbol: '' });   // planDataLine 会读页面当前合约；纯函数测试里没有驾驶舱，给一个空合约
 const eq=(n,x,y,tol)=>{ const ok=tol?Math.abs(x-y)<=tol:JSON.stringify(x)===JSON.stringify(y); ok?pass++:(fail++,console.log('❌',n,'期望',y,'实际',x)); if(ok) console.log('✅',n) };
 // 阶梯(边界：<500万 才是60%)
 eq('阶梯 10万→55%',P.planTier(100000),.55); eq('阶梯 499.99万→55%',P.planTier(4999999),.55); eq('阶梯 500万整→40%',P.planTier(5000000),.4);
@@ -122,7 +123,13 @@ let m7=P.planManage({side:-1,entry:3400,peak:3300,last:3540,ma20:3600,fsum:-3000
   eq('planForeign 带出估算席位',P.planForeign({a:{foreign:1,history:{change5:{change:5,to:'2026-10-09',approx:1}}},b:{foreign:1,history:{change5:{change:-2,to:'2026-10-08'}}}}).approx,['a']);
   g=P.planGate(['摩根大通'],'2026-10-09','2026-10-12',{adj:false,fD:'2026-10-09'}); eq('缺换月调整价 → 不可用并点名文件',[g.ok,/main_adj/.test(g.reasons[0])],[false,true]);
   g=P.planGate(['摩根大通'],'2026-10-09','2026-10-12',{adj:true,fD:'2026-10-09'}); eq('有换月调整价 → 通过',g.ok,true);
-  eq('数据行带价格口径',/换月调整/.test(P.planDataLine(g,['摩根大通'],'2026-10-09','2026-10-09',true).t),true);
+  g=P.planGate(['摩根大通'],'2026-10-09','2026-10-12',{adj:true,fD:'2026-10-09',adjK:'m2701',liveMain:'M2705'}); eq('调整价停在旧合约、持仓最大已换月 → 不可用并点名两个合约',[g.ok,/m2701/.test(g.reasons.join('')) && /M2705/.test(g.reasons.join(''))],[false,true]);
+  g=P.planGate(['摩根大通'],'2026-10-09','2026-10-12',{adj:true,fD:'2026-10-09',adjK:'M2705',liveMain:'m2705'}); eq('合约大小写不同但仍是同一个 → 通过',g.ok,true);
+  g=P.planGate(['摩根大通'],'2026-10-09','2026-10-12',{adj:true,fD:'2026-10-09',adjFileDate:'2026-10-01',adjSeriesDate:'2026-10-09'}); eq('看不到持仓、底稿比接上的价格旧了8天 → 不可用',g.ok,false);
+  g=P.planGate(['摩根大通'],'2026-10-09','2026-10-12',{adj:true,fD:'2026-10-09',adjK:'m2705',liveMain:'M2705',adjFileDate:'2026-10-01',adjSeriesDate:'2026-10-09'}); eq('持仓对得上时，底稿旧几天仍通过（同一合约接日线是原设计）',g.ok,true);
+  g=P.planGate(['摩根大通'],'2026-10-09','2026-10-12',{adj:true,fD:'2026-10-09',basisCarried:true,basisDate:'2026-11-25',basisFrom:'2026-12-01'}); eq('生意社基差在沿用旧数 → 不可用并点名生意社',[g.ok,/生意社/.test(g.reasons[0]) && /2026-11-25/.test(g.reasons[0])],[false,true]);
+  g=P.planGate(['摩根大通'],'2026-10-09','2026-10-12',{adj:true,fD:'2026-10-09',basisMissing:true,basisReason:'断网'}); eq('生意社这次直接失败、没有旧数可沿用 → 不可用',[g.ok,/断网/.test(g.reasons[0])],[false,true]);
+  eq('数据行带价格口径',/换月调整/.test(P.planDataLine(P.planGate(['摩根大通'],'2026-10-09','2026-10-12',{adj:true,fD:'2026-10-09'}),['摩根大通'],'2026-10-09','2026-10-09',true).t),true);
   { const parts=[{k:'高盛期货',v:-15392,basis:'long'},{k:'摩根大通',v:8143}], g2=P.planGate(['高盛期货','摩根大通'],'2026-10-09','2026-10-12',{missing:['瑞银期货'],fD:'2026-10-09'});
     const t=P.planDataLine(g2,['高盛期货','摩根大通'],'2026-10-09','2026-10-09',true,parts).t;
     eq('数据行写出每个席位的金额和合计',[/高盛 −15,392\(多单\)/.test(t),/摩根大通 \+8,143/.test(t),/最弱 高盛 −15,392/.test(t)],[true,true,true]);

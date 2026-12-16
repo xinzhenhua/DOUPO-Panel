@@ -248,7 +248,22 @@ function planWhy(sg) {
   if (!sg.lowOK) return '价格分位 ' + sg.pct.toFixed(0) + '%，不在低位（需 ≤' + TPLAN.LO + '%）';
   return '价格在低位，但还没出现反弹确认';
 }
-/* 信号数据闸门：外资5日数据一个席位都没有、或价格数据太久没更新时，信号不可信（外资缺数据在回测里按0算=去杠杆过滤失效） */
+/* 信号数据闸门：外资5日数据一个席位都没有、价格太久没更新、生意社抓取失败后在沿用旧数、
+   或换月调整价的合约已经不是持仓量最大的合约时，信号不可信。不改买卖规则，只判这份数能不能信。 */
+function planFeed(sb, meta) {   // 把「抓取失败」收成 planGate 认识的字段。sb=latest.json 的 spotBasis；meta 里是调整价合约和当前持仓最大的合约
+  meta = meta || {};
+  const o = {};
+  if (sb && sb.carried) {
+    o.basisCarried = true;
+    o.basisDate = String(sb.date || '').slice(0, 10);
+    o.basisFrom = String(sb.carriedFrom || '').slice(0, 10);
+  } else if (sb && sb.available === false) {
+    o.basisMissing = true;
+    o.basisReason = String(sb.reason || sb.error || '').replace(/\s+/g, ' ').slice(0, 80);
+  }
+  ['adjK', 'liveMain', 'adjFileDate', 'adjSeriesDate'].forEach(k => { if (meta[k]) o[k] = String(meta[k]); });
+  return o;
+}
 function planGate(used, lastD, today, opt) {
   opt = opt || {};
   const reasons = [], warn = [], gapOf = d => Math.round((Date.parse(today) - Date.parse(d)) / 86400000);
@@ -257,6 +272,17 @@ function planGate(used, lastD, today, opt) {
   if (!lastD) reasons.push('没有价格数据');
   else { const gap = gapOf(lastD); if (gap > 7) reasons.push('价格数据已 ' + gap + ' 天没更新（最新 ' + lastD + '）'); else if (gap > 4) warn.push('价格数据最新 ' + lastD); }
   if (opt.adj === false) reasons.push('缺换月调整价文件 data/main_adj.json');
+  if (opt.adjK && opt.liveMain && String(opt.adjK).toLowerCase() !== String(opt.liveMain).toLowerCase())
+    reasons.push('换月调整价还停在 ' + opt.adjK + '，持仓量最大的已是 ' + opt.liveMain + '，价格分位不可信');
+  else if (!opt.liveMain && opt.adjFileDate && opt.adjSeriesDate && opt.adjSeriesDate > opt.adjFileDate) {
+    const g = Math.round((Date.parse(opt.adjSeriesDate) - Date.parse(opt.adjFileDate)) / 86400000);
+    if (g > 7) reasons.push('换月调整价底稿停在 ' + opt.adjFileDate + '，已用旧合约日线往后续了 ' + g + ' 天，又看不到各合约持仓，没法确认有没有换月，信号不可信');
+  }
+  if (opt.basisCarried) {
+    const when = opt.basisDate ? '沿用 ' + opt.basisDate + ' 的旧数' : '正在沿用旧数';
+    const since = opt.basisFrom ? '（' + opt.basisFrom + ' 起没再取到）' : '';
+    reasons.push('生意社基差获取失败，' + when + since + '，信号不可信');
+  } else if (opt.basisMissing) reasons.push('生意社基差获取失败' + (opt.basisReason ? '（' + opt.basisReason + '）' : '') + '，信号不可信');
   const miss = opt.missing || [], ap = opt.approx || [];
   if (ap.length) warn.push(ap.join('、') + '为估算值（只进了一边前20，混有第20名的变动）');
   const level = reasons.length ? 'bad' : (miss.length || warn.length) ? 'part' : 'ok';
@@ -516,7 +542,10 @@ function planSnap() {
   if (any) { const hs = holdSeries(any), ho = planHold(hs.h, any), ma = hs.own ? (hs.h.c.length >= 20 ? hs.h.c.slice(-20).reduce((a, b) => a + b, 0) / 20 : null) : (sig.ma20 == null ? null : sig.ma20 * ho.k); holdAny = ho;
     if (pos) { hold = ho; mg = planManage({ side: pos.side, entry: pos.entryPx, peak: ho.peak, last: ho.last, ma20: ma, fsum: F.min, fall: F.sum }); } }
   const ruLast = acctRuLast(), E = planEquity(A, holdAny ? holdAny.last : null, ruLast), base = planEquity({ init: A.init, flows: A.flows, fee: A.fee, trades: A.trades.filter(t => t.exitD), ruTrades: (A.ruTrades || []).filter(t => t.exitD) }, null);
-  const adjOn = !!D.adj, gate = planGate(F.used, hl, todayBJ(), { missing: F.missing, approx: F.approx, fD: F.lastD, adj: adjOn }), dl = planDataLine(gate, F.used, hl, F.lastD, adjOn, F.parts);
+  const adjOn = !!D.adj, adjK = D.adj && D.adj.k && D.adj.k.length ? D.adj.k[D.adj.k.length - 1] : '', fileD = D.adjBase && D.adjBase.d && D.adjBase.d.length ? D.adjBase.d[D.adjBase.d.length - 1] : '', seriesD = D.adj && D.adj.d && D.adj.d.length ? D.adj.d[D.adj.d.length - 1] : '';
+  let liveMain = '', liveOi = 0;
+  ['sep', 'may', 'jan'].forEach(k => { const c = D.contracts && D.contracts[k], b = c && c.kline && c.kline.length ? c.kline[c.kline.length - 1] : null, oi = b ? +b.oi : 0; if (c && c.symbol && oi > liveOi) { liveOi = oi; liveMain = c.symbol; } });
+  const gate = planGate(F.used, hl, todayBJ(), Object.assign({ missing: F.missing, approx: F.approx, fD: F.lastD, adj: adjOn }, planFeed(D.spotBasis, { adjK: adjK, liveMain: liveMain, adjFileDate: fileD, adjSeriesDate: seriesD }))), dl = planDataLine(gate, F.used, hl, F.lastD, adjOn, F.parts);
   const side = gate.ok ? (sig.longOK ? 1 : sig.shortOK ? -1 : 0) : 0;
   const size = !pos && side && base.equity > 0 ? planSize({ equity: base.equity, margin: A.margin / 100, price: px, side, mode: A.mode, share: 1 / (1 + (acctRuOpen() ? 1 : 0)) }) : null;   // 橡胶有持仓时，新开豆粕只拿一半份额
   return { A, cs, F, B, sig, px, pos, other, hold, mg, E, base, side, size, gate, dl };
@@ -714,7 +743,7 @@ function renderSig() {
   const blocked = !s.gate.ok, cls = blocked ? 'gate' : s.side > 0 ? 'long' : s.side < 0 ? 'short' : 'wait', head = blocked ? '数据不足，信号不可信' : s.side > 0 ? '做多信号' + (sg.fxGo ? '（外资加杠杆·候选）' : '') : s.side < 0 ? '做空信号' + (sg.cShortGo ? '（期货升水·候选）' : '') : '无入场信号';
   let sub; if (blocked) sub = s.gate.reasons.join('；'); else if (s.pos) sub = s.side ? `已有${sdName(s.pos.side)}单，不加仓` : planWhy(sg); else if (s.other) sub = `持仓在 ${s.other.contract || '另一个合约'}，不加仓` + (s.side ? '（这个合约的信号仅供参考）' : ''); else if (s.size) sub = `建议 ${fmtD(s.size.lots)} 手 · 次日限价 ${s.side > 0 ? '≤' : '≥'} ${fmtD(limPx(s))}（收盘价${s.side > 0 ? '回调' : '反弹'}0.3%） · 止损价 ${fmtD(s.size.stopPx)} · 占用 ${pc1(s.size.usage)}`; else if (s.side) sub = '权益不够开 1 手'; else sub = planWhy(sg);
   const dsOpen = !!S.dslOpen, dsIc = { ok: '✓', part: '!', bad: '!' }[s.dl.cls] || '!';
-  const dsl = `<span class="dsw ${s.dl.cls}" id="dataLine"><span class="dsb" role="button" tabindex="0" data-dsl="1" aria-expanded="${dsOpen}" aria-label="数据状态：${esc({ ok: '齐全', part: '基本够用', bad: '不足' }[s.dl.cls])}，点开看详情"><i>${dsIc}</i><u>${dsOpen ? '收起' : '数据'}</u></span>${dsOpen ? `<span class="dst">${esc(s.dl.t)}<br><small>判定：缺外资数据/价格或超过7天没更新=不足；4–7天没更新、缺个别席位、席位只有估算值=基本够用；其余=齐全。</small></span>` : ''}</span>`;
+  const dsl = `<span class="dsw ${s.dl.cls}" id="dataLine"><span class="dsb" role="button" tabindex="0" data-dsl="1" aria-expanded="${dsOpen}" aria-label="数据状态：${esc({ ok: '齐全', part: '基本够用', bad: '不足' }[s.dl.cls])}，点开看详情"><i>${dsIc}</i><u>${dsOpen ? '收起' : '数据'}</u></span>${dsOpen ? `<span class="dst">${esc(s.dl.t)}<br><small>判定：缺外资数据/价格或超过7天没更新、生意社基差抓取失败、换月调整价还停在旧合约=不足；4–7天没更新、缺个别席位、席位只有估算值=基本够用；其余=齐全。</small></span>` : ''}</span>`;
   let left, right;
   if (!s.pos) {
     left = `<button class="sg ${cls}" data-goplan="1" aria-label="入场信号：${head}。${esc(sub)}。点击查看交易计划"><div class="cl">入场信号（收盘后看一次）· 最近收盘${lastBarD()} ${fmtD(s.px)}</div><div class="hd">${head}</div><div class="sb">${esc(sub)}</div>${s.side && !blocked ? `<div class="sb sb2"><b>${esc(ENTRYNOTE(s.px, s.side))}</b></div>` : ''}${s.size && !blocked ? `<div class="sb sb2">${esc(LIMNOTE())}</div>` : ''}
@@ -1613,7 +1642,7 @@ ABOUT.plan = ['交易计划怎么用', `<p>页面分「交易」和「研究」�
 <p><b>手续费</b>：按「每手来回多少元」估算，开仓/平仓各一半；回测用 23 元（含滑点估计），63、103 元是敏感性。记录时填了实际金额就用实际的。</p>
 <p><b>保证金比例</b>：回测按10%。填期货公司实际比例后，「按我的实际保证金占用」按它算手数；「按回测杠杆」手数不变，实际占用会更高、风险度更接近追保线。风险度到100%的价格是追保/强平的大致位置，以你的期货公司为准。</p>
 <p><b>移动止盈为什么是「最高浮盈 ≥8% 后回落4%」</b>：按「最高浮盈到过4%就开始跟踪」回测，反而更差——小利润的单子被早早洗出；「≥8%后回落4%」和原先回测的写法等价。回落幅度不要收紧。</p>
-<p><b>数据不足时</b>：外资5日数据一个席位都没取到、或价格数据超过7天没更新，信号格会显示「数据不足，信号不可信」，不给开仓建议（回测里缺外资数据按0算，等于去杠杆过滤失效）。</p>
+<p><b>数据不足时</b>：下面任一情况，信号格显示「数据不足，信号不可信」，不给开仓建议，并按原来的提醒渠道发「信号暂停」。①外资5日数据一个席位都没取到，或价格/外资超过7天没更新（回测里缺外资按0算，等于去杠杆过滤失效）；②生意社基差这次没取到、页面在用上次的旧数（以前这种失败只把基差一条悄悄跳过，信号照样给结论）；③换月调整价还标着旧合约，而三个合约里持仓量最大的已经是另一个（价格分位是用错合约算的）。</p>
 <p><b>决策快照</b>：每次记开仓/平仓，会同时存下当时的基本面方向、技术面、资金面和信号条件；交易记录里能看到开仓时的基本面和外资，「导出CSV」带全部快照字段。基本面目前没有被回测证明有用（见项目文档），快照是为了以后用你自己的实盘去检验它。</p>
 <p><b>首页随持仓状态变化</b>：空仓时，左格是入场信号（做多/做空、建议手数、限价、止损价），交易计划面板默认收起，点信号格或右上角「计划」展开（成交后在里面「记录开仓」）。有持仓时，左格变成「持仓信号」（继续持有 / 该平仓 + 原因 + 止损价、移动止盈、外资三项状态），右格显示浮盈亏金额，交易计划面板自动展开；记录平仓后恢复空仓界面。同一时间只持一笔：回测一共 43 笔，持仓期间约 28% 的交易日里「入场信号」仍然成立（页面会写「入场信号仍成立，已有持仓不加仓」），这些信号不开第二笔；反向信号只有 18 个持仓日，而且都要先触发离场才会再看。</p>
 <p><b>提醒（邮件 + 微信）</b>：每天夜盘收盘后的那次同步会用同一套逻辑检查：出现新的入场信号、你的持仓该平了、数据不足，就发提醒——GitHub Issue（自动发邮件）、Server酱 / PushPlus（微信）、SMTP 邮件，哪个配了密钥发哪个。入场信号只在「从无到有」时发一次；离场提醒在你平仓并「记录持仓」之前每个交易日提醒一次。提醒里的操作都是<b>下一个交易日开盘</b>。</p>

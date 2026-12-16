@@ -12,7 +12,7 @@ function loadPlan() {
   const src = fs.readFileSync(path.join(ROOT, 'cockpit', 'ui.js'), 'utf8');
   const a = src.indexOf('/* PLAN_BEGIN'), b = src.indexOf('/* PLAN_END */');
   if (a < 0 || b < 0) throw new Error('ui.js 里找不到 PLAN_BEGIN/PLAN_END 标记');
-  return new Function(src.slice(a, b) + '\nreturn {TPLAN,planEntry,planEquity,planSignals,planBasis,planForeign,planManage,planGate,planHold,planWhy,planTier,planSize};')();
+  return new Function(src.slice(a, b) + '\nreturn {TPLAN,planEntry,planEquity,planSignals,planBasis,planForeign,planManage,planGate,planFeed,planHold,planWhy,planTier,planSize};')();
 }
 const readJson = p => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (_) { return null; } };
 const readText = p => { try { return fs.readFileSync(p, 'utf8'); } catch (_) { return ''; } };
@@ -61,6 +61,7 @@ function compute(dataDir, opts) {
   const latest = readJson(path.join(dataDir, 'latest.json')) || {};
   const hist = CL.histFromCsv(readText(path.join(dataDir, 'raw', 'seasonal', 'M0_daily.csv')), '2015-04-03');
   let adj = CL.adjFrom(readJson(path.join(dataDir, 'main_adj.json')), hist);
+  const adjFileDate = adj && adj.d && adj.d.length ? adj.d[adj.d.length - 1] : '';
   if (adj) {   // 和页面同一个逻辑：用刚收盘的日线（latest.json 的日K、prices.json 的 daily）把价格序列接到最新一天
     const nowMs = opts.nowMs || Date.now(), pj = opts.prices || readJson(path.join(dataDir, 'prices.json')) || {};
     const SRC = [['dceM09Daily', 'M09'], ['dceM05Daily', 'M05'], ['dceM01Daily', 'M01']];
@@ -75,7 +76,11 @@ function compute(dataDir, opts) {
   const h = adj || hist, cs = h.c;
   const F = P.planForeign(latest.marketCapital && latest.marketCapital.members);
   const lastD = h.d.length ? h.d[h.d.length - 1] : null;
-  const gate = P.planGate(F.used, lastD, today, { missing: F.missing, approx: F.approx, fD: F.lastD, adj: !!adj });
+  let liveMain = '', liveOi = 0;
+  ['dceM09Daily', 'dceM05Daily', 'dceM01Daily'].forEach(k => { const b = latest[k] || {}, bars = b.bars || [], last = bars.length ? bars[bars.length - 1] : null, oi = last ? +last.hold : 0; if (b.symbol && oi > liveOi) { liveOi = oi; liveMain = b.symbol; } });
+  const adjK = adj && adj.k && adj.k.length ? adj.k[adj.k.length - 1] : '';
+  const seriesD = adj && adj.d && adj.d.length ? adj.d[adj.d.length - 1] : '';
+  const gate = P.planGate(F.used, lastD, today, Object.assign({ missing: F.missing, approx: F.approx, fD: F.lastD, adj: !!adj }, P.planFeed(latest.spotBasis, { adjK: adjK, liveMain: liveMain, adjFileDate: adjFileDate, adjSeriesDate: seriesD })));
   const B = P.planBasis(latest.spotBasis, lastD);   // v101.84：做多第④条，取不到 → B.v=null → 原规则
   const sig = cs.length >= 11 ? P.planSignals(cs, F.min, B.v, { fall: F.used.length ? F.sum : null }) : { pct: null, ma20: null, ma60: null, confirm: false, delev: false, lowOK: false, trendDn: false, below20: false, highOK: false, longOK: false, shortOK: false };
   const side = gate.ok ? (sig.longOK ? 1 : sig.shortOK ? -1 : 0) : 0;
