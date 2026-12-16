@@ -4,33 +4,33 @@
     {
       "key": "capital_rank",
       "added": 0,
-      "files": 1104,
+      "files": 1112,
       "firstDay": "2022-01-04",
-      "lastDay": "2026-11-26",
+      "lastDay": "2026-12-15",
       "derived": 0,
       "coverage": {
         "高盛期货": {
-          "exact": 26,
-          "estimated": 118,
+          "exact": 32,
+          "estimated": 120,
           "absent": 960
         },
         "摩根大通": {
-          "exact": 824,
-          "estimated": 232,
+          "exact": 830,
+          "estimated": 234,
           "absent": 48
         },
         "瑞银期货": {
           "exact": 0,
           "estimated": 252,
-          "absent": 852
+          "absent": 860
         },
         "中粮期货": {
-          "exact": 1103,
+          "exact": 1111,
           "estimated": 0,
           "absent": 1
         },
         "国投期货": {
-          "exact": 1092,
+          "exact": 1100,
           "estimated": 5,
           "absent": 7
         }
@@ -39,12 +39,12 @@
         "capital_gs_net": {
           "added": 0,
           "total": 161,
-          "conflicts": 0
+          "conflicts": 2
         },
         "capital_jpm_net": {
           "added": 0,
           "total": 1110,
-          "conflicts": 0
+          "conflicts": 2
         },
         "capital_ubs_net": {
           "added": 0,
@@ -54,15 +54,39 @@
         "capital_zl_net": {
           "added": 0,
           "total": 1169,
-          "conflicts": 1
+          "conflicts": 3
         },
         "capital_gt_net": {
           "added": 0,
           "total": 1163,
-          "conflicts": 1
+          "conflicts": 3
         }
       },
       "conflicts": [
+        {
+          "series": "capital_gs_net",
+          "d": "2026-12-08",
+          "existing": 28181,
+          "fromFile": 67704
+        },
+        {
+          "series": "capital_gs_net",
+          "d": "2026-12-09",
+          "existing": 18251,
+          "fromFile": 76025
+        },
+        {
+          "series": "capital_jpm_net",
+          "d": "2026-12-08",
+          "existing": -49234,
+          "fromFile": -23269
+        },
+        {
+          "series": "capital_jpm_net",
+          "d": "2026-12-09",
+          "existing": -34669,
+          "fromFile": -25761
+        },
         {
           "series": "capital_zl_net",
           "d": "2026-11-19",
@@ -70,10 +94,34 @@
           "fromFile": -107176
         },
         {
+          "series": "capital_zl_net",
+          "d": "2026-12-08",
+          "existing": -68330,
+          "fromFile": -210729
+        },
+        {
+          "series": "capital_zl_net",
+          "d": "2026-12-09",
+          "existing": -69717,
+          "fromFile": -211328
+        },
+        {
           "series": "capital_gt_net",
           "d": "2026-11-19",
           "existing": -68945,
           "fromFile": -27554
+        },
+        {
+          "series": "capital_gt_net",
+          "d": "2026-12-08",
+          "existing": -23120,
+          "fromFile": -88731
+        },
+        {
+          "series": "capital_gt_net",
+          "d": "2026-12-09",
+          "existing": -20907,
+          "fromFile": -91746
         }
       ],
       "skippedFiles": [],
