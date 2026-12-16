@@ -9,7 +9,7 @@
   fx         美元兑人民币(USD/CNY)10年 → <out>/usdcny.csv；先 Yahoo(CNY=X)，失败换 akshare
   jiangsu    Mysteel《全国豆粕价格日报》(search.mysteel.com 文章搜索接口，按年分窗口翻页) → <out>/jiangsu_daily_raw.jsonl(原文，以后改解析不用重新联网) 和 <out>/jiangsu_spot_daily.csv(解析出的江苏/辽宁/天津/山东/广东 43%豆粕价与Mysteel公布的基差；读不出的留空)
   spot       现货/主力价10年回补(akshare 生意社接口 futures_spot_price，从新到旧，有时间预算，可重复运行接着补) → <out>/spot_auto.csv
-  spot_daily 现货/主力价每日累积(最近4个交易日里文件还没有的) → <out>/spot_auto.csv
+  spot_daily 现货/主力价每日累积(最近4个交易日里文件还没有的；文件末日更早时把中间缺的交易日补上，最多再补40天) → <out>/spot_auto.csv
   refresh    每日刷新豆粕主连 M0 和未到期的具体合约日K(新抓行数不少于旧文件才覆盖)
   multi      多品种主连日K(v101.25，用来研究多品种分散)：菜粕RM0、豆油Y0、棕榈油P0、玉米C0、豆一A0 → <out>/multi/<代码>_daily.csv(新抓行数不少于旧文件才覆盖；某个品种失败不影响其它)
   probe      探测生意社分地区(江苏)报价接口 dp.100ppi.com 是否真的存在、返回什么(把状态/表头/前几行写进报告；不写数据文件)

@@ -423,6 +423,45 @@ def test_backfill_saves_progress_incrementally_and_reports_nothing_found_as_erro
     ok("★每攒够 save_every 个点就落盘一次(被强杀也不丢)；一个点都没拿到：报告写 error，不写文件")
 
 
+def test_ppi_challenge_cookie_is_replayed_and_the_meal_row_keeps_the_old_basis_sign():
+    """2026-12 起现期表先回校验页(var _0x2 = HW_CHECK)。带上它再请求才有豆粕行。
+    12-15 真表：现货 3200，最近 2701@3086，主力 2705@2844，页面基差 +356(现货−期货)。存进表时要写成期货−现货的 -356，parse_spot_basis 取反后才与自算 356 一致。"""
+    meal = (
+        '<tr><td><a href="/sf/312.html" target=_blank>豆粕</a></td>'
+        '<td>3200.00&nbsp;</td><td>2701&nbsp;</td><td>3086&nbsp;</td>'
+        '<td><table><tr><td><font color="red">114</font></td><td><font color="red">3.56%</font></td></tr></table></td>'
+        '<td>2705&nbsp;</td><td>2844&nbsp;</td>'
+        '<td><table><tr><td><font color="red">356</font></td><td><font color="red">11.12%</font></td></tr></table></td></tr>'
+        '<td><a href="/sf/312.html">豆粕</a></td>'
+    )
+    chal = '<html><script>var _0x2 = "2d1f682033a39c6dfa0134f8b875971f"; document.cookie = "HW_CHECK="+_0x2;</script></html>'
+    calls = []
+
+    def get(url, cookie=None):
+        calls.append((url, cookie))
+        return chal if cookie is None else meal
+
+    frame = fd.fetch_ppi_meal_frame("2026-12-15", get=get)
+    assert calls[0][0].endswith("day-2026-12-15.html") and calls[0][1] is None, calls
+    assert calls[1][1] == "2d1f682033a39c6dfa0134f8b875971f", calls
+    r, why = fd.parse_spot_basis(frame)
+    assert why is None and r["spot"] == 3200.0 and r["nearSymbol"] == "m2701" and r["nearPrice"] == 3086.0, (r, why)
+    assert r["domSymbol"] == "m2705" and r["domPrice"] == 2844.0 and r["value"] == 356.0, r
+    assert r["siteBasis"] == 356.0 and r["consistent"] is True, r
+    calls.clear()
+
+    def direct(url, cookie=None):
+        calls.append(cookie)
+        return meal
+
+    assert len(fd.fetch_ppi_meal_frame("2026-12-15", get=direct)) == 1 and calls == [None]
+    def boom(url, cookie=None):
+        raise OSError("断了")
+    assert len(fd.fetch_ppi_meal_frame("2026-12-16", get=lambda url, cookie=None: "<html>只有品名</html>")) == 0
+    assert len(fd.fetch_ppi_meal_frame("2026-12-16", get=boom)) == 0
+    ok("★生意社校验页：读出页内 HW_CHECK 再请求一次；12-15 豆粕现货3200、主力m2705@2844、基差+356且与页面一致；已经是真表就不再请求；没表或请求失败返回空表")
+
+
 def test_the_collection_routine_actually_calls_the_new_fetch_and_not_the_mysteel_one():
     """★打包前的核对发现：我写了 fetch_spot_basis、前端也改成读 spotBasis，**但主流程里调用抓取的那一行忘了改**(仍是 mysteelBasis: fetch_mysteel_basis())，
     所以线上不会产生 spotBasis，页面会一直显示'暂无数据'。所有测试都通过，是因为没有任何测试检查'主流程里调的是新函数'。

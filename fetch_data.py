@@ -3107,21 +3107,96 @@ def _spot_candidate_dates(now_bj, n=4):
     return out
 
 
-def _akshare_spot_price(d_iso):
-    """调用 ak.futures_spot_price(日期, vars_list=['M'])。akshare 没有超时参数，用 socket 默认超时间接限制(用完恢复，这是进程级设置)。
-    返回 DataFrame(可能为空)；akshare 未安装/调用抛异常会向上抛，由调用方(_run_with_deadline)接住。"""
-    import akshare as ak
-    old = socket.getdefaulttimeout()
-    socket.setdefaulttimeout(15)
+def _ppi_cookie_from_challenge(html_text):
+    """生意社先回一个写 cookie 的校验页(HTTP 200、没有表)。页里的 _0x2 就是它要求的 HW_CHECK，照它写的再请求一次，不是另找的绕过办法。"""
+    m = re.search(r'var\s+_0x2\s*=\s*"([0-9a-fA-F]{8,})"', html_text or "")
+    return m.group(1) if m else None
+
+
+def _ppi_contract(code):
+    code = str(code or "").strip()
+    if not code:
+        return None
+    return code if code[:1].lower() == "m" else "m" + code
+
+
+_PPI_BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+# 表头顺序：现货、最近合约、主力合约。基差单元格是现货−期货(红涨绿跌)。
+_PPI_MEAL_RE = re.compile(
+    r"豆粕</a>\s*</td>\s*"
+    r"<td>\s*([0-9]+(?:\.[0-9]+)?)\s*(?:&nbsp;)?\s*</td>\s*"
+    r"<td>\s*(\d{3,4})\s*(?:&nbsp;)?\s*</td>\s*"
+    r"<td>\s*([0-9]+(?:\.[0-9]+)?)\s*(?:&nbsp;)?\s*</td>\s*"
+    r"<td>.*?>([+-]?\d+(?:\.\d+)?)</font>.*?>([+-]?\d+(?:\.\d+)?)%</font>.*?</td>\s*"
+    r"<td>\s*(\d{3,4})\s*(?:&nbsp;)?\s*</td>\s*"
+    r"<td>\s*([0-9]+(?:\.[0-9]+)?)\s*(?:&nbsp;)?\s*</td>\s*"
+    r"<td>.*?>([+-]?\d+(?:\.\d+)?)</font>.*?>([+-]?\d+(?:\.\d+)?)%</font>",
+    re.S,
+)
+
+
+def parse_ppi_meal_row(html_text, d_iso):
+    """从现期表抽出豆粕一行，列名与以前 akshare 的表一致，parse_spot_basis 不用改。
+    页面基差是现货−期货；akshare 的 dom_basis 是期货−现货，所以这里存成负数，后面的取反核对才对得上。
+    校验页、或当天只有品名还没填价，返回 None。"""
+    m = _PPI_MEAL_RE.search(html_text or "")
+    if not m:
+        return None
+    spot, near, near_p, near_b, near_r, dom, dom_p, dom_b, dom_r = m.groups()
+
+    def neg(x):
+        return -float(x)
+
+    return {"symbol": SPOT_BASIS_SYMBOL, "spot_price": float(spot), "near_contract": _ppi_contract(near), "near_contract_price": float(near_p),
+            "dominant_contract": _ppi_contract(dom), "dominant_contract_price": float(dom_p), "near_basis": neg(near_b), "dom_basis": neg(dom_b),
+            "near_basis_rate": neg(near_r) / 100.0, "dom_basis_rate": neg(dom_r) / 100.0, "date": d_iso}
+
+
+def _ppi_get(url, cookie=None, timeout=15):
+    headers = {"User-Agent": _PPI_BROWSER_UA, "Referer": "https://www.100ppi.com/", "Accept": "text/html,application/xhtml+xml"}
+    if cookie:
+        headers["Cookie"] = "HW_CHECK=" + cookie
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read()
+        charset = resp.headers.get_content_charset() or "utf-8"
+    return raw.decode(charset, errors="replace")
+
+
+def fetch_ppi_meal_frame(d_iso, get=None):
+    """抓一天的生意社现期表，返回一行 DataFrame；失败返回空表(parse_spot_basis 会说没有返回数据)。
+    第一次往往是校验页。带上页内自己给出的 HW_CHECK 再请求一次才是真表。只重试这一次。
+    不再调用 akshare：它不设这个 cookie，看到 200 没有表就空转到超时。"""
+    import pandas as pd
+    url = f"https://www.100ppi.com/sf/day-{d_iso}.html"
+    get = get or _ppi_get
     try:
-        return ak.futures_spot_price(d_iso, vars_list=[SPOT_BASIS_SYMBOL])
-    finally:
-        socket.setdefaulttimeout(old)
+        html_text = get(url)
+    except Exception:
+        return pd.DataFrame()
+    row = parse_ppi_meal_row(html_text or "", d_iso)
+    if row is None:
+        token = _ppi_cookie_from_challenge(html_text)
+        if not token:
+            return pd.DataFrame()
+        try:
+            html_text = get(url, cookie=token)
+        except Exception:
+            return pd.DataFrame()
+        row = parse_ppi_meal_row(html_text or "", d_iso)
+    if row is None:
+        return pd.DataFrame()
+    return pd.DataFrame([row])
+
+
+def _akshare_spot_price(d_iso):
+    """生意社现期表。名字保留：线上抓取、回补和测试都按这个名字注入假数据。不再走 akshare。"""
+    return fetch_ppi_meal_frame(d_iso)
 
 
 def fetch_spot_basis(now_bj=None, fetch=None, deadline_s=SPOT_BASIS_DEADLINE_S, max_attempts=4):
     """现货基差(生意社现货价 - 主力合约结算价，自己算)。从最近的交易日往前最多试 max_attempts 个，第一个取到的就用；
-    每次抓取有硬性时限；任何异常/空表/没有豆粕行都不崩，诊断里逐日写明原因。fetch(日期iso) -> DataFrame，默认走 akshare，测试可注入。"""
+    每次抓取有硬性时限；任何异常/空表/没有豆粕行都不崩，诊断里逐日写明原因。fetch(日期iso) -> DataFrame，默认走现期表(带校验 cookie 重试)，测试可注入。"""
     if now_bj is None:
         now_bj = (datetime.now(timezone.utc) + timedelta(hours=8)).replace(tzinfo=None)
     fetch = fetch or _akshare_spot_price
@@ -3139,7 +3214,7 @@ def fetch_spot_basis(now_bj=None, fetch=None, deadline_s=SPOT_BASIS_DEADLINE_S, 
         return {"available": True, "value": parsed["value"], "date": d.isoformat(), "spot": parsed["spot"], "domSymbol": parsed["domSymbol"], "domPrice": parsed["domPrice"],
                 "nearSymbol": parsed["nearSymbol"], "nearPrice": parsed["nearPrice"], "siteBasis": parsed["siteBasis"], "siteDiff": parsed["siteDiff"], "consistent": parsed["consistent"],
                 "usedFallback": d != cands[0], "fallbackDays": (cands[0] - d).days, "ageDays": (now_bj.date() - d).days,
-                "source": "生意社(100ppi.com)豆粕现货价 − 主力合约结算价，自行计算(AKShare futures_spot_price)",
+                "source": "生意社(100ppi.com)豆粕现货价 − 主力合约结算价，自行计算(现期表；校验页给出的 HW_CHECK 后重试)",
                 "sourceUrl": f"https://www.100ppi.com/sf/day-{d.isoformat()}.html",
                 "spotDefinition": "生意社现货价(口径文档未明确，疑为多地综合的基准价)；主力合约是生意社认定的，可能与页面选的合约月份不同，主力换月处基差会有断层"}
     return {"available": False, "reason": f"最近{len(cands)}个交易日都没取到豆粕现货基差(生意社)", "debug": {"attempted": attempted}}

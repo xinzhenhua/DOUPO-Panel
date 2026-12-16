@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """现货/期货价格每日自动累积(v101.20)。
-数据来源：akshare 的 futures_spot_price(日期, vars_list=['M'])——生意社(100ppi.com)的豆粕现货价、近月合约价、主力合约价。
-  用户 2026-10-09 给的基线 CSV(meal_spot_futures_10y.csv，列 spot/dominant_contract/futures/near_contract…)就是这个接口的输出，所以自动抓取和基线口径一致。
+数据来源：生意社(100ppi.com)现期表的豆粕现货价、近月合约价、主力合约价(fetch_data 自己抓，页面校验 cookie 后重试；不再走会空转的 akshare)。
+  用户 2026-10-09 给的基线 CSV(meal_spot_futures_10y.csv，列 spot/dominant_contract/futures/near_contract…)就是同一张表的口径，所以自动抓取和基线一致。
 累积文件：data/raw/seasonal/spot_auto.csv(列 date,spot,dominant_contract,futures,near_contract,near_contract_price)，按日期幂等 upsert。
-  - 每日：job_spot_daily 取最近 4 个交易日里文件还没有的(生意社收盘后 18:30 才有当天数据)。
+  - 每日：job_spot_daily 取最近 4 个交易日里文件还没有的(生意社收盘后 18:30 才有当天数据)；文件末日更早时，把中间缺的交易日也补上(最多再补 40 天)。
   - 回补：job_spot 从新到旧补缺口，带时间预算、可重复运行接着补；连续失败多次就中止(站点限流/改版)，不死磨。
   - seasonal_stats 读它，与基线合并：重叠日一致(容差 1 元)就以自动抓取的为准；不一致就保留基线并在 meta.autoMerge 里标出。
-★开发环境连不上生意社，这里的测试全部用假接口；真实接口是否稳定要看 Actions 日志。"""
+★开发环境的测试全部用假接口；真实页面先是校验页，带上页内 HW_CHECK 才有表。"""
 import csv, os, time, datetime
 
 AUTO_COLS = ["date", "spot", "dominant_contract", "futures", "near_contract", "near_contract_price"]
@@ -176,18 +176,25 @@ def job_spot(out, years=10, budget_s=2400, fetch=None, today=None, **kw):
     return rep
 
 
-def job_spot_daily(out, now_bj=None, fetch=None, n=4, **kw):
-    """每日累积：最近 n 个交易日(18:30 前不试当天)里文件还没有的。"""
+def job_spot_daily(out, now_bj=None, fetch=None, n=4, catchup=40, **kw):
+    """每日累积：最近 n 个交易日(18:30 前不试当天)里文件还没有的。
+    文件最后一天比最新候选日更早时，把中间缺的交易日也补上(从新到旧，最多再补 catchup 天)。
+    只补最近 n 天的话，换月调整价会把不相邻的两天当成相邻，中间的换月就丢了。"""
     import fetch_data
     if now_bj is None:
         now_bj = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)).replace(tzinfo=None)
-    cands = [d.isoformat() for d in fetch_data._spot_candidate_dates(now_bj, n)]
+    recent = [d.isoformat() for d in fetch_data._spot_candidate_dates(now_bj, n)]
     path = os.path.join(out, AUTO_NAME)
     have = set(load_rows(path))
+    ordered = list(recent)
+    if catchup and recent and have and max(have) < recent[0]:
+        start = (datetime.date.fromisoformat(max(have)) + datetime.timedelta(days=1)).isoformat()
+        extra = [ds for ds in missing_dates(have, start, recent[0], _is_trading) if ds not in ordered]
+        ordered.extend(extra[:catchup])
     get_row = make_get_row(fetch or _akshare_fetch())
-    rep = {"ok": True, "candidates": cands, "fetched": [], "failed": {}, "alreadyHad": [d for d in cands if d in have]}
+    rep = {"ok": True, "candidates": ordered, "fetched": [], "failed": {}, "alreadyHad": [d for d in ordered if d in have]}
     rows = []
-    for ds in cands:
+    for ds in ordered:
         if ds in have:
             continue
         r, why = get_row(ds)
@@ -198,7 +205,7 @@ def job_spot_daily(out, now_bj=None, fetch=None, n=4, **kw):
         time.sleep(kw.get("pause", 0.8))
     if rows:
         upsert(path, rows)
-    rep["ok"] = bool(rep["fetched"]) or bool(rep["alreadyHad"]) or not cands
+    rep["ok"] = bool(rep["fetched"]) or bool(rep["alreadyHad"]) or not ordered
     return rep
 
 

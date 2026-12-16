@@ -230,6 +230,46 @@ def test_job_spot_skips_the_range_covered_by_the_baseline_and_only_fetches_after
     ok("回补 job_spot：基线覆盖区间[首日,末日]内不请求(假日也不撞)，只抓区间之外缺的交易日；报告写明跳过的区间")
 
 
+def test_daily_job_fills_the_hole_after_the_last_saved_day_not_only_the_last_four():
+    """只补最近4天会把 11-26 和 12 月中旬当成相邻，中间换月(12-08 起主力改 2705)就进不了调整价。"""
+    d = tmp()
+    d2 = None
+    try:
+        sh.upsert(os.path.join(d, sh.AUTO_NAME), [row("2026-11-26", 3184, 3126, "m2701")])
+        calls = []
+
+        def fetch(ds):
+            calls.append(ds)
+            dom, px = ("m2705", 2844.0) if ds >= "2026-12-08" else ("m2701", 3100.0)
+            return pd.DataFrame([{"symbol": "M", "spot_price": 3200.0, "dominant_contract": dom, "dominant_contract_price": px,
+                                   "near_contract": "m2701", "near_contract_price": 3086.0, "dom_basis": round(px - 3200.0, 2)}])
+
+        now = datetime.datetime(2026, 12, 15, 20, 0)
+        sh.job_spot_daily(d, now_bj=now, fetch=fetch, pause=0)
+        assert "2026-11-26" not in calls and "2026-11-27" in calls and "2026-12-08" in calls and "2026-12-15" in calls, calls
+        assert "2026-12-12" not in calls and "2026-12-13" not in calls, calls
+        rows = sh.load_rows(os.path.join(d, sh.AUTO_NAME))
+        assert rows["2026-12-08"]["dominant_contract"] == "m2705" and rows["2026-12-15"]["futures"] == 2844.0, rows["2026-12-15"]
+        calls.clear()
+        rep2 = sh.job_spot_daily(d, now_bj=now, fetch=fetch, pause=0)
+        assert calls == [] and "2026-12-15" in rep2["alreadyHad"], rep2
+        d2 = tmp()
+        sh.upsert(os.path.join(d2, sh.AUTO_NAME), [row("2026-01-05", 3000, 3000)])
+        calls2 = []
+
+        def fetch2(ds):
+            calls2.append(ds)
+            return fetch("2026-12-01")
+
+        sh.job_spot_daily(d2, now_bj=now, fetch=fetch2, pause=0, n=4, catchup=3)
+        assert len(calls2) == 7, calls2
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+        if d2:
+            shutil.rmtree(d2, ignore_errors=True)
+    ok("每日累积：文件停在 11-26 时把中间缺的交易日补上(含 11-27 和换月日 12-08)，周末不请求；已经补到最新日就不再请求；catchup 上限只多补这么多天")
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in list(globals().items()):
