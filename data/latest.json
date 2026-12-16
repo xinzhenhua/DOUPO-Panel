@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-16T03:56:05.344698+00:00",
+  "generatedAt": "2026-12-16T04:31:57.521732+00:00",
   "cbotPrice": {
     "available": true,
-    "price": 339.9,
-    "change": -1.8,
-    "changePct": -0.53,
-    "asOf": "2026-12-16T03:42:36+00:00",
+    "price": 339.8,
+    "change": -1.9,
+    "changePct": -0.56,
+    "asOf": "2026-12-16T04:16:08+00:00",
     "source": "Yahoo Finance (非官方接口，仅供参考)"
   },
   "mysteelCrushRate": {
@@ -1168,7 +1168,7 @@
       },
       "may": {
         "cbotSymbol": "ZSH27.CBT",
-        "zsCents": 1238.25,
+        "zsCents": 1238.5,
         "zsDate": "2026-12-16",
         "zsExact": true,
         "zsNote": "",
@@ -1180,18 +1180,18 @@
         "brazil": {
           "beanPrice": 3551.0,
           "breakeven": 2782.9,
-          "impliedPremium": 10.6,
+          "impliedPremium": 10.4,
           "available": true,
-          "zsCents": 1238.25,
+          "zsCents": 1238.5,
           "fx": 6.6986,
           "mealPrice": 2844.0,
           "oilPrice": 8197.0,
-          "beanCost": 3850.5,
-          "mealCost": 3164.4,
-          "mealCostLow": 2988.4,
-          "mealCostHigh": 3340.4,
-          "gap": -320.4,
-          "gapPct": -10.1,
+          "beanCost": 3851.2,
+          "mealCost": 3165.3,
+          "mealCostLow": 2989.3,
+          "mealCostHigh": 3341.3,
+          "gap": -321.3,
+          "gapPct": -10.2,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1295,29 +1295,8 @@
     "source": "CBOT美豆对应月份合约(Yahoo,非官方) + Frankfurter汇率 + 榨利卡盘面价"
   },
   "brazilPlantingProgress": {
-    "available": true,
-    "safra": "2026/27",
-    "weekLabel": "2026-12-11",
-    "pctCurrent": 94.1,
-    "pctYearAgo": 92.42,
-    "pctPrevWeek": 91.99,
-    "pctFiveYearAvg": 94.84,
-    "source": "CONAB(巴西农业部旗下国家商品供应公司)每周播种进度报告，经agrobr库解析(httpx+xlsx，非浏览器)",
-    "sourceUrl": "https://www.gov.br/conab",
-    "history": {
-      "n": 9,
-      "minPoints": 12,
-      "asOf": "2026-12-11",
-      "since": "2026-10-09",
-      "percentile": null,
-      "min": 15.6,
-      "max": 91.99,
-      "median": 66.77,
-      "seasonal": null,
-      "cohort": null,
-      "sparse": null,
-      "window": null
-    }
+    "available": false,
+    "reason": "CONAB接口调用失败: SourceUnavailableError: conab unavailable: ConnectTimeout:  after 3 retries"
   },
   "droughtMonitor": {
     "available": true,
