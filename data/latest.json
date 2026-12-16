@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T09:37:22.800433+00:00",
+  "generatedAt": "2026-12-16T10:37:36.018414+00:00",
   "cbotPrice": {
     "available": true,
     "price": 338.5,
@@ -10,25 +10,25 @@
   },
   "mysteelCrushRate": {
     "available": true,
-    "value": 58.88,
-    "date": "2026-12-15",
+    "value": 61.16,
+    "date": "2026-12-16",
     "festival": null,
-    "rawContent": "成交方面，全国主要油厂豆粕成交16.16万吨，较前一交易日增7.11万吨，其中现货成交12.00万吨，较前一交易日增2.95万吨，远月基差成交4.16万吨，较前一交易日增4.16万吨。开机方面，今日全国动态全样本油厂开机率为58.88%，较前一日上升0.66%。",
+    "rawContent": "成交方面，全国主要油厂豆粕成交30.90万吨，较前一交易日增14.74万吨，其中现货成交13.80万吨，较前一交易日增1.80万吨，远月基差成交17.10万吨，较前一交易日增12.94万吨。开机方面，今日全国动态全样本油厂开机率为61.16%，较前一日上升2.28%。",
     "source": "Mysteel快讯(全国动态全样本油厂开机率)",
     "sourceUrl": "https://search.mysteel.com/fastcomment.html",
     "history": {
-      "n": 473,
+      "n": 474,
       "minPoints": 12,
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-16",
       "since": "2024-12-02",
-      "percentile": 47.6,
+      "percentile": 56.5,
       "min": 11.0,
       "max": 88.0,
-      "median": 59.64,
+      "median": 59.57,
       "seasonal": {
         "month": 12,
         "n": 45,
-        "percentile": 84.4,
+        "percentile": 97.8,
         "median": 52.94
       },
       "cohort": null,
@@ -38,10 +38,10 @@
         "n": 230,
         "windowDays": 365,
         "minN": 120,
-        "asOf": "2026-12-15",
-        "since": "2025-12-15",
-        "median": 59.48,
-        "percentile": 47.0,
+        "asOf": "2026-12-16",
+        "since": "2025-12-16",
+        "median": 59.44,
+        "percentile": 59.6,
         "quantiles": [
           24.0,
           42.53,
@@ -53,9 +53,9 @@
           54.84,
           55.64,
           58.22,
-          59.48,
+          59.44,
           60.25,
-          61.48,
+          61.31,
           62.87,
           64.17,
           65.42,
@@ -76,7 +76,7 @@
         ],
         "since": "2024-12-02",
         "median": 52.94,
-        "percentile": 84.4,
+        "percentile": 97.8,
         "quantiles": [
           19.8,
           31.99,
@@ -801,35 +801,35 @@
   },
   "spotBasis": {
     "available": true,
-    "value": 356.0,
-    "date": "2026-12-15",
+    "value": 348.0,
+    "date": "2026-12-16",
     "spot": 3200.0,
     "domSymbol": "m2705",
-    "domPrice": 2844.0,
+    "domPrice": 2852.0,
     "nearSymbol": "m2701",
-    "nearPrice": 3086.0,
-    "siteBasis": 356.0,
+    "nearPrice": 3069.0,
+    "siteBasis": 348.0,
     "siteDiff": 0.0,
     "consistent": true,
     "usedFallback": false,
     "fallbackDays": 0,
-    "ageDays": 1,
+    "ageDays": 0,
     "source": "生意社(100ppi.com)豆粕现货价 − 主力合约结算价，自行计算(现期表；校验页给出的 HW_CHECK 后重试)",
-    "sourceUrl": "https://www.100ppi.com/sf/day-2026-12-15.html",
+    "sourceUrl": "https://www.100ppi.com/sf/day-2026-12-16.html",
     "spotDefinition": "生意社现货价(口径文档未明确，疑为多地综合的基准价)；主力合约是生意社认定的，可能与页面选的合约月份不同，主力换月处基差会有断层",
     "history": {
-      "n": 780,
+      "n": 781,
       "minPoints": 12,
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-16",
       "since": "2023-09-01",
-      "percentile": 76.5,
+      "percentile": 75.2,
       "min": -135.0,
       "max": 973.0,
       "median": 73.0,
       "seasonal": {
         "month": 12,
         "n": 66,
-        "percentile": 51.5,
+        "percentile": 50.0,
         "median": 347.0
       },
       "cohort": null,
@@ -837,14 +837,14 @@
       "window": null,
       "sameContract": {
         "contract": "m2705",
-        "n": 0,
+        "n": 1,
         "minN": 20,
         "percentile": null,
-        "median": null,
-        "min": null,
-        "max": null,
-        "since": null,
-        "why": "m2705作为主力合约的历史只有0个交易日（需要≥20个），换月后约一个月内这一项暂不计分"
+        "median": 356.0,
+        "min": 356.0,
+        "max": 356.0,
+        "since": "2026-12-15",
+        "why": "m2705作为主力合约的历史只有1个交易日（需要≥20个），换月后约一个月内这一项暂不计分"
       }
     }
   },
@@ -926,34 +926,8 @@
   },
   "crushMargins": {
     "sep": {
-      "available": true,
-      "contractMonth": 9,
-      "date": "2026-12-16",
-      "datesAligned": true,
-      "mealSymbol": "M2709",
-      "mealPrice": 2971.0,
-      "oilSymbol": "Y2709",
-      "oilPrice": 8086.0,
-      "beanSymbol": "B2709",
-      "beanPrice": 3653.0,
-      "grossMargin": 175.1,
-      "yieldMeal": 0.785,
-      "yieldOil": 0.185,
-      "source": "DCE豆粕/豆油/豆二盘面价格(新浪财经，经akshare获取)算出的盘面毛利，未扣加工费",
-      "history": {
-        "n": 654,
-        "minPoints": 12,
-        "asOf": "2026-12-16",
-        "since": "2019-04-01",
-        "percentile": 70.6,
-        "min": 22.0,
-        "max": 229.4,
-        "median": 138.45,
-        "seasonal": null,
-        "cohort": null,
-        "sparse": null,
-        "window": null
-      }
+      "available": false,
+      "reason": "以下合约价格缺失，无法计算压榨利润: 豆粕M2709(akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10))"
     },
     "may": {
       "available": true,
@@ -991,34 +965,8 @@
       }
     },
     "jan": {
-      "available": true,
-      "contractMonth": 1,
-      "date": "2026-12-16",
-      "datesAligned": true,
-      "mealSymbol": "M2701",
-      "mealPrice": 3069.0,
-      "oilSymbol": "Y2701",
-      "oilPrice": 8393.0,
-      "beanSymbol": "B2701",
-      "beanPrice": 3740.0,
-      "grossMargin": 221.9,
-      "yieldMeal": 0.785,
-      "yieldOil": 0.185,
-      "source": "DCE豆粕/豆油/豆二盘面价格(新浪财经，经akshare获取)算出的盘面毛利，未扣加工费",
-      "history": {
-        "n": 645,
-        "minPoints": 12,
-        "asOf": "2026-12-16",
-        "since": "2019-08-01",
-        "percentile": 98.0,
-        "min": -2.9,
-        "max": 264.6,
-        "median": 146.2,
-        "seasonal": null,
-        "cohort": null,
-        "sparse": null,
-        "window": null
-      }
+      "available": false,
+      "reason": "以下合约价格缺失，无法计算压榨利润: 豆二B2701(akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10))"
     }
   },
   "termSpreads": {
@@ -1090,85 +1038,9 @@
     "available": true,
     "fx": 6.6986,
     "contracts": {
-      "sep": {
-        "cbotSymbol": "ZSN27.CBT",
-        "zsCents": 1240.5,
-        "zsDate": "2026-12-16",
-        "zsExact": true,
-        "zsNote": "",
-        "mealSymbol": "M2709",
-        "mealPrice": 2971.0,
-        "oilPrice": 8086.0,
-        "priceDate": "2026-12-16",
-        "primary": null,
-        "brazil": {
-          "beanPrice": 3653.0,
-          "breakeven": 2939.0,
-          "impliedPremium": 45.3,
-          "available": true,
-          "zsCents": 1240.5,
-          "fx": 6.6986,
-          "mealPrice": 2971.0,
-          "oilPrice": 8086.0,
-          "beanCost": 3983.8,
-          "mealCost": 3360.4,
-          "mealCostLow": 3184.4,
-          "mealCostHigh": 3536.4,
-          "gap": -389.4,
-          "gapPct": -11.6,
-          "position": "below",
-          "params": {
-            "asof": "2026-10-10",
-            "premium_step": 50,
-            "vat": 0.09,
-            "port_fee": 100,
-            "crush_fee": 150,
-            "label": "巴西豆",
-            "tariff": 0.03,
-            "premium_cents": 165,
-            "premium_confirmed": false,
-            "source_note": "关税3%(最惠国)、压榨费150(Mysteel)；升贴水250美分取公开报价区间(约220~310)中间偏低，增值税9%、港杂100为经验口径",
-            "ship": "2027年6~7月船期(用2026年同月快照类推)",
-            "note": "巴西2026年6月155、7月175(对N合约)，平均165，拿去类推2027年同月，不确定性大。Mysteel 2026-04-22快照(使用者提供，未逐条核实)；升贴水波动频繁，两周可变20美分以上"
-          },
-          "note": "成本参照，不是回测过的信号：升贴水无历史数据无法回测；盘面低于理论成本不等于会涨(压榨利润可为负、成本也会跟着美豆变)。"
-        },
-        "us": {
-          "beanPrice": 3653.0,
-          "breakeven": 2939.0,
-          "impliedPremium": -68.5,
-          "available": true,
-          "zsCents": 1240.5,
-          "fx": 6.6986,
-          "mealPrice": 2971.0,
-          "oilPrice": 8086.0,
-          "beanCost": 4673.2,
-          "mealCost": 4238.5,
-          "mealCostLow": 4045.5,
-          "mealCostHigh": 4431.6,
-          "gap": -1267.5,
-          "gapPct": -29.9,
-          "position": "below",
-          "params": {
-            "asof": "2026-10-10",
-            "premium_step": 50,
-            "vat": 0.09,
-            "port_fee": 100,
-            "crush_fee": 150,
-            "label": "美豆",
-            "tariff": 0.13,
-            "premium_cents": 268,
-            "premium_confirmed": false,
-            "source_note": "关税13%(3%+10%附加，标普2026-09)；美豆CNF升贴水230美分是占位估计(美湾FOB+海运)，没有核实的报价，请用你的实际报价替换",
-            "ship": "2027年7月船期(用2026年同月快照类推)",
-            "note": "美湾2026年7月265~272(对N合约)，取中值268，拿去类推2027年同月，不确定性大。Mysteel 2026-04-22快照(使用者提供，未逐条核实)；升贴水波动频繁，两周可变20美分以上"
-          },
-          "note": "成本参照，不是回测过的信号：升贴水无历史数据无法回测；盘面低于理论成本不等于会涨(压榨利润可为负、成本也会跟着美豆变)。"
-        }
-      },
       "may": {
         "cbotSymbol": "ZSH27.CBT",
-        "zsCents": 1235.0,
+        "zsCents": 1235.75,
         "zsDate": "2026-12-16",
         "zsExact": true,
         "zsNote": "",
@@ -1180,18 +1052,18 @@
         "brazil": {
           "beanPrice": 3556.0,
           "breakeven": 2791.8,
-          "impliedPremium": 15.7,
+          "impliedPremium": 14.9,
           "available": true,
-          "zsCents": 1235.0,
+          "zsCents": 1235.75,
           "fx": 6.6986,
           "mealPrice": 2852.0,
           "oilPrice": 8186.0,
-          "beanCost": 3841.5,
-          "mealCost": 3155.6,
-          "mealCostLow": 2979.6,
-          "mealCostHigh": 3331.6,
-          "gap": -303.6,
-          "gapPct": -9.6,
+          "beanCost": 3843.6,
+          "mealCost": 3158.2,
+          "mealCostLow": 2982.2,
+          "mealCostHigh": 3334.2,
+          "gap": -306.2,
+          "gapPct": -9.7,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1212,82 +1084,6 @@
         "us": {
           "available": false,
           "reason": "该合约对应的船期没有这个豆源的报价(或不是主要来源)，不编数"
-        }
-      },
-      "jan": {
-        "cbotSymbol": "ZS=F",
-        "zsCents": 1241.0,
-        "zsDate": "2026-12-16",
-        "zsExact": false,
-        "zsNote": "取不到对应月份的CBOT合约，退回近月连续合约，基准合约可能和升贴水不一致，成本可能有偏差",
-        "mealSymbol": "M2701",
-        "mealPrice": 3069.0,
-        "oilPrice": 8393.0,
-        "priceDate": "2026-12-16",
-        "primary": "us",
-        "brazil": {
-          "beanPrice": 3740.0,
-          "breakeven": 2977.4,
-          "impliedPremium": 76.3,
-          "available": true,
-          "zsCents": 1241.0,
-          "fx": 6.6986,
-          "mealPrice": 3069.0,
-          "oilPrice": 8393.0,
-          "beanCost": 4192.5,
-          "mealCost": 3553.8,
-          "mealCostLow": 3377.8,
-          "mealCostHigh": 3729.9,
-          "gap": -484.8,
-          "gapPct": -13.6,
-          "position": "below",
-          "params": {
-            "asof": "2026-10-10",
-            "premium_step": 50,
-            "vat": 0.09,
-            "port_fee": 100,
-            "crush_fee": 150,
-            "label": "巴西豆",
-            "tariff": 0.03,
-            "premium_cents": 240,
-            "premium_confirmed": false,
-            "source_note": "关税3%(最惠国)、压榨费150(Mysteel)；升贴水250美分取公开报价区间(约220~310)中间偏低，增值税9%、港杂100为经验口径",
-            "ship": "2026年10~11月船期(无报价，借用9月船期)",
-            "note": "巴西10~11月船期没有报价，借用9月船期X合约240美分，仅作参考。Mysteel 2026-04-22快照(使用者提供，未逐条核实)；升贴水波动频繁，两周可变20美分以上"
-          },
-          "note": "成本参照，不是回测过的信号：升贴水无历史数据无法回测；盘面低于理论成本不等于会涨(压榨利润可为负、成本也会跟着美豆变)。"
-        },
-        "us": {
-          "beanPrice": 3740.0,
-          "breakeven": 2977.4,
-          "impliedPremium": -40.3,
-          "available": true,
-          "zsCents": 1241.0,
-          "fx": 6.6986,
-          "mealPrice": 3069.0,
-          "oilPrice": 8393.0,
-          "beanCost": 4711.1,
-          "mealCost": 4214.5,
-          "mealCostLow": 4021.4,
-          "mealCostHigh": 4407.6,
-          "gap": -1145.5,
-          "gapPct": -27.2,
-          "position": "below",
-          "params": {
-            "asof": "2026-10-10",
-            "premium_step": 50,
-            "vat": 0.09,
-            "port_fee": 100,
-            "crush_fee": 150,
-            "label": "美豆",
-            "tariff": 0.13,
-            "premium_cents": 280,
-            "premium_confirmed": false,
-            "source_note": "关税13%(3%+10%附加，标普2026-09)；美豆CNF升贴水230美分是占位估计(美湾FOB+海运)，没有核实的报价，请用你的实际报价替换",
-            "ship": "2026年10~11月船期",
-            "note": "美湾CNF：10月277~281、11月282~283，取中值约280。Mysteel 2026-04-22快照(使用者提供，未逐条核实)；升贴水波动频繁，两周可变20美分以上"
-          },
-          "note": "成本参照，不是回测过的信号：升贴水无历史数据无法回测；盘面低于理论成本不等于会涨(压榨利润可为负、成本也会跟着美豆变)。"
         }
       }
     },
@@ -2188,6 +1984,12 @@
             "forecastDate": "11/30/2026"
           },
           {
+            "outlook": "Persistence",
+            "outlookLabel": "干旱持续",
+            "targetPeriod": "Dec 2026",
+            "forecastDate": "11/30/2026"
+          },
+          {
             "outlook": "No_Drought",
             "outlookLabel": "预计无旱",
             "targetPeriod": "Dec 2026",
@@ -2212,9 +2014,9 @@
             "forecastDate": "11/30/2026"
           }
         ],
-        "totalPoints": 7,
-        "worseningCount": 2,
-        "worseningPct": 28.6,
+        "totalPoints": 8,
+        "worseningCount": 3,
+        "worseningPct": 37.5,
         "dominantOutlook": "No_Drought",
         "dominantOutlookLabel": "预计无旱",
         "targetPeriod": "Dec 2026"
@@ -2288,6 +2090,12 @@
             "forecastDate": "11/30/2026"
           },
           {
+            "outlook": "Persistence",
+            "outlookLabel": "干旱持续",
+            "targetPeriod": "Dec 2026",
+            "forecastDate": "11/30/2026"
+          },
+          {
             "outlook": "No_Drought",
             "outlookLabel": "预计无旱",
             "targetPeriod": "Dec 2026",
@@ -2324,11 +2132,11 @@
             "forecastDate": "11/30/2026"
           }
         ],
-        "totalPoints": 7,
-        "worseningCount": 3,
-        "worseningPct": 42.9,
-        "dominantOutlook": "No_Drought",
-        "dominantOutlookLabel": "预计无旱",
+        "totalPoints": 8,
+        "worseningCount": 4,
+        "worseningPct": 50.0,
+        "dominantOutlook": "Persistence",
+        "dominantOutlookLabel": "干旱持续",
         "targetPeriod": "Dec 2026"
       },
       "WI": {
@@ -2391,8 +2199,8 @@
         "targetPeriod": "Dec 2026"
       }
     },
-    "avgWorseningPct": 28.8,
-    "simpleWorseningPct": 27.8,
+    "avgWorseningPct": 29.9,
+    "simpleWorseningPct": 29.2,
     "overallSignal": 1,
     "source": "NOAA/CPC 月度干旱展望（专家研判，综合ENSO/季节性降雨规律等因素，每州8点采样，按种植面积加权）",
     "sourceUrl": "https://www.cpc.ncep.noaa.gov/products/expert_assessment/mdo_summary.php",
@@ -2881,7 +2689,7 @@
           "lon": -100.7837,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-100.7837%2C+%22y%22%3A+46.8083%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "rawSnippet": "{\"error\":{\"code\":400,\"message\":\"Failed to execute query.\",\"details\":[]}}"
+          "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"Persistence\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point3": {
           "lat": 46.8772,
@@ -2983,7 +2791,7 @@
           "lon": -84.228,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-84.228%2C+%22y%22%3A+43.6211%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "rawSnippet": "{\"status\":\"error\",\"messages\":[\"Could not access any server machines. Please contact your system administrator.  \"]}"
+          "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"Persistence\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point1": {
           "lat": 42.7325,
