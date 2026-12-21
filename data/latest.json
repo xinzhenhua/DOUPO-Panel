@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-21T16:47:42.156244+00:00",
+  "generatedAt": "2026-12-21T18:11:43.230022+00:00",
   "cbotPrice": {
     "available": true,
-    "price": 351.2,
-    "change": 13.9,
-    "changePct": 4.12,
+    "price": 349.6,
+    "change": 12.3,
+    "changePct": 3.65,
     "asOf": "2026-12-21T05:00:00+00:00",
     "source": "Yahoo Finance (非官方接口，仅供参考)"
   },
@@ -872,10 +872,7 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    },
-    "carried": true,
-    "carriedReason": "生猪价格(外三元)获取失败: akshare猪粮比/生猪产能接口调用失败(已重试2次): HTTPSConnectionPool(host='xt.yangzhu.vip', port=443): Max retries exceeded with url: /data/getzhujiahitsdata?ptype=1&areano=-1&datetype=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='xt.yangzhu.vip', port=443) at 0x7fce5506a090>, 'Connection to x",
-    "carriedFrom": "2026-12-21T15:59:19.202164+00:00"
+    }
   },
   "sowInventory": {
     "available": true,
@@ -925,16 +922,99 @@
   },
   "crushMargins": {
     "sep": {
-      "available": false,
-      "reason": "以下合约价格缺失，无法计算压榨利润: 豆二B2709(akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10))"
+      "available": true,
+      "contractMonth": 9,
+      "date": "2026-12-21",
+      "datesAligned": true,
+      "mealSymbol": "M2709",
+      "mealPrice": 3077.0,
+      "oilSymbol": "Y2709",
+      "oilPrice": 8280.0,
+      "beanSymbol": "B2709",
+      "beanPrice": 3777.0,
+      "grossMargin": 170.2,
+      "yieldMeal": 0.785,
+      "yieldOil": 0.185,
+      "source": "DCE豆粕/豆油/豆二盘面价格(新浪财经，经akshare获取)算出的盘面毛利，未扣加工费",
+      "history": {
+        "n": 654,
+        "minPoints": 12,
+        "asOf": "2026-12-21",
+        "since": "2019-04-01",
+        "percentile": 68.0,
+        "min": 22.0,
+        "max": 229.4,
+        "median": 138.45,
+        "seasonal": null,
+        "cohort": null,
+        "sparse": null,
+        "window": null
+      }
     },
     "may": {
-      "available": false,
-      "reason": "以下合约价格缺失，无法计算压榨利润: 豆粕M2705(akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)); 豆油Y2705(akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)); 豆二B2705(akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10))"
+      "available": true,
+      "contractMonth": 5,
+      "date": "2026-12-21",
+      "datesAligned": true,
+      "mealSymbol": "M2705",
+      "mealPrice": 2964.0,
+      "oilSymbol": "Y2705",
+      "oilPrice": 8350.0,
+      "beanSymbol": "B2705",
+      "beanPrice": 3682.0,
+      "grossMargin": 189.5,
+      "yieldMeal": 0.785,
+      "yieldOil": 0.185,
+      "source": "DCE豆粕/豆油/豆二盘面价格(新浪财经，经akshare获取)算出的盘面毛利，未扣加工费",
+      "history": {
+        "n": 652,
+        "minPoints": 12,
+        "asOf": "2026-12-21",
+        "since": "2018-12-03",
+        "percentile": 84.7,
+        "min": 39.0,
+        "max": 238.2,
+        "median": 141.75,
+        "seasonal": {
+          "month": 12,
+          "n": 176,
+          "percentile": 87.5,
+          "median": 119.95
+        },
+        "cohort": null,
+        "sparse": null,
+        "window": null
+      }
     },
     "jan": {
-      "available": false,
-      "reason": "以下合约价格缺失，无法计算压榨利润: 豆粕M2701(akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10))"
+      "available": true,
+      "contractMonth": 1,
+      "date": "2026-12-21",
+      "datesAligned": true,
+      "mealSymbol": "M2701",
+      "mealPrice": 3164.0,
+      "oilSymbol": "Y2701",
+      "oilPrice": 8520.0,
+      "beanSymbol": "B2701",
+      "beanPrice": 3866.0,
+      "grossMargin": 193.9,
+      "yieldMeal": 0.785,
+      "yieldOil": 0.185,
+      "source": "DCE豆粕/豆油/豆二盘面价格(新浪财经，经akshare获取)算出的盘面毛利，未扣加工费",
+      "history": {
+        "n": 645,
+        "minPoints": 12,
+        "asOf": "2026-12-21",
+        "since": "2019-08-01",
+        "percentile": 88.2,
+        "min": -2.9,
+        "max": 264.6,
+        "median": 146.2,
+        "seasonal": null,
+        "cohort": null,
+        "sparse": null,
+        "window": null
+      }
     }
   },
   "termSpreads": {
@@ -943,8 +1023,36 @@
       "reason": "以下合约价格缺失，无法计算月差: 远月M2801(新浪没有合约M2801的数据(远月尚未上市，或太久以前已下市))"
     },
     "may": {
-      "available": false,
-      "reason": "以下合约价格缺失，无法计算月差: 近月M2705(akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)); 远月M2709(akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10))"
+      "available": true,
+      "contractMonth": 5,
+      "date": "2026-12-21",
+      "datesAligned": true,
+      "nearSymbol": "M2705",
+      "nearPrice": 2964.0,
+      "farSymbol": "M2709",
+      "farPrice": 3077.0,
+      "spread": -113.0,
+      "spreadPct": -3.81,
+      "source": "DCE豆粕近远月合约盘面价格(新浪财经，经akshare获取)",
+      "history": {
+        "n": 652,
+        "minPoints": 12,
+        "asOf": "2026-12-21",
+        "since": "2018-12-03",
+        "percentile": 14.1,
+        "min": -6.53,
+        "max": 4.74,
+        "median": -1.92,
+        "seasonal": {
+          "month": 12,
+          "n": 176,
+          "percentile": 23.9,
+          "median": -1.67
+        },
+        "cohort": null,
+        "sparse": null,
+        "window": null
+      }
     },
     "jan": {
       "available": true,
@@ -975,8 +1083,212 @@
     }
   },
   "costAnchor": {
-    "available": false,
-    "reason": "没有取到任何合约的CBOT美豆价或榨利卡盘面价，成本锚不计算"
+    "available": true,
+    "fx": 6.7042,
+    "contracts": {
+      "sep": {
+        "cbotSymbol": "ZSN27.CBT",
+        "zsCents": 1301.0,
+        "zsDate": "2026-12-21",
+        "zsExact": true,
+        "zsNote": "",
+        "mealSymbol": "M2709",
+        "mealPrice": 3077.0,
+        "oilPrice": 8280.0,
+        "priceDate": "2026-12-21",
+        "primary": null,
+        "brazil": {
+          "beanPrice": 3777.0,
+          "breakeven": 3051.2,
+          "impliedPremium": 28.5,
+          "available": true,
+          "zsCents": 1301.0,
+          "fx": 6.7042,
+          "mealPrice": 3077.0,
+          "oilPrice": 8280.0,
+          "beanCost": 4154.4,
+          "mealCost": 3532.0,
+          "mealCostLow": 3355.8,
+          "mealCostHigh": 3708.1,
+          "gap": -455.0,
+          "gapPct": -12.9,
+          "position": "below",
+          "params": {
+            "asof": "2026-10-10",
+            "premium_step": 50,
+            "vat": 0.09,
+            "port_fee": 100,
+            "crush_fee": 150,
+            "label": "巴西豆",
+            "tariff": 0.03,
+            "premium_cents": 165,
+            "premium_confirmed": false,
+            "source_note": "关税3%(最惠国)、压榨费150(Mysteel)；升贴水250美分取公开报价区间(约220~310)中间偏低，增值税9%、港杂100为经验口径",
+            "ship": "2027年6~7月船期(用2026年同月快照类推)",
+            "note": "巴西2026年6月155、7月175(对N合约)，平均165，拿去类推2027年同月，不确定性大。Mysteel 2026-04-22快照(使用者提供，未逐条核实)；升贴水波动频繁，两周可变20美分以上"
+          },
+          "note": "成本参照，不是回测过的信号：升贴水无历史数据无法回测；盘面低于理论成本不等于会涨(压榨利润可为负、成本也会跟着美豆变)。"
+        },
+        "us": {
+          "beanPrice": 3777.0,
+          "breakeven": 3051.2,
+          "impliedPremium": -89.1,
+          "available": true,
+          "zsCents": 1301.0,
+          "fx": 6.7042,
+          "mealPrice": 3077.0,
+          "oilPrice": 8280.0,
+          "beanCost": 4860.6,
+          "mealCost": 4431.5,
+          "mealCostLow": 4238.3,
+          "mealCostHigh": 4624.8,
+          "gap": -1354.5,
+          "gapPct": -30.6,
+          "position": "below",
+          "params": {
+            "asof": "2026-10-10",
+            "premium_step": 50,
+            "vat": 0.09,
+            "port_fee": 100,
+            "crush_fee": 150,
+            "label": "美豆",
+            "tariff": 0.13,
+            "premium_cents": 268,
+            "premium_confirmed": false,
+            "source_note": "关税13%(3%+10%附加，标普2026-09)；美豆CNF升贴水230美分是占位估计(美湾FOB+海运)，没有核实的报价，请用你的实际报价替换",
+            "ship": "2027年7月船期(用2026年同月快照类推)",
+            "note": "美湾2026年7月265~272(对N合约)，取中值268，拿去类推2027年同月，不确定性大。Mysteel 2026-04-22快照(使用者提供，未逐条核实)；升贴水波动频繁，两周可变20美分以上"
+          },
+          "note": "成本参照，不是回测过的信号：升贴水无历史数据无法回测；盘面低于理论成本不等于会涨(压榨利润可为负、成本也会跟着美豆变)。"
+        }
+      },
+      "may": {
+        "cbotSymbol": "ZSH27.CBT",
+        "zsCents": 1290.5,
+        "zsDate": "2026-12-21",
+        "zsExact": true,
+        "zsNote": "",
+        "mealSymbol": "M2705",
+        "mealPrice": 2964.0,
+        "oilPrice": 8350.0,
+        "priceDate": "2026-12-21",
+        "primary": "brazil",
+        "brazil": {
+          "beanPrice": 3682.0,
+          "breakeven": 2913.7,
+          "impliedPremium": 4.7,
+          "available": true,
+          "zsCents": 1290.5,
+          "fx": 6.7042,
+          "mealPrice": 2964.0,
+          "oilPrice": 8350.0,
+          "beanCost": 3998.2,
+          "mealCost": 3316.4,
+          "mealCostLow": 3140.3,
+          "mealCostHigh": 3492.6,
+          "gap": -352.4,
+          "gapPct": -10.6,
+          "position": "below",
+          "params": {
+            "asof": "2026-10-10",
+            "premium_step": 50,
+            "vat": 0.09,
+            "port_fee": 100,
+            "crush_fee": 150,
+            "label": "巴西豆",
+            "tariff": 0.03,
+            "premium_cents": 119,
+            "premium_confirmed": false,
+            "source_note": "关税3%(最惠国)、压榨费150(Mysteel)；升贴水250美分取公开报价区间(约220~310)中间偏低，增值税9%、港杂100为经验口径",
+            "ship": "2027年2~3月船期",
+            "note": "巴西2月130~135(中值132.5)、3月100~112(中值106)，平均约119，对CBOT 3月(H)。阿根廷豆没有单独报价。Mysteel 2026-04-22快照(使用者提供，未逐条核实)；升贴水波动频繁，两周可变20美分以上"
+          },
+          "note": "成本参照，不是回测过的信号：升贴水无历史数据无法回测；盘面低于理论成本不等于会涨(压榨利润可为负、成本也会跟着美豆变)。"
+        },
+        "us": {
+          "available": false,
+          "reason": "该合约对应的船期没有这个豆源的报价(或不是主要来源)，不编数"
+        }
+      },
+      "jan": {
+        "cbotSymbol": "ZS=F",
+        "zsCents": 1290.5,
+        "zsDate": "2026-12-21",
+        "zsExact": false,
+        "zsNote": "取不到对应月份的CBOT合约，退回近月连续合约，基准合约可能和升贴水不一致，成本可能有偏差",
+        "mealSymbol": "M2701",
+        "mealPrice": 3164.0,
+        "oilPrice": 8520.0,
+        "priceDate": "2026-12-21",
+        "primary": "us",
+        "brazil": {
+          "beanPrice": 3866.0,
+          "breakeven": 3108.0,
+          "impliedPremium": 71.2,
+          "available": true,
+          "zsCents": 1290.5,
+          "fx": 6.7042,
+          "mealPrice": 3164.0,
+          "oilPrice": 8520.0,
+          "beanCost": 4332.8,
+          "mealCost": 3702.7,
+          "mealCostLow": 3526.5,
+          "mealCostHigh": 3878.8,
+          "gap": -538.7,
+          "gapPct": -14.5,
+          "position": "below",
+          "params": {
+            "asof": "2026-10-10",
+            "premium_step": 50,
+            "vat": 0.09,
+            "port_fee": 100,
+            "crush_fee": 150,
+            "label": "巴西豆",
+            "tariff": 0.03,
+            "premium_cents": 240,
+            "premium_confirmed": false,
+            "source_note": "关税3%(最惠国)、压榨费150(Mysteel)；升贴水250美分取公开报价区间(约220~310)中间偏低，增值税9%、港杂100为经验口径",
+            "ship": "2026年10~11月船期(无报价，借用9月船期)",
+            "note": "巴西10~11月船期没有报价，借用9月船期X合约240美分，仅作参考。Mysteel 2026-04-22快照(使用者提供，未逐条核实)；升贴水波动频繁，两周可变20美分以上"
+          },
+          "note": "成本参照，不是回测过的信号：升贴水无历史数据无法回测；盘面低于理论成本不等于会涨(压榨利润可为负、成本也会跟着美豆变)。"
+        },
+        "us": {
+          "beanPrice": 3866.0,
+          "breakeven": 3108.0,
+          "impliedPremium": -49.3,
+          "available": true,
+          "zsCents": 1290.5,
+          "fx": 6.7042,
+          "mealPrice": 3164.0,
+          "oilPrice": 8520.0,
+          "beanCost": 4865.1,
+          "mealCost": 4380.8,
+          "mealCostLow": 4187.5,
+          "mealCostHigh": 4574.0,
+          "gap": -1216.8,
+          "gapPct": -27.8,
+          "position": "below",
+          "params": {
+            "asof": "2026-10-10",
+            "premium_step": 50,
+            "vat": 0.09,
+            "port_fee": 100,
+            "crush_fee": 150,
+            "label": "美豆",
+            "tariff": 0.13,
+            "premium_cents": 280,
+            "premium_confirmed": false,
+            "source_note": "关税13%(3%+10%附加，标普2026-09)；美豆CNF升贴水230美分是占位估计(美湾FOB+海运)，没有核实的报价，请用你的实际报价替换",
+            "ship": "2026年10~11月船期",
+            "note": "美湾CNF：10月277~281、11月282~283，取中值约280。Mysteel 2026-04-22快照(使用者提供，未逐条核实)；升贴水波动频繁，两周可变20美分以上"
+          },
+          "note": "成本参照，不是回测过的信号：升贴水无历史数据无法回测；盘面低于理论成本不等于会涨(压榨利润可为负、成本也会跟着美豆变)。"
+        }
+      }
+    },
+    "fxDate": "2026-12-21",
+    "source": "CBOT美豆对应月份合约(Yahoo,非官方) + Frankfurter汇率 + 榨利卡盘面价"
   },
   "brazilPlantingProgress": {
     "available": true,
@@ -23059,7 +23371,6 @@
     }
   },
   "carriedKeys": [
-    "hogRatio",
     "mysteelSoyImport"
   ]
 }
