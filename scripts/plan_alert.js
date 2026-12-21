@@ -26,6 +26,16 @@ function autoKeyOf(nowMs) {
   for (const k of ['sep', 'may', 'jan']) if ((((stat.ctx || {})[k] || {}).recommendedMonths || []).includes(m)) return k;
   return 'sep';
 }
+/* 盘中价用哪一档 15 分钟线。持仓文件里的合约优先（M2705→M05）；没写合约就跟驾驶舱按月份（12–3月 M05，4–7月 M09，8–11月 M01）。
+   不能默认 M01：12 月持仓在 M2705 时会拿成 M2701 的价，误报「快到移动止损」。--contract 仍可指定 M01/M05/M09 或合约代码。 */
+function priceBucket(sym) {
+  const s = String(sym || '').toUpperCase();
+  const m = s.match(/M\d{2}(01|05|09)\b/) || s.match(/^(M01|M05|M09)$/);
+  return m ? (m[1].charAt(0) === 'M' ? m[1] : 'M' + m[1]) : '';
+}
+function intradayBucket(opts, tradeKey) {
+  return priceBucket(opts.contract) || priceBucket(opts.position && opts.position.contract) || ({ sep: 'M09', may: 'M05', jan: 'M01' })[tradeKey] || 'M05';
+}
 function tradeClose(latest, prices, nowMs) {
   const key = autoKeyOf(nowMs);
   const LK = { sep: 'dceM09Daily', may: 'dceM05Daily', jan: 'dceM01Daily' };
@@ -108,7 +118,8 @@ function compute(dataDir, opts) {
    * 最高价取收盘序列和当天15分钟线的最高/最低价的更极端者；线和回测、页面是同一个公式。 */
   if (pos && mg && hold && mg.action === '持有') {
     const sg = pos.side, last = hold.last, k = hold.k || 1, NEAR = 1, f1 = n => Math.round(n * 10) / 10;
-    const pr = opts.prices && opts.prices.contracts && opts.prices.contracts[opts.contract || 'M01'], bars = pr && pr.bars ? pr.bars.filter(b => b && b.close != null && String(b.datetime).slice(0, 10) > lastD) : [];
+    const bucket = intradayBucket(opts, trade.key);
+    const pr = opts.prices && opts.prices.contracts && opts.prices.contracts[bucket], bars = pr && pr.bars ? pr.bars.filter(b => b && b.close != null && String(b.datetime).slice(0, 10) > lastD) : [];
     const lb = bars.length ? bars[bars.length - 1] : null, lp = lb ? +lb.close * k : null;
     let peak = hold.peak; bars.forEach(b => { const x = (sg > 0 ? +(b.high != null ? b.high : b.close) : +(b.low != null ? b.low : b.close)) * k; peak = sg > 0 ? Math.max(peak, x) : Math.min(peak, x); });
     const stopPx = pos.entryPx * (1 - sg * TP.STOP / 100), actPx = pos.entryPx * (1 + sg * TP.ACT / 100), peakR = sg * (peak / pos.entryPx - 1) * 100, on = peakR >= TP.ACT;

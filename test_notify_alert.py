@@ -153,13 +153,13 @@ def test_trailing_alerts_with_node_script():
         # 盘中价已跌破移动止盈线 → touch（用15分钟线）
         prices = os.path.join(d, "prices.json"); nd = (dt.date.fromisoformat(days[-1]) + dt.timedelta(days=1)).isoformat()
         json.dump({"contracts": {"M01": {"symbol": "M2701", "bars": [{"datetime": nd + " 10:15:00", "close": 3160}]}}}, open(prices, "w"))
-        run("--prices", prices); b = json.load(open(out)); t2 = [e for e in b["events"] if e["type"] == "touch"]
+        run("--prices", prices, "--contract", "M01"); b = json.load(open(out)); t2 = [e for e in b["events"] if e["type"] == "touch"]
         assert t2 and "盘中已跌破移动止损线" in t2[0]["title"] and "收盘还在线下才" in t2[0]["body"], b["events"]
         # 同一天同一条线只提醒一次（key 相同）；第二天换 key
         st, rep = na.run(b, {}, {}, nd, {"x": Rec()}); n1 = len(rep["sent"]); st2, rep2 = na.run(b, st, {}, nd, {"x": Rec()}); assert n1 >= 3 and not rep2["sent"], (rep, rep2)
         # 没有盘中数据 / 盘中价没到线 → 没有 touch
         json.dump({"contracts": {"M01": {"symbol": "M2701", "bars": [{"datetime": nd + " 10:15:00", "close": 3400}]}}}, open(prices, "w"))
-        run("--prices", prices); assert not [e for e in json.load(open(out))["events"] if e["type"] in ("touch",)], "盘中价在线上方不该有 touch"
+        run("--prices", prices, "--contract", "M01"); assert not [e for e in json.load(open(out))["events"] if e["type"] in ("touch",)], "盘中价在线上方不该有 touch"
         # 还没到启动价：多单开在 3000，启动价 3240；现价 3230 → 提醒「快到启动价」；盘中最高碰到 3250 → 立刻出「改成移动止损」，建议价 3250×0.96=3,120
         px2 = [3000] * 349 + [3230]
         open(os.path.join(data, "raw", "seasonal", "M0_daily.csv"), "w").write("date,open,high,low,close,volume,hold,settle\n" + "\n".join(f"{dd},{p},{p},{p},{p},1,1,0" for dd, p in zip(days, px2)))
@@ -167,7 +167,7 @@ def test_trailing_alerts_with_node_script():
         os.remove(prices) if os.path.exists(prices) else None
         run(); e1 = json.load(open(out))["events"]; assert [e["type"] for e in e1] == ["near"] and "快到移动止损启动价 3,240" in e1[0]["title"], e1
         json.dump({"contracts": {"M01": {"symbol": "M2701", "bars": [{"datetime": nd + " 10:15:00", "high": 3250, "low": 3228, "close": 3245}]}}}, open(prices, "w"))
-        run("--prices", prices); e2 = json.load(open(out))["events"]; a2 = [e for e in e2 if e["type"] == "act"]
+        run("--prices", prices, "--contract", "M01"); e2 = json.load(open(out))["events"]; a2 = [e for e in e2 if e["type"] == "act"]
         assert a2 and "建议止损价：3,120" in a2[0]["body"] and "锁住约 +4.0%" in a2[0]["body"], e2
         # 空单：镜像
         json.dump({"side": -1, "lots": 3, "entryD": days[329], "entryPx": 3000}, open(pos, "w")); run(); c = json.load(open(out)); assert c["manage"]["action"] != "持有" or not [e for e in c["events"] if e["type"] == "trail"]
@@ -323,6 +323,45 @@ def test_webpush_diagnose_and_test_message():
     nok, bad, nd = wp.send_all(subs, {"title": "T", "body": "b", "url": "u"}, priv, "mailto:a@b.c", bad_post)
     assert nok == 0 and "403" in bad[0] and "invalid JWT" in bad[0], bad
     ok("推送服务的拒绝原因（HTTP 状态 + 返回正文）会写进失败信息")
+
+
+def test_intraday_price_follows_held_contract_not_january():
+    """12月持仓在 M2705。盘中价必须用 M05，不能拿 M2701。M2701 的 3155 离启动价 3186 只有 1%，会误报「快到」。"""
+    root = os.path.dirname(os.path.abspath(__file__))
+    if not shutil.which("node"): print("⚠️ 跳过：没有 node"); return
+    d = tempfile.mkdtemp()
+    try:
+        import datetime as dt
+        data = os.path.join(d, "data"); os.makedirs(os.path.join(data, "raw", "seasonal"))
+        days = []; x = dt.date(2026, 10, 1)
+        while x <= dt.date(2026, 12, 18):
+            if x.weekday() < 5: days.append(x.isoformat())
+            x += dt.timedelta(days=1)
+        px = [2902] * len(days)
+        open(os.path.join(data, "raw", "seasonal", "M0_daily.csv"), "w").write("date,open,high,low,close,volume,hold,settle\n" + "\n".join(f"{dd},{p},{p},{p},{p},1,1,0" for dd, p in zip(days, px)))
+        json.dump({"d": days, "i": px, "k": ["m2705"] * len(days)}, open(os.path.join(data, "main_adj.json"), "w"))
+        json.dump({}, open(os.path.join(data, "latest.json"), "w"))
+        pos = os.path.join(d, "position.json")
+        json.dump({"side": 1, "lots": 50, "entryD": "2026-12-21", "entryPx": 2950, "contract": "m2705"}, open(pos, "w"))
+        prices = os.path.join(d, "prices.json")
+        bar = lambda sym, c: {"symbol": sym, "bars": [{"datetime": "2026-12-21 11:30:00", "open": c, "high": c, "low": c, "close": c}]}
+        json.dump({"contracts": {"M01": bar("M2701", 3155), "M05": bar("M2705", 2956)}}, open(prices, "w"))
+        out = os.path.join(d, "a.json")
+        now = str(int(dt.datetime(2026, 12, 21, 3, 31, tzinfo=dt.timezone.utc).timestamp() * 1000))
+        subprocess.run(["node", os.path.join(root, "scripts", "plan_alert.js"), "--data", data, "--position", pos, "--prices", prices, "--out", out, "--today", "2026-12-21", "--now", now], check=True, capture_output=True)
+        ev = json.load(open(out))["events"]
+        blob = json.dumps(ev, ensure_ascii=False)
+        assert "3,155" not in blob and "3155" not in blob, ev
+        assert not [e for e in ev if e["type"] == "near" and "启动价" in e["title"]], ev
+        # 同一时刻如果 5 月合约自己到了 3155，才该报，并且现价写 3,155
+        json.dump({"contracts": {"M01": bar("M2701", 2800), "M05": bar("M2705", 3155)}}, open(prices, "w"))
+        subprocess.run(["node", os.path.join(root, "scripts", "plan_alert.js"), "--data", data, "--position", pos, "--prices", prices, "--out", out, "--today", "2026-12-21", "--now", now], check=True, capture_output=True)
+        ev2 = json.load(open(out))["events"]
+        near = [e for e in ev2 if e["type"] == "near" and "启动价" in e["title"]]
+        assert near and "现价 3,155" in near[0]["body"] and "3,186" in near[0]["title"], ev2
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    ok("盘中价跟持仓合约：12月 M2705 不用 M2701 的 3155；M2705 自己到 3155 才报快到启动价")
 
 
 if __name__ == "__main__":
