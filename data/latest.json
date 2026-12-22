@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T19:36:21.045508+00:00",
+  "generatedAt": "2026-12-22T19:54:29.482099+00:00",
   "cbotPrice": {
     "available": true,
     "price": 340.4,
@@ -846,20 +846,20 @@
   },
   "hogRatio": {
     "available": true,
-    "value": 4.17,
-    "date": "2026-12-22",
-    "pigPrice": 9.58,
-    "cornPricePerTon": 2300.0,
-    "pigLatestDate": "2026-12-22",
-    "cornLatestDate": "2026-12-22",
+    "value": 4.25,
+    "date": "2026-12-23",
+    "pigPrice": 9.75,
+    "cornPricePerTon": 2294.0,
+    "pigLatestDate": "2026-12-23",
+    "cornLatestDate": "2026-12-23",
     "source": "玄田数据(中国养猪网)：外三元生猪价格÷玉米价格，自行计算",
     "sourceUrl": "https://zhujia.zhuwang.com.cn",
     "history": {
-      "n": 441,
+      "n": 442,
       "minPoints": 12,
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "since": "2025-10-07",
-      "percentile": 28.7,
+      "percentile": 33.1,
       "min": 3.65,
       "max": 5.68,
       "median": 4.43,
@@ -872,10 +872,7 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    },
-    "carried": true,
-    "carriedReason": "生猪价格(外三元)获取失败: akshare猪粮比/生猪产能接口调用失败(已重试2次): HTTPSConnectionPool(host='xt.yangzhu.vip', port=443): Max retries exceeded with url: /data/getzhujiahitsdata?ptype=1&areano=-1&datetype=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='xt.yangzhu.vip', port=443) at 0x7f534298c890>, 'Connection to x",
-    "carriedFrom": "2026-12-22T18:09:10.484023+00:00"
+    }
   },
   "sowInventory": {
     "available": true,
@@ -23418,7 +23415,6 @@
     }
   },
   "carriedKeys": [
-    "hogRatio",
     "mysteelSoyImport"
   ]
 }
