@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-22T10:01:26.173207+00:00",
+  "generatedAt": "2026-12-22T10:36:39.825145+00:00",
   "cbotPrice": {
     "available": true,
-    "price": 349.4,
-    "change": 2.6,
-    "changePct": 0.75,
+    "price": 350.2,
+    "change": 3.4,
+    "changePct": 0.98,
     "asOf": "2026-12-22T05:00:00+00:00",
     "source": "Yahoo Finance (非官方接口，仅供参考)"
   },
@@ -797,35 +797,35 @@
   },
   "spotBasis": {
     "available": true,
-    "value": 308.0,
-    "date": "2026-12-21",
-    "spot": 3272.0,
+    "value": 351.0,
+    "date": "2026-12-22",
+    "spot": 3312.0,
     "domSymbol": "m2705",
-    "domPrice": 2964.0,
+    "domPrice": 2961.0,
     "nearSymbol": "m2701",
-    "nearPrice": 3164.0,
-    "siteBasis": 308.0,
+    "nearPrice": 3149.0,
+    "siteBasis": 351.0,
     "siteDiff": 0.0,
     "consistent": true,
     "usedFallback": false,
     "fallbackDays": 0,
-    "ageDays": 1,
+    "ageDays": 0,
     "source": "生意社(100ppi.com)豆粕现货价 − 主力合约结算价，自行计算(现期表；校验页给出的 HW_CHECK 后重试)",
-    "sourceUrl": "https://www.100ppi.com/sf/day-2026-12-21.html",
+    "sourceUrl": "https://www.100ppi.com/sf/day-2026-12-22.html",
     "spotDefinition": "生意社现货价(口径文档未明确，疑为多地综合的基准价)；主力合约是生意社认定的，可能与页面选的合约月份不同，主力换月处基差会有断层",
     "history": {
-      "n": 784,
+      "n": 785,
       "minPoints": 12,
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-22",
       "since": "2023-09-01",
-      "percentile": 71.2,
+      "percentile": 75.8,
       "min": -135.0,
       "max": 973.0,
-      "median": 73.5,
+      "median": 74.0,
       "seasonal": {
         "month": 12,
         "n": 66,
-        "percentile": 42.4,
+        "percentile": 51.5,
         "median": 347.0
       },
       "cohort": null,
@@ -833,14 +833,14 @@
       "window": null,
       "sameContract": {
         "contract": "m2705",
-        "n": 4,
+        "n": 5,
         "minN": 20,
         "percentile": null,
-        "median": 352.0,
-        "min": 346.0,
+        "median": 348.0,
+        "min": 308.0,
         "max": 358.0,
         "since": "2026-12-15",
-        "why": "m2705作为主力合约的历史只有4个交易日（需要≥20个），换月后约一个月内这一项暂不计分"
+        "why": "m2705作为主力合约的历史只有5个交易日（需要≥20个），换月后约一个月内这一项暂不计分"
       }
     }
   },
@@ -1088,7 +1088,7 @@
     "contracts": {
       "sep": {
         "cbotSymbol": "ZSN27.CBT",
-        "zsCents": 1301.0,
+        "zsCents": 1302.25,
         "zsDate": "2026-12-22",
         "zsExact": true,
         "zsNote": "",
@@ -1100,18 +1100,18 @@
         "brazil": {
           "beanPrice": 3764.0,
           "breakeven": 3038.2,
-          "impliedPremium": 23.8,
+          "impliedPremium": 22.6,
           "available": true,
-          "zsCents": 1301.0,
+          "zsCents": 1302.25,
           "fx": 6.7042,
           "mealPrice": 3066.0,
           "oilPrice": 8265.0,
-          "beanCost": 4154.4,
-          "mealCost": 3535.5,
-          "mealCostLow": 3359.4,
-          "mealCostHigh": 3711.7,
-          "gap": -469.5,
-          "gapPct": -13.3,
+          "beanCost": 4157.9,
+          "mealCost": 3539.9,
+          "mealCostLow": 3363.8,
+          "mealCostHigh": 3716.1,
+          "gap": -473.9,
+          "gapPct": -13.4,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1132,17 +1132,17 @@
         "us": {
           "beanPrice": 3764.0,
           "breakeven": 3038.2,
-          "impliedPremium": -93.4,
+          "impliedPremium": -94.7,
           "available": true,
-          "zsCents": 1301.0,
+          "zsCents": 1302.25,
           "fx": 6.7042,
           "mealPrice": 3066.0,
           "oilPrice": 8265.0,
-          "beanCost": 4860.6,
-          "mealCost": 4435.1,
-          "mealCostLow": 4241.8,
-          "mealCostHigh": 4628.3,
-          "gap": -1369.1,
+          "beanCost": 4864.3,
+          "mealCost": 4439.9,
+          "mealCostLow": 4246.6,
+          "mealCostHigh": 4633.2,
+          "gap": -1373.9,
           "gapPct": -30.9,
           "position": "below",
           "params": {
@@ -1164,7 +1164,7 @@
       },
       "may": {
         "cbotSymbol": "ZSH27.CBT",
-        "zsCents": 1292.5,
+        "zsCents": 1294.0,
         "zsDate": "2026-12-22",
         "zsExact": true,
         "zsNote": "",
@@ -1176,18 +1176,18 @@
         "brazil": {
           "beanPrice": 3672.0,
           "breakeven": 2904.5,
-          "impliedPremium": -0.9,
+          "impliedPremium": -2.4,
           "available": true,
-          "zsCents": 1292.5,
+          "zsCents": 1294.0,
           "fx": 6.7042,
           "mealPrice": 2961.0,
           "oilPrice": 8335.0,
-          "beanCost": 4003.7,
-          "mealCost": 3327.0,
-          "mealCostLow": 3150.9,
-          "mealCostHigh": 3503.2,
-          "gap": -366.0,
-          "gapPct": -11.0,
+          "beanCost": 4007.8,
+          "mealCost": 3332.3,
+          "mealCostLow": 3156.1,
+          "mealCostHigh": 3508.5,
+          "gap": -371.3,
+          "gapPct": -11.1,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1212,7 +1212,7 @@
       },
       "jan": {
         "cbotSymbol": "ZS=F",
-        "zsCents": 1292.5,
+        "zsCents": 1294.0,
         "zsDate": "2026-12-22",
         "zsExact": false,
         "zsNote": "取不到对应月份的CBOT合约，退回近月连续合约，基准合约可能和升贴水不一致，成本可能有偏差",
@@ -1224,18 +1224,18 @@
         "brazil": {
           "beanPrice": 3843.0,
           "breakeven": 3079.9,
-          "impliedPremium": 60.9,
+          "impliedPremium": 59.4,
           "available": true,
-          "zsCents": 1292.5,
+          "zsCents": 1294.0,
           "fx": 6.7042,
           "mealPrice": 3149.0,
           "oilPrice": 8515.0,
-          "beanCost": 4338.3,
-          "mealCost": 3710.9,
-          "mealCostLow": 3534.7,
-          "mealCostHigh": 3887.0,
-          "gap": -561.9,
-          "gapPct": -15.1,
+          "beanCost": 4342.5,
+          "mealCost": 3716.2,
+          "mealCostLow": 3540.0,
+          "mealCostHigh": 3892.3,
+          "gap": -567.2,
+          "gapPct": -15.3,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1256,18 +1256,18 @@
         "us": {
           "beanPrice": 3843.0,
           "breakeven": 3079.9,
-          "impliedPremium": -58.9,
+          "impliedPremium": -60.4,
           "available": true,
-          "zsCents": 1292.5,
+          "zsCents": 1294.0,
           "fx": 6.7042,
           "mealPrice": 3149.0,
           "oilPrice": 8515.0,
-          "beanCost": 4871.2,
-          "mealCost": 4389.7,
-          "mealCostLow": 4196.4,
-          "mealCostHigh": 4582.9,
-          "gap": -1240.7,
-          "gapPct": -28.3,
+          "beanCost": 4875.7,
+          "mealCost": 4395.5,
+          "mealCostLow": 4202.2,
+          "mealCostHigh": 4588.7,
+          "gap": -1246.5,
+          "gapPct": -28.4,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1291,8 +1291,29 @@
     "source": "CBOT美豆对应月份合约(Yahoo,非官方) + Frankfurter汇率 + 榨利卡盘面价"
   },
   "brazilPlantingProgress": {
-    "available": false,
-    "reason": "CONAB接口调用失败: SourceUnavailableError: conab unavailable: ConnectTimeout:  after 3 retries"
+    "available": true,
+    "safra": "2026/27",
+    "weekLabel": "2026-12-18",
+    "pctCurrent": 95.44,
+    "pctYearAgo": 96.02,
+    "pctPrevWeek": 94.1,
+    "pctFiveYearAvg": 96.68,
+    "source": "CONAB(巴西农业部旗下国家商品供应公司)每周播种进度报告，经agrobr库解析(httpx+xlsx，非浏览器)",
+    "sourceUrl": "https://www.gov.br/conab",
+    "history": {
+      "n": 10,
+      "minPoints": 12,
+      "asOf": "2026-12-18",
+      "since": "2026-10-09",
+      "percentile": null,
+      "min": 15.6,
+      "max": 94.1,
+      "median": 70.89,
+      "seasonal": null,
+      "cohort": null,
+      "sparse": null,
+      "window": null
+    }
   },
   "droughtMonitor": {
     "available": true,
@@ -2008,9 +2029,15 @@
             "outlookLabel": "预计无旱",
             "targetPeriod": "Dec 2026",
             "forecastDate": "11/30/2026"
+          },
+          {
+            "outlook": "No_Drought",
+            "outlookLabel": "预计无旱",
+            "targetPeriod": "Dec 2026",
+            "forecastDate": "11/30/2026"
           }
         ],
-        "totalPoints": 7,
+        "totalPoints": 8,
         "worseningCount": 0,
         "worseningPct": 0.0,
         "dominantOutlook": "No_Drought",
@@ -2716,7 +2743,7 @@
           "lon": -84.512,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-84.512%2C+%22y%22%3A+39.1031%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "rawSnippet": "{\"status\":\"error\",\"messages\":[\"Could not access any server machines. Please contact your system administrator.  \"]}"
+          "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point7": {
           "lat": 39.94,
@@ -2759,7 +2786,6 @@
           "lat": 39.0997,
           "lon": -94.5786,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-94.5786%2C+%22y%22%3A+39.0997%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2775,7 +2801,6 @@
           "lon": -93.2923,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-93.2923%2C+%22y%22%3A+37.209%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "error": "HTTP 504: Gateway Time-out",
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"Persistence\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point7": {
@@ -2813,7 +2838,6 @@
           "lon": -97.1152,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-97.1152%2C+%22y%22%3A+44.8996%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "error": "HTTP 504: Gateway Time-out",
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point4": {
@@ -5399,7 +5423,10 @@
         "hold": 477331.0
       }
     ],
-    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
+    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟",
+    "carried": true,
+    "carriedReason": "akshare小时K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)",
+    "carriedFrom": "2026-12-22T10:01:26.173207+00:00"
   },
   "dceM09Min15": {
     "available": true,
@@ -8107,10 +8134,7 @@
         "hold": 477331.0
       }
     ],
-    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟",
-    "carried": true,
-    "carriedReason": "akshare小时K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)",
-    "carriedFrom": "2026-12-22T09:36:29.775454+00:00"
+    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
   },
   "dceM05Daily": {
     "available": true,
@@ -17820,7 +17844,10 @@
         "hold": 251024.0
       }
     ],
-    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
+    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟",
+    "carried": true,
+    "carriedReason": "akshare小时K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)",
+    "carriedFrom": "2026-12-22T10:01:26.173207+00:00"
   },
   "dceM01Min15": {
     "available": true,
@@ -23391,6 +23418,7 @@
   },
   "carriedKeys": [
     "mysteelSoyImport",
-    "dceM09Min15"
+    "dceM09Hourly",
+    "dceM01Hourly"
   ]
 }
