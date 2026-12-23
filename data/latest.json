@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T14:07:41.709940+00:00",
+  "generatedAt": "2026-12-23T14:14:29.574224+00:00",
   "cbotPrice": {
     "available": true,
     "price": 342.1,
@@ -2138,9 +2138,27 @@
             "outlookLabel": "预计无旱",
             "targetPeriod": "Dec 2026",
             "forecastDate": "11/30/2026"
+          },
+          {
+            "outlook": "No_Drought",
+            "outlookLabel": "预计无旱",
+            "targetPeriod": "Dec 2026",
+            "forecastDate": "11/30/2026"
+          },
+          {
+            "outlook": "No_Drought",
+            "outlookLabel": "预计无旱",
+            "targetPeriod": "Dec 2026",
+            "forecastDate": "11/30/2026"
+          },
+          {
+            "outlook": "No_Drought",
+            "outlookLabel": "预计无旱",
+            "targetPeriod": "Dec 2026",
+            "forecastDate": "11/30/2026"
           }
         ],
-        "totalPoints": 5,
+        "totalPoints": 8,
         "worseningCount": 0,
         "worseningPct": 0.0,
         "dominantOutlook": "No_Drought",
@@ -2250,15 +2268,9 @@
             "outlookLabel": "预计无旱",
             "targetPeriod": "Dec 2026",
             "forecastDate": "11/30/2026"
-          },
-          {
-            "outlook": "No_Drought",
-            "outlookLabel": "预计无旱",
-            "targetPeriod": "Dec 2026",
-            "forecastDate": "11/30/2026"
           }
         ],
-        "totalPoints": 8,
+        "totalPoints": 7,
         "worseningCount": 0,
         "worseningPct": 0.0,
         "dominantOutlook": "No_Drought",
@@ -2275,12 +2287,6 @@
             "forecastDate": "11/30/2026"
           },
           {
-            "outlook": "Persistence",
-            "outlookLabel": "干旱持续",
-            "targetPeriod": "Dec 2026",
-            "forecastDate": "11/30/2026"
-          },
-          {
             "outlook": "No_Drought",
             "outlookLabel": "预计无旱",
             "targetPeriod": "Dec 2026",
@@ -2317,11 +2323,11 @@
             "forecastDate": "11/30/2026"
           }
         ],
-        "totalPoints": 8,
-        "worseningCount": 4,
-        "worseningPct": 50.0,
-        "dominantOutlook": "Persistence",
-        "dominantOutlookLabel": "干旱持续",
+        "totalPoints": 7,
+        "worseningCount": 3,
+        "worseningPct": 42.9,
+        "dominantOutlook": "No_Drought",
+        "dominantOutlookLabel": "预计无旱",
         "targetPeriod": "Dec 2026"
       },
       "WI": {
@@ -2384,8 +2390,8 @@
         "targetPeriod": "Dec 2026"
       }
     },
-    "avgWorseningPct": 29.9,
-    "simpleWorseningPct": 29.2,
+    "avgWorseningPct": 29.6,
+    "simpleWorseningPct": 28.6,
     "overallSignal": 1,
     "source": "NOAA/CPC 月度干旱展望（专家研判，综合ENSO/季节性降雨规律等因素，每州8点采样，按种植面积加权）",
     "sourceUrl": "https://www.cpc.ncep.noaa.gov/products/expert_assessment/mdo_summary.php",
@@ -2591,6 +2597,7 @@
           "lon": -85.3863,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-85.3863%2C+%22y%22%3A+40.1934%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
+          "error": "HTTP 502: Bad Gateway",
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"Persistence\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point4": {
@@ -2809,7 +2816,7 @@
           "lon": -96.7984,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-96.7984%2C+%22y%22%3A+44.3114%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "rawSnippet": "{\"status\":\"error\",\"messages\":[\"Could not access any server machines. Please contact your system administrator.  \"]}"
+          "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point2": {
           "lat": 45.4647,
@@ -2823,7 +2830,7 @@
           "lon": -97.1152,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-97.1152%2C+%22y%22%3A+44.8996%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "rawSnippet": "{\"status\":\"error\",\"messages\":[\"Could not access any server machines. Please contact your system administrator.  \"]}"
+          "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point4": {
           "lat": 43.7094,
@@ -2851,7 +2858,7 @@
           "lon": -100.351,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-100.351%2C+%22y%22%3A+44.3683%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "rawSnippet": "{\"status\":\"error\",\"messages\":[\"Could not access any server machines. Please contact your system administrator.  \"]}"
+          "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         }
       },
       "ND": {
@@ -2959,9 +2966,8 @@
           "lat": 39.3475,
           "lon": -101.7104,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-101.7104%2C+%22y%22%3A+39.3475%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
-          "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
+          "rawSnippet": "{\"status\":\"error\",\"messages\":[\"Could not access any server machines. Please contact your system administrator.  \"]}"
         },
         "point7": {
           "lat": 37.7528,
@@ -2984,7 +2990,7 @@
           "lon": -84.5555,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-84.5555%2C+%22y%22%3A+42.7325%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"Persistence\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
+          "rawSnippet": "{\"status\":\"error\",\"messages\":[\"Could not access any server machines. Please contact your system administrator.  \"]}"
         },
         "point2": {
           "lat": 42.2917,
@@ -3042,7 +3048,6 @@
           "lon": -89.0187,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-89.0187%2C+%22y%22%3A+42.7261%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "error": "HTTP 504: Gateway Time-out",
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point2": {
@@ -3057,6 +3062,7 @@
           "lon": -88.7879,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-88.7879%2C+%22y%22%3A+43.7844%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
+          "error": "HTTP 502: Proxy Error",
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point4": {
@@ -5413,11 +5419,11 @@
       {
         "datetime": "2026-12-23 23:00:00",
         "open": 3058.0,
-        "high": 3059.0,
+        "high": 3063.0,
         "low": 3056.0,
-        "close": 3059.0,
-        "volume": 1.0,
-        "hold": 486494.0
+        "close": 3061.0,
+        "volume": 44.0,
+        "hold": 486325.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -5427,15 +5433,6 @@
     "symbol": "M2709",
     "totalBarsReturned": 300,
     "bars": [
-      {
-        "datetime": "2026-12-04 22:15:00",
-        "open": 2999.0,
-        "high": 3005.0,
-        "low": 2999.0,
-        "close": 3002.0,
-        "volume": 1530.0,
-        "hold": 315846.0
-      },
       {
         "datetime": "2026-12-04 22:30:00",
         "open": 3002.0,
@@ -8121,11 +8118,20 @@
       {
         "datetime": "2026-12-23 22:15:00",
         "open": 3058.0,
-        "high": 3059.0,
+        "high": 3062.0,
         "low": 3056.0,
-        "close": 3059.0,
-        "volume": 3.0,
-        "hold": 486494.0
+        "close": 3061.0,
+        "volume": 10.0,
+        "hold": 486433.0
+      },
+      {
+        "datetime": "2026-12-23 22:30:00",
+        "open": 3061.0,
+        "high": 3063.0,
+        "low": 3061.0,
+        "close": 3061.0,
+        "volume": 4.0,
+        "hold": 486325.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -11247,11 +11253,11 @@
       {
         "datetime": "2026-12-23 23:00:00",
         "open": 2948.0,
-        "high": 2950.0,
+        "high": 2954.0,
         "low": 2947.0,
-        "close": 2950.0,
-        "volume": 8.0,
-        "hold": 2039556.0
+        "close": 2953.0,
+        "volume": 84.0,
+        "hold": 2039754.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -11261,15 +11267,6 @@
     "symbol": "M2705",
     "totalBarsReturned": 300,
     "bars": [
-      {
-        "datetime": "2026-12-04 22:15:00",
-        "open": 2899.0,
-        "high": 2904.0,
-        "low": 2898.0,
-        "close": 2902.0,
-        "volume": 10.0,
-        "hold": 1325385.0
-      },
       {
         "datetime": "2026-12-04 22:30:00",
         "open": 2902.0,
@@ -13955,11 +13952,20 @@
       {
         "datetime": "2026-12-23 22:15:00",
         "open": 2948.0,
-        "high": 2950.0,
+        "high": 2953.0,
         "low": 2946.0,
-        "close": 2950.0,
-        "volume": 15.0,
-        "hold": 2039558.0
+        "close": 2953.0,
+        "volume": 11.0,
+        "hold": 2039710.0
+      },
+      {
+        "datetime": "2026-12-23 22:30:00",
+        "open": 2953.0,
+        "high": 2954.0,
+        "low": 2952.0,
+        "close": 2952.0,
+        "volume": 627.0,
+        "hold": 2039670.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -17851,11 +17857,11 @@
       {
         "datetime": "2026-12-23 23:00:00",
         "open": 3154.0,
-        "high": 3158.0,
+        "high": 3161.0,
         "low": 3152.0,
-        "close": 3157.0,
-        "volume": 1.0,
-        "hold": 175601.0
+        "close": 3159.0,
+        "volume": 23.0,
+        "hold": 175286.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -17865,15 +17871,6 @@
     "symbol": "M2701",
     "totalBarsReturned": 300,
     "bars": [
-      {
-        "datetime": "2026-12-04 22:15:00",
-        "open": 3173.0,
-        "high": 3178.0,
-        "low": 3173.0,
-        "close": 3177.0,
-        "volume": 63.0,
-        "hold": 1457980.0
-      },
       {
         "datetime": "2026-12-04 22:30:00",
         "open": 3177.0,
@@ -20559,11 +20556,20 @@
       {
         "datetime": "2026-12-23 22:15:00",
         "open": 3154.0,
-        "high": 3158.0,
+        "high": 3160.0,
         "low": 3152.0,
-        "close": 3158.0,
-        "volume": 309.0,
-        "hold": 175425.0
+        "close": 3160.0,
+        "volume": 119.0,
+        "hold": 175298.0
+      },
+      {
+        "datetime": "2026-12-23 22:30:00",
+        "open": 3160.0,
+        "high": 3161.0,
+        "low": 3159.0,
+        "close": 3159.0,
+        "volume": 23.0,
+        "hold": 175286.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
