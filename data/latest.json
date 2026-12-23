@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T19:35:16.730992+00:00",
+  "generatedAt": "2026-12-23T19:55:51.019038+00:00",
   "cbotPrice": {
     "available": true,
     "price": 346.9,
@@ -1294,29 +1294,8 @@
     "source": "CBOT美豆对应月份合约(Yahoo,非官方) + Frankfurter汇率 + 榨利卡盘面价"
   },
   "brazilPlantingProgress": {
-    "available": true,
-    "safra": "2026/27",
-    "weekLabel": "2026-12-18",
-    "pctCurrent": 95.44,
-    "pctYearAgo": 96.02,
-    "pctPrevWeek": 94.1,
-    "pctFiveYearAvg": 96.68,
-    "source": "CONAB(巴西农业部旗下国家商品供应公司)每周播种进度报告，经agrobr库解析(httpx+xlsx，非浏览器)",
-    "sourceUrl": "https://www.gov.br/conab",
-    "history": {
-      "n": 10,
-      "minPoints": 12,
-      "asOf": "2026-12-18",
-      "since": "2026-10-09",
-      "percentile": null,
-      "min": 15.6,
-      "max": 94.1,
-      "median": 70.89,
-      "seasonal": null,
-      "cohort": null,
-      "sparse": null,
-      "window": null
-    }
+    "available": false,
+    "reason": "CONAB接口调用失败: SourceUnavailableError: conab unavailable: ConnectTimeout:  after 3 retries"
   },
   "droughtMonitor": {
     "available": true,
