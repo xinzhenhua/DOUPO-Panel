@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T19:55:51.019038+00:00",
+  "generatedAt": "2026-12-23T20:37:27.693635+00:00",
   "cbotPrice": {
     "available": true,
     "price": 346.9,
@@ -909,16 +909,16 @@
   "cftcManagedMoney": {
     "available": true,
     "marketName": "SOYBEAN MEAL - CHICAGO BOARD OF TRADE",
-    "reportDate": "2026-12-16",
-    "longPositions": 145016.0,
-    "shortPositions": 21102.0,
-    "netPosition": 123914.0,
-    "longChange": -10642.0,
-    "shortChange": 5320.0,
-    "netChange": -15962.0,
-    "streakWeeks": 3,
+    "reportDate": "2026-12-21",
+    "longPositions": 143791.0,
+    "shortPositions": 20014.0,
+    "netPosition": 123777.0,
+    "longChange": -1225.0,
+    "shortChange": -1088.0,
+    "netChange": -137.0,
+    "streakWeeks": 4,
     "streakDirection": "down",
-    "historyPercentile": 90.4,
+    "historyPercentile": 89.7,
     "historyWeeksUsed": 156,
     "source": "CFTC Disaggregated COT报告(Managed Money/投机资金类别)，每周五发布，覆盖到当周二数据",
     "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm"
@@ -2581,6 +2581,7 @@
           "lon": -87.4139,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-87.4139%2C+%22y%22%3A+39.4667%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
+          "error": "HTTP 502: Bad Gateway",
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"Persistence\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point3": {
@@ -2748,6 +2749,7 @@
           "lon": -91.3585,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-91.3585%2C+%22y%22%3A+39.7084%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
+          "error": "HTTP 502: Bad Gateway",
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point2": {
@@ -3080,6 +3082,7 @@
           "lon": -91.2429,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-91.2429%2C+%22y%22%3A+45.8666%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
+          "error": "HTTP 502: Bad Gateway",
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"Persistence\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         }
       }
@@ -23330,20 +23333,20 @@
       ]
     },
     "cftc": {
-      "net": 123914.0,
-      "netChange": -15962.0,
-      "streakWeeks": 3,
+      "net": 123777.0,
+      "netChange": -137.0,
+      "streakWeeks": 4,
       "streakDirection": "down",
-      "percentile": 90.4,
+      "percentile": 89.7,
       "weeksUsed": 156,
-      "reportDate": "2026-12-16"
+      "reportDate": "2026-12-21"
     },
     "state": {
       "note": "只能判断持仓拥挤度(高盛净多头水平+CFTC管理基金净多的历史分位)。文档里'资金市'还要求的价格突破、无视基本面利空、美豆不涨豆粕涨、高盛连续N日单边增仓，目前都未判断：价格/联动需要美豆数据，'连续N日'需要龙虎榜历史(v101起每天累积，但刚开始，要攒够才能判断，见TODO.md)。",
       "thresholdSource": "文档经验值，暂定，未回测",
-      "code": "elevated",
-      "level": "yellow",
-      "label": "外资多头高位(依据：CFTC管理基金净多到顶；高盛未进榜或不在高位)"
+      "code": "neutral",
+      "level": "green",
+      "label": "外资中性(高盛净多头不在高位，CFTC不拥挤)"
     },
     "source": "大商所龙虎榜(东方财富，T+1)+日线持仓量(新浪)+CFTC；主力优先用日线持仓量最大的合约，辅以龙虎榜活跃度，并保留昨日主力粘性(≥最优的85%不换月)，避免外资5日序列被换月切断",
     "trend": {
@@ -23416,7 +23419,7 @@
       "lines": [
         "近5个交易日高盛净多+31,935手。",
         "距文档的12万手警戒线：已低于警戒线18,505手。",
-        "CFTC管理基金净多处近156周的90%分位，连续3周减少(周度数据，截至2026-12-16，未反映之后的交易日；CBOT美国市场，与国内高盛是否同向没有验证过)。",
+        "CFTC管理基金净多处近156周的90%分位，连续4周减少(周度数据，截至2026-12-21，未反映之后的交易日；CBOT美国市场，与国内高盛是否同向没有验证过)。",
         "其他外资席位：摩根大通近5日基本持平，净空45,253手(摩根大通净持仓常在零附近来回，方向意义弱)。"
       ],
       "evidence": [
