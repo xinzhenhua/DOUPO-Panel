@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-24T15:07:36.310154+00:00",
+  "generatedAt": "2026-12-24T15:55:53.294341+00:00",
   "cbotPrice": {
     "available": true,
-    "price": 346.1,
-    "change": 2.1,
-    "changePct": 0.61,
+    "price": 347.2,
+    "change": 3.2,
+    "changePct": 0.93,
     "asOf": "2026-12-24T14:30:00+00:00",
     "source": "Yahoo Finance (非官方接口，仅供参考)"
   },
@@ -875,7 +875,10 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    }
+    },
+    "carried": true,
+    "carriedReason": "生猪价格(外三元)获取失败: akshare猪粮比/生猪产能接口调用失败(已重试2次): HTTPSConnectionPool(host='xt.yangzhu.vip', port=443): Max retries exceeded with url: /data/getzhujiahitsdata?ptype=1&areano=-1&datetype=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='xt.yangzhu.vip', port=443) at 0x7fde11e88c10>, 'Connection to x",
+    "carriedFrom": "2026-12-24T15:07:36.310154+00:00"
   },
   "sowInventory": {
     "available": true,
@@ -1087,11 +1090,11 @@
   },
   "costAnchor": {
     "available": true,
-    "fx": 6.703,
+    "fx": 6.6791,
     "contracts": {
       "sep": {
         "cbotSymbol": "ZSN27.CBT",
-        "zsCents": 1292.0,
+        "zsCents": 1292.5,
         "zsDate": "2026-12-24",
         "zsExact": true,
         "zsNote": "",
@@ -1103,18 +1106,18 @@
         "brazil": {
           "beanPrice": 3741.0,
           "breakeven": 3025.1,
-          "impliedPremium": 24.8,
+          "impliedPremium": 29.0,
           "available": true,
-          "zsCents": 1292.0,
-          "fx": 6.703,
+          "zsCents": 1292.5,
+          "fx": 6.6791,
           "mealPrice": 3052.0,
           "oilPrice": 8196.0,
-          "beanCost": 4128.8,
-          "mealCost": 3519.2,
-          "mealCostLow": 3343.0,
-          "mealCostHigh": 3695.3,
-          "gap": -467.2,
-          "gapPct": -13.3,
+          "beanCost": 4115.8,
+          "mealCost": 3502.6,
+          "mealCostLow": 3327.1,
+          "mealCostHigh": 3678.1,
+          "gap": -450.6,
+          "gapPct": -12.9,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1135,18 +1138,18 @@
         "us": {
           "beanPrice": 3741.0,
           "breakeven": 3025.1,
-          "impliedPremium": -91.8,
+          "impliedPremium": -88.0,
           "available": true,
-          "zsCents": 1292.0,
-          "fx": 6.703,
+          "zsCents": 1292.5,
+          "fx": 6.6791,
           "mealPrice": 3052.0,
           "oilPrice": 8196.0,
-          "beanCost": 4832.4,
-          "mealCost": 4415.5,
-          "mealCostLow": 4222.2,
-          "mealCostHigh": 4608.7,
-          "gap": -1363.5,
-          "gapPct": -30.9,
+          "beanCost": 4817.0,
+          "mealCost": 4395.9,
+          "mealCostLow": 4203.4,
+          "mealCostHigh": 4588.4,
+          "gap": -1343.9,
+          "gapPct": -30.6,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1167,7 +1170,7 @@
       },
       "may": {
         "cbotSymbol": "ZSH27.CBT",
-        "zsCents": 1281.25,
+        "zsCents": 1282.75,
         "zsDate": "2026-12-24",
         "zsExact": true,
         "zsNote": "",
@@ -1179,18 +1182,18 @@
         "brazil": {
           "beanPrice": 3647.0,
           "breakeven": 2882.8,
-          "impliedPremium": 1.5,
+          "impliedPremium": 4.6,
           "available": true,
-          "zsCents": 1281.25,
-          "fx": 6.703,
+          "zsCents": 1282.75,
+          "fx": 6.6791,
           "mealPrice": 2944.0,
           "oilPrice": 8292.0,
-          "beanCost": 3971.9,
-          "mealCost": 3296.6,
-          "mealCostLow": 3120.5,
-          "mealCostHigh": 3472.8,
-          "gap": -352.6,
-          "gapPct": -10.7,
+          "beanCost": 3962.2,
+          "mealCost": 3284.3,
+          "mealCostLow": 3108.8,
+          "mealCostHigh": 3459.8,
+          "gap": -340.3,
+          "gapPct": -10.4,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1215,7 +1218,7 @@
       },
       "jan": {
         "cbotSymbol": "ZS=F",
-        "zsCents": 1281.5,
+        "zsCents": 1282.5,
         "zsDate": "2026-12-24",
         "zsExact": false,
         "zsNote": "取不到对应月份的CBOT合约，退回近月连续合约，基准合约可能和升贴水不一致，成本可能有偏差",
@@ -1227,18 +1230,18 @@
         "brazil": {
           "beanPrice": 3834.0,
           "breakeven": 3080.5,
-          "impliedPremium": 68.9,
+          "impliedPremium": 72.7,
           "available": true,
-          "zsCents": 1281.5,
-          "fx": 6.703,
+          "zsCents": 1282.5,
+          "fx": 6.6791,
           "mealPrice": 3140.0,
           "oilPrice": 8464.0,
-          "beanCost": 4307.1,
-          "mealCost": 3683.2,
-          "mealCostLow": 3507.1,
-          "mealCostHigh": 3859.3,
-          "gap": -543.2,
-          "gapPct": -14.7,
+          "beanCost": 4294.9,
+          "mealCost": 3667.6,
+          "mealCostLow": 3492.1,
+          "mealCostHigh": 3843.1,
+          "gap": -527.6,
+          "gapPct": -14.4,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1259,18 +1262,18 @@
         "us": {
           "beanPrice": 3834.0,
           "breakeven": 3080.5,
-          "impliedPremium": -50.6,
+          "impliedPremium": -47.2,
           "available": true,
-          "zsCents": 1281.5,
-          "fx": 6.703,
+          "zsCents": 1282.5,
+          "fx": 6.6791,
           "mealPrice": 3140.0,
           "oilPrice": 8464.0,
-          "beanCost": 4837.0,
-          "mealCost": 4358.1,
-          "mealCostLow": 4164.9,
-          "mealCostHigh": 4551.3,
-          "gap": -1218.1,
-          "gapPct": -28.0,
+          "beanCost": 4823.1,
+          "mealCost": 4340.4,
+          "mealCostLow": 4147.9,
+          "mealCostHigh": 4533.0,
+          "gap": -1200.4,
+          "gapPct": -27.7,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1290,7 +1293,7 @@
         }
       }
     },
-    "fxDate": "2026-12-23",
+    "fxDate": "2026-12-24",
     "source": "CBOT美豆对应月份合约(Yahoo,非官方) + Frankfurter汇率 + 榨利卡盘面价"
   },
   "brazilPlantingProgress": {
@@ -23283,7 +23286,8 @@
             "from": "2026-12-17",
             "to": "2026-12-24",
             "contract": "M2705",
-            "n": 5
+            "n": 5,
+            "basis": "net"
           },
           "change20": null
         }
@@ -23309,7 +23313,8 @@
             "from": "2026-12-17",
             "to": "2026-12-24",
             "contract": "M2705",
-            "n": 5
+            "n": 5,
+            "basis": "net"
           },
           "change20": null
         }
@@ -23342,7 +23347,8 @@
             "from": "2026-12-17",
             "to": "2026-12-24",
             "contract": "M2705",
-            "n": 5
+            "n": 5,
+            "basis": "net"
           },
           "change20": null
         }
@@ -23368,7 +23374,8 @@
             "from": "2026-12-17",
             "to": "2026-12-24",
             "contract": "M2705",
-            "n": 5
+            "n": 5,
+            "basis": "net"
           },
           "change20": null
         }
@@ -23481,6 +23488,7 @@
     }
   },
   "carriedKeys": [
+    "hogRatio",
     "mysteelSoyImport",
     "ndrcPoultryProfit"
   ]
