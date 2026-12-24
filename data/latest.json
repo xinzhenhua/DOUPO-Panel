@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-24T15:55:53.294341+00:00",
+  "generatedAt": "2026-12-24T16:48:09.546925+00:00",
   "cbotPrice": {
     "available": true,
-    "price": 347.2,
-    "change": 3.2,
-    "changePct": 0.93,
+    "price": 346.9,
+    "change": 2.9,
+    "changePct": 0.84,
     "asOf": "2026-12-24T14:30:00+00:00",
     "source": "Yahoo Finance (非官方接口，仅供参考)"
   },
@@ -395,7 +395,7 @@
     "trend": null,
     "weeklyCheck": null,
     "date": "2026-12-01",
-    "articleAgeDays": 23,
+    "articleAgeDays": 24,
     "articleTitle": "Mysteel：全国豆粕供需平衡表（2026年11月）",
     "bodiesFetched": 1,
     "source": "Mysteel文章(全国豆粕供需平衡表)",
@@ -763,7 +763,7 @@
     "available": true,
     "value": 20.26,
     "auctionDate": "2026-11-10",
-    "ageDays": 44,
+    "ageDays": 45,
     "plannedWan": 20.26,
     "soldWan": 6.99,
     "soldRate": 34.52,
@@ -812,7 +812,7 @@
     "consistent": true,
     "usedFallback": false,
     "fallbackDays": 0,
-    "ageDays": 0,
+    "ageDays": 1,
     "source": "生意社(100ppi.com)豆粕现货价 − 主力合约结算价，自行计算(现期表；校验页给出的 HW_CHECK 后重试)",
     "sourceUrl": "https://www.100ppi.com/sf/day-2026-12-24.html",
     "spotDefinition": "生意社现货价(口径文档未明确，疑为多地综合的基准价)；主力合约是生意社认定的，可能与页面选的合约月份不同，主力换月处基差会有断层",
@@ -875,10 +875,7 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    },
-    "carried": true,
-    "carriedReason": "生猪价格(外三元)获取失败: akshare猪粮比/生猪产能接口调用失败(已重试2次): HTTPSConnectionPool(host='xt.yangzhu.vip', port=443): Max retries exceeded with url: /data/getzhujiahitsdata?ptype=1&areano=-1&datetype=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='xt.yangzhu.vip', port=443) at 0x7fde11e88c10>, 'Connection to x",
-    "carriedFrom": "2026-12-24T15:07:36.310154+00:00"
+    }
   },
   "sowInventory": {
     "available": true,
@@ -1170,7 +1167,7 @@
       },
       "may": {
         "cbotSymbol": "ZSH27.CBT",
-        "zsCents": 1282.75,
+        "zsCents": 1282.5,
         "zsDate": "2026-12-24",
         "zsExact": true,
         "zsNote": "",
@@ -1182,18 +1179,18 @@
         "brazil": {
           "beanPrice": 3647.0,
           "breakeven": 2882.8,
-          "impliedPremium": 4.6,
+          "impliedPremium": 4.8,
           "available": true,
-          "zsCents": 1282.75,
+          "zsCents": 1282.5,
           "fx": 6.6791,
           "mealPrice": 2944.0,
           "oilPrice": 8292.0,
-          "beanCost": 3962.2,
-          "mealCost": 3284.3,
-          "mealCostLow": 3108.8,
-          "mealCostHigh": 3459.8,
-          "gap": -340.3,
-          "gapPct": -10.4,
+          "beanCost": 3961.5,
+          "mealCost": 3283.4,
+          "mealCostLow": 3107.9,
+          "mealCostHigh": 3458.9,
+          "gap": -339.4,
+          "gapPct": -10.3,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -11293,7 +11290,10 @@
         "hold": 2019506.0
       }
     ],
-    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
+    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟",
+    "carried": true,
+    "carriedReason": "akshare小时K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)",
+    "carriedFrom": "2026-12-24T15:55:53.294341+00:00"
   },
   "dceM05Min15": {
     "available": true,
@@ -14001,7 +14001,10 @@
         "hold": 2019506.0
       }
     ],
-    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
+    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟",
+    "carried": true,
+    "carriedReason": "akshare小时K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)",
+    "carriedFrom": "2026-12-24T15:55:53.294341+00:00"
   },
   "dceM01Daily": {
     "available": true,
@@ -23488,8 +23491,9 @@
     }
   },
   "carriedKeys": [
-    "hogRatio",
     "mysteelSoyImport",
-    "ndrcPoultryProfit"
+    "ndrcPoultryProfit",
+    "dceM05Hourly",
+    "dceM05Min15"
   ]
 }
