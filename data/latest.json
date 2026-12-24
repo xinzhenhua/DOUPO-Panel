@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T14:08:26.263283+00:00",
+  "generatedAt": "2026-12-24T14:17:04.230976+00:00",
   "cbotPrice": {
     "available": true,
     "price": 346.8,
@@ -875,10 +875,7 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    },
-    "carried": true,
-    "carriedReason": "生猪价格(外三元)获取失败: akshare猪粮比/生猪产能接口调用失败(已重试2次): HTTPSConnectionPool(host='xt.yangzhu.vip', port=443): Max retries exceeded with url: /data/getzhujiahitsdata?ptype=1&areano=-1&datetype=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='xt.yangzhu.vip', port=443) at 0x7f4c9dd95010>, 'Connection to x",
-    "carriedFrom": "2026-12-24T12:47:17.246437+00:00"
+    }
   },
   "sowInventory": {
     "available": true,
@@ -1297,29 +1294,8 @@
     "source": "CBOT美豆对应月份合约(Yahoo,非官方) + Frankfurter汇率 + 榨利卡盘面价"
   },
   "brazilPlantingProgress": {
-    "available": true,
-    "safra": "2026/27",
-    "weekLabel": "2026-12-18",
-    "pctCurrent": 95.44,
-    "pctYearAgo": 96.02,
-    "pctPrevWeek": 94.1,
-    "pctFiveYearAvg": 96.68,
-    "source": "CONAB(巴西农业部旗下国家商品供应公司)每周播种进度报告，经agrobr库解析(httpx+xlsx，非浏览器)",
-    "sourceUrl": "https://www.gov.br/conab",
-    "history": {
-      "n": 10,
-      "minPoints": 12,
-      "asOf": "2026-12-18",
-      "since": "2026-10-09",
-      "percentile": null,
-      "min": 15.6,
-      "max": 94.1,
-      "median": 70.89,
-      "seasonal": null,
-      "cohort": null,
-      "sparse": null,
-      "window": null
-    }
+    "available": false,
+    "reason": "CONAB接口调用失败: SourceUnavailableError: conab unavailable: ConnectTimeout:  after 3 retries"
   },
   "droughtMonitor": {
     "available": true,
@@ -5444,9 +5420,9 @@
         "open": 3040.0,
         "high": 3040.0,
         "low": 3034.0,
-        "close": 3037.0,
-        "volume": 5.0,
-        "hold": 486619.0
+        "close": 3036.0,
+        "volume": 1.0,
+        "hold": 487054.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -5456,15 +5432,6 @@
     "symbol": "M2709",
     "totalBarsReturned": 300,
     "bars": [
-      {
-        "datetime": "2026-12-07 22:15:00",
-        "open": 2993.0,
-        "high": 2994.0,
-        "low": 2990.0,
-        "close": 2994.0,
-        "volume": 845.0,
-        "hold": 318084.0
-      },
       {
         "datetime": "2026-12-07 22:30:00",
         "open": 2994.0,
@@ -8152,9 +8119,18 @@
         "open": 3040.0,
         "high": 3040.0,
         "low": 3034.0,
-        "close": 3037.0,
-        "volume": 5.0,
-        "hold": 486619.0
+        "close": 3036.0,
+        "volume": 385.0,
+        "hold": 486767.0
+      },
+      {
+        "datetime": "2026-12-24 22:30:00",
+        "open": 3036.0,
+        "high": 3037.0,
+        "low": 3036.0,
+        "close": 3036.0,
+        "volume": 1.0,
+        "hold": 487054.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -11288,9 +11264,9 @@
         "open": 2929.0,
         "high": 2930.0,
         "low": 2923.0,
-        "close": 2925.0,
-        "volume": 3.0,
-        "hold": 2036391.0
+        "close": 2926.0,
+        "volume": 646.0,
+        "hold": 2033799.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -11300,15 +11276,6 @@
     "symbol": "M2705",
     "totalBarsReturned": 300,
     "bars": [
-      {
-        "datetime": "2026-12-07 22:15:00",
-        "open": 2887.0,
-        "high": 2887.0,
-        "low": 2882.0,
-        "close": 2886.0,
-        "volume": 15387.0,
-        "hold": 1355485.0
-      },
       {
         "datetime": "2026-12-07 22:30:00",
         "open": 2886.0,
@@ -13996,9 +13963,18 @@
         "open": 2929.0,
         "high": 2930.0,
         "low": 2923.0,
-        "close": 2925.0,
-        "volume": 85.0,
-        "hold": 2036374.0
+        "close": 2926.0,
+        "volume": 32331.0,
+        "hold": 2036036.0
+      },
+      {
+        "datetime": "2026-12-24 22:30:00",
+        "open": 2926.0,
+        "high": 2928.0,
+        "low": 2926.0,
+        "close": 2926.0,
+        "volume": 646.0,
+        "hold": 2033799.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -17900,11 +17876,11 @@
       {
         "datetime": "2026-12-24 23:00:00",
         "open": 3135.0,
-        "high": 3141.0,
+        "high": 3143.0,
         "low": 3131.0,
-        "close": 3138.0,
-        "volume": 45.0,
-        "hold": 130835.0
+        "close": 3141.0,
+        "volume": 18.0,
+        "hold": 130699.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -17914,15 +17890,6 @@
     "symbol": "M2701",
     "totalBarsReturned": 300,
     "bars": [
-      {
-        "datetime": "2026-12-07 22:15:00",
-        "open": 3144.0,
-        "high": 3149.0,
-        "low": 3142.0,
-        "close": 3147.0,
-        "volume": 21004.0,
-        "hold": 1388149.0
-      },
       {
         "datetime": "2026-12-07 22:30:00",
         "open": 3147.0,
@@ -20610,9 +20577,18 @@
         "open": 3135.0,
         "high": 3141.0,
         "low": 3131.0,
-        "close": 3138.0,
-        "volume": 45.0,
-        "hold": 130835.0
+        "close": 3135.0,
+        "volume": 6567.0,
+        "hold": 130860.0
+      },
+      {
+        "datetime": "2026-12-24 22:30:00",
+        "open": 3135.0,
+        "high": 3143.0,
+        "low": 3135.0,
+        "close": 3141.0,
+        "volume": 18.0,
+        "hold": 130699.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -23484,7 +23460,6 @@
     }
   },
   "carriedKeys": [
-    "hogRatio",
     "mysteelSoyImport",
     "ndrcPoultryProfit"
   ]
