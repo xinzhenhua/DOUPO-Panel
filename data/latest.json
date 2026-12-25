@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T15:59:31.471349+00:00",
+  "generatedAt": "2026-12-25T16:49:40.548668+00:00",
   "cbotPrice": {
     "available": true,
     "price": 343.2,
@@ -395,7 +395,7 @@
     "trend": null,
     "weeklyCheck": null,
     "date": "2026-12-01",
-    "articleAgeDays": 24,
+    "articleAgeDays": 25,
     "articleTitle": "Mysteel：全国豆粕供需平衡表（2026年11月）",
     "bodiesFetched": 1,
     "source": "Mysteel文章(全国豆粕供需平衡表)",
@@ -796,7 +796,10 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    }
+    },
+    "carried": true,
+    "carriedReason": "最近一次拍卖是46天前(2026-11-10)，超过45天的新鲜度限制，可能国储已暂停拍卖；为避免把旧数据当成最近一次，不采用",
+    "carriedFrom": "2026-12-25T15:59:31.471349+00:00"
   },
   "spotBasis": {
     "available": true,
@@ -812,7 +815,7 @@
     "consistent": true,
     "usedFallback": false,
     "fallbackDays": 0,
-    "ageDays": 0,
+    "ageDays": 1,
     "source": "生意社(100ppi.com)豆粕现货价 − 主力合约结算价，自行计算(现期表；校验页给出的 HW_CHECK 后重试)",
     "sourceUrl": "https://www.100ppi.com/sf/day-2026-12-25.html",
     "spotDefinition": "生意社现货价(口径文档未明确，疑为多地综合的基准价)；主力合约是生意社认定的，可能与页面选的合约月份不同，主力换月处基差会有断层",
@@ -23539,6 +23542,7 @@
     }
   },
   "carriedKeys": [
+    "mysteelReserveAuction",
     "mysteelSoyImport",
     "ndrcPoultryProfit"
   ]
