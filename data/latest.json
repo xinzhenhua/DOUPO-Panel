@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T07:08:06.330548+00:00",
+  "generatedAt": "2026-12-25T07:37:01.101907+00:00",
   "cbotPrice": {
     "available": true,
     "price": 343.2,
@@ -875,7 +875,10 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    }
+    },
+    "carried": true,
+    "carriedReason": "生猪价格(外三元)获取失败: akshare猪粮比/生猪产能接口调用失败(已重试2次): HTTPSConnectionPool(host='xt.yangzhu.vip', port=443): Max retries exceeded with url: /data/getzhujiahitsdata?ptype=1&areano=-1&datetype=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='xt.yangzhu.vip', port=443) at 0x7fa1b628c4d0>, 'Connection to x",
+    "carriedFrom": "2026-12-25T07:08:06.330548+00:00"
   },
   "sowInventory": {
     "available": true,
@@ -13976,7 +13979,7 @@
         "high": 2912.0,
         "low": 2908.0,
         "close": 2910.0,
-        "volume": 10.0,
+        "volume": 13983.0,
         "hold": 1993864.0
       },
       {
@@ -13985,7 +13988,7 @@
         "high": 2913.0,
         "low": 2908.0,
         "close": 2910.0,
-        "volume": 79.0,
+        "volume": 22314.0,
         "hold": 1989209.0
       },
       {
@@ -20590,7 +20593,7 @@
         "high": 3139.0,
         "low": 3135.0,
         "close": 3135.0,
-        "volume": 101.0,
+        "volume": 954.0,
         "hold": 112004.0
       },
       {
@@ -20599,7 +20602,7 @@
         "high": 3138.0,
         "low": 3132.0,
         "close": 3132.0,
-        "volume": 12.0,
+        "volume": 845.0,
         "hold": 111485.0
       },
       {
@@ -23485,6 +23488,7 @@
     }
   },
   "carriedKeys": [
+    "hogRatio",
     "mysteelSoyImport",
     "ndrcPoultryProfit"
   ]
