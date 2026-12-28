@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-25T20:31:54.856643+00:00",
+  "generatedAt": "2026-12-28T01:07:46.417566+00:00",
   "cbotPrice": {
     "available": true,
-    "price": 343.2,
-    "change": -0.8,
-    "changePct": -0.23,
+    "price": 346.2,
+    "change": 2.2,
+    "changePct": 0.64,
     "asOf": "2026-12-24T14:30:00+00:00",
     "source": "Yahoo Finance (非官方接口，仅供参考)"
   },
@@ -395,7 +395,7 @@
     "trend": null,
     "weeklyCheck": null,
     "date": "2026-12-01",
-    "articleAgeDays": 25,
+    "articleAgeDays": 27,
     "articleTitle": "Mysteel：全国豆粕供需平衡表（2026年11月）",
     "bodiesFetched": 1,
     "source": "Mysteel文章(全国豆粕供需平衡表)",
@@ -685,12 +685,6 @@
         "value": 9.4,
         "mom": -0.05,
         "yoy": 1.21
-      },
-      {
-        "date": "2025-12-26",
-        "value": 9.45,
-        "mom": 0.22,
-        "yoy": 1.01
       }
     ],
     "source": "Mysteel文章(全国主要地区饲料企业豆粕库存天数调查)",
@@ -798,7 +792,7 @@
       "window": null
     },
     "carried": true,
-    "carriedReason": "最近一次拍卖是46天前(2026-11-10)，超过45天的新鲜度限制，可能国储已暂停拍卖；为避免把旧数据当成最近一次，不采用",
+    "carriedReason": "最近一次拍卖是48天前(2026-11-10)，超过45天的新鲜度限制，可能国储已暂停拍卖；为避免把旧数据当成最近一次，不采用",
     "carriedFrom": "2026-12-25T15:59:31.471349+00:00"
   },
   "spotBasis": {
@@ -815,7 +809,7 @@
     "consistent": true,
     "usedFallback": false,
     "fallbackDays": 0,
-    "ageDays": 1,
+    "ageDays": 3,
     "source": "生意社(100ppi.com)豆粕现货价 − 主力合约结算价，自行计算(现期表；校验页给出的 HW_CHECK 后重试)",
     "sourceUrl": "https://www.100ppi.com/sf/day-2026-12-25.html",
     "spotDefinition": "生意社现货价(口径文档未明确，疑为多地综合的基准价)；主力合约是生意社认定的，可能与页面选的合约月份不同，主力换月处基差会有断层",
@@ -852,20 +846,20 @@
   },
   "hogRatio": {
     "available": true,
-    "value": 4.28,
-    "date": "2026-12-26",
-    "pigPrice": 9.79,
-    "cornPricePerTon": 2288.0,
-    "pigLatestDate": "2026-12-26",
-    "cornLatestDate": "2026-12-26",
+    "value": 4.22,
+    "date": "2026-12-28",
+    "pigPrice": 9.62,
+    "cornPricePerTon": 2281.0,
+    "pigLatestDate": "2026-12-28",
+    "cornLatestDate": "2026-12-28",
     "source": "玄田数据(中国养猪网)：外三元生猪价格÷玉米价格，自行计算",
     "sourceUrl": "https://zhujia.zhuwang.com.cn",
     "history": {
-      "n": 445,
+      "n": 447,
       "minPoints": 12,
-      "asOf": "2026-12-26",
+      "asOf": "2026-12-28",
       "since": "2025-10-07",
-      "percentile": 36.9,
+      "percentile": 30.4,
       "min": 3.65,
       "max": 5.68,
       "median": 4.42,
@@ -1094,7 +1088,7 @@
     "contracts": {
       "sep": {
         "cbotSymbol": "ZSN27.CBT",
-        "zsCents": 1287.25,
+        "zsCents": 1287.0,
         "zsDate": "2026-12-24",
         "zsExact": true,
         "zsNote": "",
@@ -1106,17 +1100,17 @@
         "brazil": {
           "beanPrice": 3707.0,
           "breakeven": 2993.9,
-          "impliedPremium": 21.9,
+          "impliedPremium": 22.1,
           "available": true,
-          "zsCents": 1287.25,
+          "zsCents": 1287.0,
           "fx": 6.6791,
           "mealPrice": 3027.0,
           "oilPrice": 8145.0,
-          "beanCost": 4101.3,
-          "mealCost": 3496.2,
-          "mealCostLow": 3320.7,
-          "mealCostHigh": 3671.7,
-          "gap": -469.2,
+          "beanCost": 4100.7,
+          "mealCost": 3495.3,
+          "mealCostLow": 3319.8,
+          "mealCostHigh": 3670.8,
+          "gap": -468.3,
           "gapPct": -13.4,
           "position": "below",
           "params": {
@@ -1138,17 +1132,17 @@
         "us": {
           "beanPrice": 3707.0,
           "breakeven": 2993.9,
-          "impliedPremium": -94.0,
+          "impliedPremium": -93.7,
           "available": true,
-          "zsCents": 1287.25,
+          "zsCents": 1287.0,
           "fx": 6.6791,
           "mealPrice": 3027.0,
           "oilPrice": 8145.0,
-          "beanCost": 4801.2,
-          "mealCost": 4387.7,
-          "mealCostLow": 4195.2,
-          "mealCostHigh": 4580.2,
-          "gap": -1360.7,
+          "beanCost": 4800.4,
+          "mealCost": 4386.7,
+          "mealCostLow": 4194.2,
+          "mealCostHigh": 4579.3,
+          "gap": -1359.7,
           "gapPct": -31.0,
           "position": "below",
           "params": {
@@ -1170,7 +1164,7 @@
       },
       "may": {
         "cbotSymbol": "ZSH27.CBT",
-        "zsCents": 1276.5,
+        "zsCents": 1276.0,
         "zsDate": "2026-12-24",
         "zsExact": true,
         "zsNote": "",
@@ -1182,17 +1176,17 @@
         "brazil": {
           "beanPrice": 3607.0,
           "breakeven": 2847.6,
-          "impliedPremium": -3.7,
+          "impliedPremium": -3.2,
           "available": true,
-          "zsCents": 1276.5,
+          "zsCents": 1276.0,
           "fx": 6.6791,
           "mealPrice": 2911.0,
           "oilPrice": 8225.0,
-          "beanCost": 3945.0,
-          "mealCost": 3278.2,
-          "mealCostLow": 3102.7,
-          "mealCostHigh": 3453.7,
-          "gap": -367.2,
+          "beanCost": 3943.6,
+          "mealCost": 3276.4,
+          "mealCostLow": 3100.9,
+          "mealCostHigh": 3451.9,
+          "gap": -365.4,
           "gapPct": -11.2,
           "position": "below",
           "params": {
@@ -1218,7 +1212,7 @@
       },
       "jan": {
         "cbotSymbol": "ZS=F",
-        "zsCents": 1279.0,
+        "zsCents": 1276.0,
         "zsDate": "2026-12-24",
         "zsExact": false,
         "zsNote": "取不到对应月份的CBOT合约，退回近月连续合约，基准合约可能和升贴水不一致，成本可能有偏差",
@@ -1230,18 +1224,18 @@
         "brazil": {
           "beanPrice": 3807.0,
           "breakeven": 3068.0,
-          "impliedPremium": 66.4,
+          "impliedPremium": 69.4,
           "available": true,
-          "zsCents": 1279.0,
+          "zsCents": 1276.0,
           "fx": 6.6791,
           "mealPrice": 3134.0,
           "oilPrice": 8371.0,
-          "beanCost": 4285.3,
-          "mealCost": 3677.2,
-          "mealCostLow": 3501.7,
-          "mealCostHigh": 3852.7,
-          "gap": -543.2,
-          "gapPct": -14.8,
+          "beanCost": 4277.0,
+          "mealCost": 3666.7,
+          "mealCostLow": 3491.2,
+          "mealCostHigh": 3842.2,
+          "gap": -532.7,
+          "gapPct": -14.5,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1262,18 +1256,18 @@
         "us": {
           "beanPrice": 3807.0,
           "breakeven": 3068.0,
-          "impliedPremium": -52.6,
+          "impliedPremium": -49.6,
           "available": true,
-          "zsCents": 1279.0,
+          "zsCents": 1276.0,
           "fx": 6.6791,
           "mealPrice": 3134.0,
           "oilPrice": 8371.0,
-          "beanCost": 4812.5,
-          "mealCost": 4348.9,
-          "mealCostLow": 4156.3,
-          "mealCostHigh": 4541.4,
-          "gap": -1214.9,
-          "gapPct": -27.9,
+          "beanCost": 4803.4,
+          "mealCost": 4337.3,
+          "mealCostLow": 4144.8,
+          "mealCostHigh": 4529.9,
+          "gap": -1203.3,
+          "gapPct": -27.7,
           "position": "below",
           "params": {
             "asof": "2026-10-10",
@@ -1464,7 +1458,7 @@
     "sourceUrl": "https://droughtmonitor.unl.edu/",
     "debug": {
       "IA": {
-        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=19&startdate=12/11/2026&enddate=12/25/2026&statisticsType=1",
+        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=19&startdate=12/14/2026&enddate=12/28/2026&statisticsType=1",
         "httpStatus": 200,
         "rawSnippet": "[{\"mapDate\":\"2026-12-22T00:00:00\",\"stateAbbreviation\":\"IA\",\"none\":56311.50,\"d0\":0.00,\"d1\":0.00,\"d2\":0.00,\"d3\":0.00,\"d4\":0.00,\"validStart\":\"2026-12-22T00:00:00\",\"validEnd\":\"2026-12-28T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-15T00:00:00\",\"stateAbbreviation\":\"IA\",\"none\":56311.50,\"d0\":0.00,\"d1\":0.00,\"d2\":0.00,\"d3\":0.00,\"d4\":0.00,\"validStart\":\"2026-12-15T00:00:00\",\"validEnd\":\"2026-12-21T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-08T00:00:00\",\"stateAbbreviation\":\"IA\",\"none\":5631",
         "sampleRawRow": {
@@ -1483,7 +1477,7 @@
         "totalRowsReturned": 3
       },
       "IL": {
-        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=17&startdate=12/11/2026&enddate=12/25/2026&statisticsType=1",
+        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=17&startdate=12/14/2026&enddate=12/28/2026&statisticsType=1",
         "httpStatus": 200,
         "rawSnippet": "[{\"mapDate\":\"2026-12-22T00:00:00\",\"stateAbbreviation\":\"IL\",\"none\":24594.90,\"d0\":31787.65,\"d1\":14287.32,\"d2\":2571.22,\"d3\":0.00,\"d4\":0.00,\"validStart\":\"2026-12-22T00:00:00\",\"validEnd\":\"2026-12-28T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-15T00:00:00\",\"stateAbbreviation\":\"IL\",\"none\":24594.90,\"d0\":31787.65,\"d1\":14287.32,\"d2\":2571.22,\"d3\":0.00,\"d4\":0.00,\"validStart\":\"2026-12-15T00:00:00\",\"validEnd\":\"2026-12-21T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-08T00:00:00\",\"stateAbbrevia",
         "sampleRawRow": {
@@ -1502,7 +1496,7 @@
         "totalRowsReturned": 3
       },
       "MN": {
-        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=27&startdate=12/11/2026&enddate=12/25/2026&statisticsType=1",
+        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=27&startdate=12/14/2026&enddate=12/28/2026&statisticsType=1",
         "httpStatus": 200,
         "rawSnippet": "[{\"mapDate\":\"2026-12-22T00:00:00\",\"stateAbbreviation\":\"MN\",\"none\":53309.39,\"d0\":31071.79,\"d1\":5039.73,\"d2\":73.23,\"d3\":0.00,\"d4\":0.00,\"validStart\":\"2026-12-22T00:00:00\",\"validEnd\":\"2026-12-28T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-15T00:00:00\",\"stateAbbreviation\":\"MN\",\"none\":53309.39,\"d0\":31071.79,\"d1\":5039.73,\"d2\":73.23,\"d3\":0.00,\"d4\":0.00,\"validStart\":\"2026-12-15T00:00:00\",\"validEnd\":\"2026-12-21T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-08T00:00:00\",\"stateAbbreviation\":",
         "sampleRawRow": {
@@ -1521,7 +1515,7 @@
         "totalRowsReturned": 3
       },
       "IN": {
-        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=18&startdate=12/11/2026&enddate=12/25/2026&statisticsType=1",
+        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=18&startdate=12/14/2026&enddate=12/28/2026&statisticsType=1",
         "httpStatus": 200,
         "rawSnippet": "[{\"mapDate\":\"2026-12-22T00:00:00\",\"stateAbbreviation\":\"IN\",\"none\":28864.40,\"d0\":7334.70,\"d1\":49.11,\"d2\":0.00,\"d3\":0.00,\"d4\":0.00,\"validStart\":\"2026-12-22T00:00:00\",\"validEnd\":\"2026-12-28T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-15T00:00:00\",\"stateAbbreviation\":\"IN\",\"none\":28864.40,\"d0\":7334.70,\"d1\":49.11,\"d2\":0.00,\"d3\":0.00,\"d4\":0.00,\"validStart\":\"2026-12-15T00:00:00\",\"validEnd\":\"2026-12-21T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-08T00:00:00\",\"stateAbbreviation\":\"IN\",\"no",
         "sampleRawRow": {
@@ -1540,7 +1534,7 @@
         "totalRowsReturned": 3
       },
       "NE": {
-        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=31&startdate=12/11/2026&enddate=12/25/2026&statisticsType=1",
+        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=31&startdate=12/14/2026&enddate=12/28/2026&statisticsType=1",
         "httpStatus": 200,
         "rawSnippet": "[{\"mapDate\":\"2026-12-22T00:00:00\",\"stateAbbreviation\":\"NE\",\"none\":41433.57,\"d0\":35866.43,\"d1\":15802.41,\"d2\":5075.47,\"d3\":0.00,\"d4\":0.00,\"validStart\":\"2026-12-22T00:00:00\",\"validEnd\":\"2026-12-28T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-15T00:00:00\",\"stateAbbreviation\":\"NE\",\"none\":41433.58,\"d0\":35866.42,\"d1\":15802.41,\"d2\":5075.47,\"d3\":0.00,\"d4\":0.00,\"validStart\":\"2026-12-15T00:00:00\",\"validEnd\":\"2026-12-21T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-08T00:00:00\",\"stateAbbrevia",
         "sampleRawRow": {
@@ -1559,7 +1553,7 @@
         "totalRowsReturned": 3
       },
       "OH": {
-        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=39&startdate=12/11/2026&enddate=12/25/2026&statisticsType=1",
+        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=39&startdate=12/14/2026&enddate=12/28/2026&statisticsType=1",
         "httpStatus": 200,
         "rawSnippet": "[{\"mapDate\":\"2026-12-22T00:00:00\",\"stateAbbreviation\":\"OH\",\"none\":41309.55,\"d0\":0.00,\"d1\":0.00,\"d2\":0.00,\"d3\":0.00,\"d4\":0.00,\"validStart\":\"2026-12-22T00:00:00\",\"validEnd\":\"2026-12-28T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-15T00:00:00\",\"stateAbbreviation\":\"OH\",\"none\":41309.55,\"d0\":0.00,\"d1\":0.00,\"d2\":0.00,\"d3\":0.00,\"d4\":0.00,\"validStart\":\"2026-12-15T00:00:00\",\"validEnd\":\"2026-12-21T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-08T00:00:00\",\"stateAbbreviation\":\"OH\",\"none\":4067",
         "sampleRawRow": {
@@ -1578,7 +1572,7 @@
         "totalRowsReturned": 3
       },
       "MO": {
-        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=29&startdate=12/11/2026&enddate=12/25/2026&statisticsType=1",
+        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=29&startdate=12/14/2026&enddate=12/28/2026&statisticsType=1",
         "httpStatus": 200,
         "rawSnippet": "[{\"mapDate\":\"2026-12-22T00:00:00\",\"stateAbbreviation\":\"MO\",\"none\":31475.36,\"d0\":38242.70,\"d1\":22760.41,\"d2\":15470.59,\"d3\":4758.64,\"d4\":472.19,\"validStart\":\"2026-12-22T00:00:00\",\"validEnd\":\"2026-12-28T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-15T00:00:00\",\"stateAbbreviation\":\"MO\",\"none\":31475.36,\"d0\":38242.70,\"d1\":22760.41,\"d2\":15470.59,\"d3\":4758.64,\"d4\":472.19,\"validStart\":\"2026-12-15T00:00:00\",\"validEnd\":\"2026-12-21T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-08T00:00:00\",\"s",
         "sampleRawRow": {
@@ -1597,7 +1591,7 @@
         "totalRowsReturned": 3
       },
       "SD": {
-        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=46&startdate=12/11/2026&enddate=12/25/2026&statisticsType=1",
+        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=46&startdate=12/14/2026&enddate=12/28/2026&statisticsType=1",
         "httpStatus": 200,
         "rawSnippet": "[{\"mapDate\":\"2026-12-22T00:00:00\",\"stateAbbreviation\":\"SD\",\"none\":29621.76,\"d0\":47505.30,\"d1\":29276.80,\"d2\":701.25,\"d3\":20.72,\"d4\":0.00,\"validStart\":\"2026-12-22T00:00:00\",\"validEnd\":\"2026-12-28T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-15T00:00:00\",\"stateAbbreviation\":\"SD\",\"none\":29622.14,\"d0\":47504.93,\"d1\":29276.80,\"d2\":701.25,\"d3\":20.72,\"d4\":0.00,\"validStart\":\"2026-12-15T00:00:00\",\"validEnd\":\"2026-12-21T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-08T00:00:00\",\"stateAbbrevia",
         "sampleRawRow": {
@@ -1616,7 +1610,7 @@
         "totalRowsReturned": 3
       },
       "ND": {
-        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=38&startdate=12/11/2026&enddate=12/25/2026&statisticsType=1",
+        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=38&startdate=12/14/2026&enddate=12/28/2026&statisticsType=1",
         "httpStatus": 200,
         "rawSnippet": "[{\"mapDate\":\"2026-12-22T00:00:00\",\"stateAbbreviation\":\"ND\",\"none\":28758.07,\"d0\":41948.22,\"d1\":28283.41,\"d2\":8289.56,\"d3\":609.75,\"d4\":0.00,\"validStart\":\"2026-12-22T00:00:00\",\"validEnd\":\"2026-12-28T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-15T00:00:00\",\"stateAbbreviation\":\"ND\",\"none\":28758.07,\"d0\":41948.22,\"d1\":28283.41,\"d2\":8289.56,\"d3\":609.75,\"d4\":0.00,\"validStart\":\"2026-12-15T00:00:00\",\"validEnd\":\"2026-12-21T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-08T00:00:00\",\"stateAbbr",
         "sampleRawRow": {
@@ -1635,7 +1629,7 @@
         "totalRowsReturned": 3
       },
       "KS": {
-        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=20&startdate=12/11/2026&enddate=12/25/2026&statisticsType=1",
+        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=20&startdate=12/14/2026&enddate=12/28/2026&statisticsType=1",
         "httpStatus": 200,
         "rawSnippet": "[{\"mapDate\":\"2026-12-22T00:00:00\",\"stateAbbreviation\":\"KS\",\"none\":57337.73,\"d0\":24949.68,\"d1\":7734.21,\"d2\":895.24,\"d3\":0.00,\"d4\":0.00,\"validStart\":\"2026-12-22T00:00:00\",\"validEnd\":\"2026-12-28T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-15T00:00:00\",\"stateAbbreviation\":\"KS\",\"none\":57337.73,\"d0\":24949.68,\"d1\":7734.21,\"d2\":895.24,\"d3\":0.00,\"d4\":0.00,\"validStart\":\"2026-12-15T00:00:00\",\"validEnd\":\"2026-12-21T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-08T00:00:00\",\"stateAbbreviation",
         "sampleRawRow": {
@@ -1654,7 +1648,7 @@
         "totalRowsReturned": 3
       },
       "MI": {
-        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=26&startdate=12/11/2026&enddate=12/25/2026&statisticsType=1",
+        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=26&startdate=12/14/2026&enddate=12/28/2026&statisticsType=1",
         "httpStatus": 200,
         "rawSnippet": "[{\"mapDate\":\"2026-12-22T00:00:00\",\"stateAbbreviation\":\"MI\",\"none\":5336.46,\"d0\":52821.07,\"d1\":32492.30,\"d2\":10951.80,\"d3\":691.33,\"d4\":0.00,\"validStart\":\"2026-12-22T00:00:00\",\"validEnd\":\"2026-12-28T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-15T00:00:00\",\"stateAbbreviation\":\"MI\",\"none\":5336.46,\"d0\":52821.07,\"d1\":30311.48,\"d2\":10951.80,\"d3\":691.33,\"d4\":0.00,\"validStart\":\"2026-12-15T00:00:00\",\"validEnd\":\"2026-12-21T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-08T00:00:00\",\"stateAbbr",
         "sampleRawRow": {
@@ -1673,7 +1667,7 @@
         "totalRowsReturned": 3
       },
       "WI": {
-        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=55&startdate=12/11/2026&enddate=12/25/2026&statisticsType=1",
+        "url": "https://usdmdataservices.unl.edu/api/StateStatistics/GetDroughtSeverityStatisticsByArea?aoi=55&startdate=12/14/2026&enddate=12/28/2026&statisticsType=1",
         "httpStatus": 200,
         "rawSnippet": "[{\"mapDate\":\"2026-12-22T00:00:00\",\"stateAbbreviation\":\"WI\",\"none\":6077.01,\"d0\":49971.44,\"d1\":30229.02,\"d2\":12951.63,\"d3\":2800.21,\"d4\":276.74,\"validStart\":\"2026-12-22T00:00:00\",\"validEnd\":\"2026-12-28T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-15T00:00:00\",\"stateAbbreviation\":\"WI\",\"none\":6077.01,\"d0\":49971.44,\"d1\":30229.02,\"d2\":12951.63,\"d3\":2800.21,\"d4\":276.74,\"validStart\":\"2026-12-15T00:00:00\",\"validEnd\":\"2026-12-21T23:59:59\",\"statisticFormatID\":1},{\"mapDate\":\"2026-12-08T00:00:00\",\"sta",
         "sampleRawRow": {
@@ -2438,7 +2432,6 @@
           "lon": -95.8608,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-95.8608%2C+%22y%22%3A+41.2619%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "error": "HTTP 502: Bad Gateway",
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point4": {
@@ -2708,7 +2701,6 @@
           "lon": -83.5379,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-83.5379%2C+%22y%22%3A+41.6528%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "error": "HTTP 502: Bad Gateway",
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point1": {
@@ -2716,7 +2708,6 @@
           "lon": -81.6944,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-81.6944%2C+%22y%22%3A+41.4993%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "error": "HTTP 502: Bad Gateway",
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point2": {
@@ -3841,15 +3832,6 @@
     "symbol": "M2709",
     "totalBarsReturned": 180,
     "bars": [
-      {
-        "datetime": "2026-11-16 10:00:00",
-        "open": 2936.0,
-        "high": 2938.0,
-        "low": 2929.0,
-        "close": 2930.0,
-        "volume": 14607.0,
-        "hold": 291826.0
-      },
       {
         "datetime": "2026-11-16 11:15:00",
         "open": 2930.0,
@@ -5460,6 +5442,15 @@
         "close": 3033.0,
         "volume": 3873.0,
         "hold": 490433.0
+      },
+      {
+        "datetime": "2026-12-28 10:00:00",
+        "open": 3025.0,
+        "high": 3025.0,
+        "low": 3000.0,
+        "close": 3005.0,
+        "volume": 20.0,
+        "hold": 489135.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -5469,15 +5460,6 @@
     "symbol": "M2709",
     "totalBarsReturned": 300,
     "bars": [
-      {
-        "datetime": "2026-12-08 23:00:00",
-        "open": 3000.0,
-        "high": 3014.0,
-        "low": 3000.0,
-        "close": 3013.0,
-        "volume": 2238.0,
-        "hold": 330783.0
-      },
       {
         "datetime": "2026-12-09 09:15:00",
         "open": 3018.0,
@@ -8168,6 +8150,15 @@
         "close": 3033.0,
         "volume": 2072.0,
         "hold": 490433.0
+      },
+      {
+        "datetime": "2026-12-28 09:15:00",
+        "open": 3025.0,
+        "high": 3025.0,
+        "low": 3000.0,
+        "close": 3005.0,
+        "volume": 20.0,
+        "hold": 489135.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -9695,15 +9686,6 @@
     "symbol": "M2705",
     "totalBarsReturned": 180,
     "bars": [
-      {
-        "datetime": "2026-11-16 10:00:00",
-        "open": 2838.0,
-        "high": 2841.0,
-        "low": 2827.0,
-        "close": 2829.0,
-        "volume": 62771.0,
-        "hold": 1147864.0
-      },
       {
         "datetime": "2026-11-16 11:15:00",
         "open": 2829.0,
@@ -11314,6 +11296,15 @@
         "close": 2918.0,
         "volume": 1742.0,
         "hold": 1997797.0
+      },
+      {
+        "datetime": "2026-12-28 10:00:00",
+        "open": 2909.0,
+        "high": 2909.0,
+        "low": 2882.0,
+        "close": 2887.0,
+        "volume": 148.0,
+        "hold": 2010111.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -11323,15 +11314,6 @@
     "symbol": "M2705",
     "totalBarsReturned": 300,
     "bars": [
-      {
-        "datetime": "2026-12-08 23:00:00",
-        "open": 2898.0,
-        "high": 2913.0,
-        "low": 2897.0,
-        "close": 2912.0,
-        "volume": 41865.0,
-        "hold": 1419462.0
-      },
       {
         "datetime": "2026-12-09 09:15:00",
         "open": 2916.0,
@@ -14022,6 +14004,15 @@
         "close": 2918.0,
         "volume": 1742.0,
         "hold": 1997797.0
+      },
+      {
+        "datetime": "2026-12-28 09:15:00",
+        "open": 2909.0,
+        "high": 2909.0,
+        "low": 2882.0,
+        "close": 2887.0,
+        "volume": 148.0,
+        "hold": 2010111.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -16320,15 +16311,6 @@
     "totalBarsReturned": 180,
     "bars": [
       {
-        "datetime": "2026-11-16 10:00:00",
-        "open": 3150.0,
-        "high": 3150.0,
-        "low": 3120.0,
-        "close": 3125.0,
-        "volume": 21650.0,
-        "hold": 1901615.0
-      },
-      {
         "datetime": "2026-11-16 11:15:00",
         "open": 3125.0,
         "high": 3125.0,
@@ -17938,6 +17920,15 @@
         "close": 3154.0,
         "volume": 106.0,
         "hold": 104340.0
+      },
+      {
+        "datetime": "2026-12-28 10:00:00",
+        "open": 3147.0,
+        "high": 3148.0,
+        "low": 3124.0,
+        "close": 3131.0,
+        "volume": 18.0,
+        "hold": 103654.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -17947,15 +17938,6 @@
     "symbol": "M2701",
     "totalBarsReturned": 300,
     "bars": [
-      {
-        "datetime": "2026-12-08 23:00:00",
-        "open": 3159.0,
-        "high": 3176.0,
-        "low": 3159.0,
-        "close": 3175.0,
-        "volume": 47603.0,
-        "hold": 1339806.0
-      },
       {
         "datetime": "2026-12-09 09:15:00",
         "open": 3178.0,
@@ -20646,6 +20628,15 @@
         "close": 3154.0,
         "volume": 106.0,
         "hold": 104340.0
+      },
+      {
+        "datetime": "2026-12-28 09:15:00",
+        "open": 3147.0,
+        "high": 3148.0,
+        "low": 3124.0,
+        "close": 3131.0,
+        "volume": 18.0,
+        "hold": 103654.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -22381,7 +22372,7 @@
     "commodity": "Soybeans(大豆)",
     "weekEnding": "2026-12-17T00:00:00",
     "marketYearUsed": 2027,
-    "dataAgeDays": 8,
+    "dataAgeDays": 11,
     "isStale": false,
     "netSalesMT": 430625,
     "prevNetSalesMT": 1041032,
