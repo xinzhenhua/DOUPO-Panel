@@ -1,6 +1,6 @@
 const fs=require('fs'), path=require('path'); const src=fs.readFileSync(path.join(__dirname,'..','cockpit','ui.js'),'utf8');
 const a=src.indexOf('/* PLAN_BEGIN'), b=src.indexOf('/* PLAN_END */'); if(a<0||b<0){console.log('❌ 找不到 TPLAN 标记');process.exit(1)}
-const code=src.slice(a,b)+'\nreturn {planNeed,TPLAN,planEntry,planTier,planPct,planMA,planConfirm,planForeign,planSignals,planBasis,planSize,planManage,planWhy,planFee,planPnl,planOpen,planOpenFor,planHold,planEquity,planStats,planGate,planDataLine,planPartsText,planExpect,planWilson,planRng,TBT,planSrc,planAdvice,planPath,planReview,planSlip,planReasonOf,PLAN_REASONS,monthAmpCalc};';
+const code=src.slice(a,b)+'\nreturn {planNeed,planAdd,TPLAN,planEntry,planTier,planPct,planMA,planConfirm,planForeign,planSignals,planBasis,planSize,planManage,planWhy,planFee,planPnl,planOpen,planOpenFor,planHold,planEquity,planStats,planGate,planDataLine,planPartsText,planExpect,planWilson,planRng,TBT,planSrc,planAdvice,planPath,planReview,planSlip,planReasonOf,PLAN_REASONS,monthAmpCalc};';
 const P=new Function(code)(); let pass=0,fail=0;
 globalThis.C = () => ({ symbol: '' });   // planDataLine 会读页面当前合约；纯函数测试里没有驾驶舱，给一个空合约
 const eq=(n,x,y,tol)=>{ const ok=tol?Math.abs(x-y)<=tol:JSON.stringify(x)===JSON.stringify(y); ok?pass++:(fail++,console.log('❌',n,'期望',y,'实际',x)); if(ok) console.log('✅',n) };
@@ -102,7 +102,21 @@ let m7=P.planManage({side:-1,entry:3400,peak:3300,last:3540,ma20:3600,fsum:-3000
   eq('原因 低位未确认',/没出现反弹确认/.test(P.planWhy({pct:30,lowOK:true,delev:false,longOK:false,shortOK:false})),true); eq('原因 分位不足',/历史价格不足/.test(P.planWhy({pct:null,lowOK:false,delev:false})),true);
   // 联动：自动算出的最高价喂给离场判定
   const hh=P.planHold({d:['2026-01-05','2026-01-06','2026-01-07'],c:[3000,3300,3150]},T()); const mm=P.planManage({side:1,entry:3000,peak:hh.peak,last:hh.last,ma20:null,fsum:0});
-  eq('联动 最高浮盈10%后回落4.5% → 移动止盈',mm.action,'移动止盈'); }
+  eq('联动 最高浮盈10%后回落4.5% → 移动止盈',mm.action,'移动止盈');
+  // 手动加仓：合并均价，不新开一笔；折算锚仍是第一笔成交价
+  const ad=P.planAdd(T(),{d:'2026-01-08',lots:10,px:3300,fee:'',note:'自己加'});
+  eq('加仓 20手均价3150，锚在首笔3000',ad.ok&&ad.lots===20&&ad.entryPx===3150&&ad.entry0===3000&&ad.adds.length===1,true);
+  eq('加仓 手续费留空不记实际金额',ad.adds[0].fee,null);
+  eq('加仓 盈亏按均价：现价3050，20手×10吨=−20000',P.planPnl(Object.assign(T(),{lots:ad.lots,entryPx:ad.entryPx}),3050),-20000);
+  eq('加仓 手续费两笔各记一半',P.planFee(Object.assign(T(),{lots:ad.lots,adds:ad.adds}),23),230);
+  eq('加仓 填了实际手续费就用实际',P.planFee(Object.assign(T(),{lots:20,adds:[{d:'2026-01-08',lots:10,px:3300,fee:40}]}),23),115+40);
+  const ho=P.planHold(h,Object.assign(T(),{lots:ad.lots,entryPx:ad.entryPx,entry0:ad.entry0,adds:ad.adds}));
+  eq('加仓 均价比开仓日高5%也不折算整段行情',ho.scaled,false); eq('加仓 现价仍是最新收盘',ho.last,3050); eq('加仓 最高仍是期间最高收盘',ho.peak,3300);
+  eq('加仓 没有持仓',P.planAdd(null,{d:'2026-01-08',lots:1,px:1}).ok,false);
+  eq('加仓 日期早于开仓',P.planAdd(T(),{d:'2026-01-01',lots:1,px:3000}).ok,false);
+  eq('加仓 已平仓不能加',P.planAdd(T({exitD:'2026-01-09'}),{d:'2026-01-10',lots:1,px:3000}).ok,false);
+  const ad2=P.planAdd(Object.assign(T(),{lots:ad.lots,entryPx:ad.entryPx,entry0:ad.entry0,adds:ad.adds}),{d:'2026-01-09',lots:20,px:3000,fee:12});
+  eq('加仓 第二次仍按当时均价加权',[ad2.lots,ad2.entryPx,ad2.entry0,ad2.adds.length],[40,3075,3000,2]); }
 
 // ===== v101.27 数据闸门 =====
 { let g=P.planGate(['高盛期货'],'2026-10-09','2026-10-12'); eq('闸门 数据齐、价格3天前 → 通过',[g.ok,g.reasons.length,g.warn.length],[true,0,0]);

@@ -2031,8 +2031,12 @@ function planDataLine(g, used, lastD, fD, adjOn, parts) {
 function planNum(x) { return x != null && x !== '' && isFinite(+x); }
 /* 一笔交易的手续费：开仓一半 + 平仓一半（每手来回 perLot 元）；记录时填了实际金额（feeO/feeC）就用实际的 */
 function planFee(t, perLot) {
-  const half = t.lots * (perLot || 0) / 2;
-  return (planNum(t.feeO) ? +t.feeO : half) + (t.exitD ? (planNum(t.feeC) ? +t.feeC : half) : 0);
+  const per = +perLot || 0, adds = Array.isArray(t.adds) ? t.adds : [];
+  const addLots = adds.reduce((s, a) => s + Math.max(0, Math.round(+a.lots || 0)), 0);
+  const baseLots = Math.max(0, (+t.lots || 0) - addLots);
+  const openBase = planNum(t.feeO) ? +t.feeO : baseLots * per / 2;
+  const openAdd = adds.reduce((s, a) => s + (planNum(a.fee) ? +a.fee : Math.max(0, Math.round(+a.lots || 0)) * per / 2), 0);
+  return openBase + openAdd + (t.exitD ? (planNum(t.feeC) ? +t.feeC : (+t.lots || 0) * per / 2) : 0);
 }
 function planPnl(t, px) { return (t.side >= 0 ? 1 : -1) * (px - t.entryPx) * t.lots * TPLAN.TON; }
 /* 持仓属于哪个合约：开仓时记下当时看的合约代码(t.contract)；没记的老记录算当前自动合约的 */
@@ -2042,9 +2046,10 @@ function planOpen(trades) { for (let i = (trades || []).length - 1; i >= 0; i--)
    开仓价和当天主连收盘差>2%（多半是非主力合约）时，按开仓日收盘折算，保证涨跌幅准确；返回 k=折算系数 */
 function planHold(h, t) {
   const side = t.side >= 0 ? 1 : -1, n = h && h.d ? h.d.length : 0;
+  const basisPx = t.entry0 > 0 ? +t.entry0 : t.entryPx;   // 加仓后 entryPx 是均价；折算仍用第一笔开仓价，避免均价偏离开仓日收盘超过 2% 时把整段行情乘歪
   let i0 = -1; for (let i = 0; i < n; i++) if (h.d[i] >= t.entryD) { i0 = i; break; }
   if (i0 < 0) return { peak: t.entryPx, worst: t.entryPx, last: t.entryPx, lastD: null, days: 0, k: 1, scaled: false, covered: false };
-  const ratio = t.entryPx / h.c[i0], scaled = Math.abs(ratio - 1) > .02, k = scaled ? ratio : 1;
+  const ratio = basisPx / h.c[i0], scaled = Math.abs(ratio - 1) > .02, k = scaled ? ratio : 1;
   let mx = -Infinity, mn = Infinity;
   for (let i = i0; i < n; i++) { if (h.c[i] > mx) mx = h.c[i]; if (h.c[i] < mn) mn = h.c[i]; }
   mx *= k; mn *= k;
@@ -2170,6 +2175,19 @@ function planNeed(t, m) {
   if (m.action !== '持有') return { k: 'exit', key: 'exit|' + id + '|' + m.action, head: '平仓', sub: m.action };
   if (m.peakR >= TPLAN.ACT) { const px = Math.round(t.entryPx * (1 + sg * m.peakR / 100) * (1 - sg * TPLAN.TRAIL / 100)); return { k: 'trail', key: 'trail|' + id + '|' + px, head: '上移止损', px, sub: '移动止损线 ' + px }; }
   return null;
+}
+/* 手动加仓：不产生信号、不发提醒。同一笔持仓合并手数和均价；止损、移动止盈改按新均价算。entry0 留着第一笔成交价，给价格折算用。 */
+function planAdd(t, add) {
+  add = add || {};
+  if (!t || t.exitD) return { ok: false, why: '当前没有持仓。' };
+  const lots = Math.round(+add.lots), px = +add.px, d = String(add.d || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !(lots >= 1) || !(px > 0)) return { ok: false, why: '加仓没记：日期要写成 2026-10-12，手数≥1，价格>0。' };
+  if (d < t.entryD) return { ok: false, why: '加仓没记：日期不能早于开仓日 ' + t.entryD + '。' };
+  if (add.fee != null && add.fee !== '' && !(+add.fee >= 0 && isFinite(+add.fee))) return { ok: false, why: '加仓没记：手续费要么留空，要么填数字。' };
+  const oldLots = +t.lots, oldPx = +t.entryPx;
+  if (!(oldLots >= 1) || !(oldPx > 0)) return { ok: false, why: '这笔持仓的手数或价格不对，没法加仓。' };
+  const rec = { d: d, lots: lots, px: px, fee: add.fee === '' || add.fee == null ? null : +add.fee, note: add.note ? String(add.note).slice(0, 200) : null };
+  return { ok: true, why: '', lots: oldLots + lots, entryPx: (oldPx * oldLots + px * lots) / (oldLots + lots), entry0: t.entry0 > 0 ? +t.entry0 : oldPx, adds: (Array.isArray(t.adds) ? t.adds.slice() : []).concat([rec]) };
 }
 /* PLAN_END */
 
@@ -2596,6 +2614,7 @@ function tradeDetailRow(t, cl) {   // 每笔交易下面一行小字：来源 / 
   if (rs.mfe != null) P.push(`${cl ? '' : '至今 '}最大浮盈 <b style="color:var(--bull)">${sgn1(rs.mfe)}</b> · 最大浮亏 <b style="color:var(--bear)">${sgn1(rs.mae)}</b>${rs.days != null ? ' · ' + rs.days + ' 个交易日' : ''}`);
   if (t.slipO != null || rs.slipX != null) P.push(`滑点 开 ${t.slipO != null ? sgn1(t.slipO) : '—'}${cl ? ' / 平 ' + (rs.slipX != null ? sgn1(rs.slipX) : '—') : ''}（正=比信号日收盘价/触发价更不利）`);
   if (pd && pd.win != null) P.push(`开仓时预计：胜率 ${Math.round(pd.win * 100)}%${pd.rr != null ? ' · 盈亏比 ' + (pd.rr >= 10 ? '10+' : pd.rr.toFixed(1)) + ':1' : ''}${pd.ev != null ? ' · 期望 ' + sgn1(pd.ev) : ''}${pd.stopP != null ? ' · 止损概率 ' + Math.round(pd.stopP * 100) + '%' : ''}`);
+  if (t.adds && t.adds.length) P.push('手动加仓 ' + t.adds.map(a => esc(String(a.d).slice(5)) + ' +' + fmtD(a.lots) + '手 @' + fmtD(a.px)).join('，') + '（均价 ' + fmtD(t.entryPx) + (t.entry0 ? '，首笔 ' + fmtD(t.entry0) : '') + '）');
   const why = [cl && rs.reason ? '平仓：' + (REASON_TXT[rs.reason] || '') : '', t.note ? '开仓备注：' + t.note : '', rs.note ? '平仓备注：' + rs.note : ''].filter(Boolean); if (why.length) P.push(why.map(esc).join(' · '));
   return `<tr class="tdx"><td colspan="10">${P.map((x, i) => i === 0 ? esc(x) : x).join(' ｜ ')}</td></tr>`;
 }
@@ -2649,7 +2668,17 @@ function planBodyHtml(s) {
       <label>成交均价${inp('pf-cp', Math.round(ho.last), '')}</label>
       <label>手续费（留空自动）${inp('pf-cf', '', '留空自动')}</label></div>
       <details id="pf-more-c" class="plmore"><summary>平仓原因 · 备注（可选，会进复盘和CSV）</summary><div class="plf"><label>平仓原因${sel('pf-cr', '', PLAN_REASONS)}</label><label>备注${inp('pf-cn', '', '如：怕回吐提前走')}</label></div></details>
-      <button class="pbtn${out ? ' warn' : ''}" data-act="close">记录平仓</button>`;
+      <button class="pbtn${out ? ' warn' : ''}" data-act="close">记录平仓</button>
+      <details id="pf-more-add" class="plmore"><summary>手动加仓（只记账，不发信号）</summary>
+      <div class="plh">同一笔持仓、同一方向。加完合并手数和均价，止损和移动止盈按新均价重算。系统不会因此给出加仓信号，也不会发加仓提醒。</div>
+      ${(t.adds && t.adds.length) ? `<div class="plh">已加 ${t.adds.length} 次。首笔 ${fmtD(t.entry0 || t.entryPx)}，现在 ${fmtD(t.lots)} 手，均价 ${fmtD(t.entryPx)}。</div>` : ''}
+      <div class="plf">
+      <label>加仓日期${inp('pf-ad', todayBJ(), 'YYYY-MM-DD')}</label>
+      <label>加仓手数${inp('pf-al', '', '手')}</label>
+      <label>成交均价（元/吨）${inp('pf-ap', Math.round(ho.last), '')}</label>
+      <label>手续费（元，留空=每手${fmtD(A.fee)}元的一半）${inp('pf-af', '', '留空自动')}</label></div>
+      <div class="plf"><label>备注${inp('pf-an', '', '如：自己加的')}</label></div>
+      <button class="pbtn" data-act="add">记录加仓</button></details>`;
   }
   /* ③ 账户权益 */
   const E = s.E, st = planStats(A);
@@ -2807,10 +2836,18 @@ function planAct(act, el) {
     { const o = planOpen(A.trades); if (o) return planAfter('已经有一笔持仓' + (o.contract ? '（' + o.contract + '）' : '') + '，先记平仓。'); }
     if (!okDate(d) || !(lots >= 1) || !(px > 0)) return planAfter('开仓没记：日期要写成 2026-10-12，手数≥1，价格>0。');
     if (fee !== '' && !(parseFloat(fee) >= 0)) return planAfter('开仓没记：手续费要么留空，要么填数字。');
-    const s0 = planSnap(), nt = v('pf-on').slice(0, 200), nw = { id: String(Date.now()), contract: C().symbol || null, side, lots, entryD: d, entryPx: px, feeO: fee === '' ? null : parseFloat(fee), snap: planSnapshotNow(s0), src: s0.side === side ? 'sys' : 'own',
+    const s0 = planSnap(), nt = v('pf-on').slice(0, 200), nw = { id: String(Date.now()), contract: C().symbol || null, side, lots, entryD: d, entryPx: px, entry0: px, feeO: fee === '' ? null : parseFloat(fee), snap: planSnapshotNow(s0), src: s0.side === side ? 'sys' : 'own',
       refPx: Math.round(s0.px), limPx: s0.side ? limPx({ px: s0.px, side: s0.side }) : null, slipO: (v0 => v0 == null ? null : +v0.toFixed(2))(planSlip(side, s0.px, px)), note: nt || null, rec: 2 };
     A.trades.push(nw); try { nw.pred = planPred(planSnap()); } catch (_) {}
     return save(`已记录开仓：${sdName(side)} ${lots} 手 @ ${fmtD(px)}。之后的最高/最低价、浮盈亏、离场判断都自动算。`);
+  }
+  if (act === 'add') {
+    const t = curPos(), r = planAdd(t, { lots: nm('pf-al'), px: nm('pf-ap'), d: v('pf-ad'), fee: v('pf-af'), note: v('pf-an') });
+    if (!r.ok) return planAfter(r.why);
+    const one = r.adds[r.adds.length - 1];
+    t.lots = r.lots; t.entryPx = r.entryPx; t.entry0 = r.entry0; t.adds = r.adds;
+    const stop = t.entryPx * (1 - (t.side >= 0 ? 1 : -1) * TPLAN.STOP / 100);
+    return save(`已记录加仓：+${one.lots} 手 @ ${fmtD(one.px)}。现在 ${sdName(t.side)} ${fmtD(t.lots)} 手，均价 ${fmtD(t.entryPx)}，止损价 ${fmtD(stop)}。这不是信号，不会发加仓提醒。`);
   }
   if (act === 'src') { const t = curPos(); if (!t) return planAfter('当前没有持仓。'); t.src = planSrc(t) === 'own' ? 'sys' : 'own'; return save('已标记为：' + (t.src === 'own' ? '自主开仓（开仓时系统没给信号）' : '按系统信号开仓') + '。'); }
   if (act === 'close') {
@@ -2839,11 +2876,11 @@ function planAct(act, el) {
   if (act === 'delt') { if (!window.confirm('删除这笔交易记录？权益会重新计算。')) return; A.trades = A.trades.filter(t => String(t.id) !== el.dataset.id); return save('已删除一笔交易记录。'); }
   if (act === 'delf') { if (!window.confirm('删除这笔出入金记录？权益会重新计算。')) return; A.flows.splice(+el.dataset.i, 1); return save('已删除一笔出入金记录。'); }
   if (act === 'csv') {
-    const per = A.fee, hdr = ['开仓日','方向','手数','合约','开仓价','平仓日','平仓价','手续费','净盈亏','价格涨跌%','来源(sys系统/own自主)','信号日收盘价','建议限价','开仓滑点%','开仓备注','预计胜率','预计单笔期望%','预计盈亏比','预计止损概率','预计持有天数','持有交易日','最大浮盈%','最大浮亏%','平仓原因','平仓触发参考价','平仓滑点%','平仓备注','开仓基本面','开仓基本面分','开仓技术面','开仓结构','开仓资金面','开仓市场状态','开仓价格分位','反弹确认','外资去杠杆','外资最弱席位5日','外资三家合计5日','趋势向下','平仓基本面','平仓外资最弱5日','平仓外资合计5日','平仓价格分位','价格路径(日期:收盘价)'];
+    const per = A.fee, hdr = ['开仓日','方向','手数','合约','开仓价','平仓日','平仓价','手续费','净盈亏','价格涨跌%','来源(sys系统/own自主)','信号日收盘价','建议限价','开仓滑点%','开仓备注','预计胜率','预计单笔期望%','预计盈亏比','预计止损概率','预计持有天数','持有交易日','最大浮盈%','最大浮亏%','平仓原因','平仓触发参考价','平仓滑点%','平仓备注','开仓基本面','开仓基本面分','开仓技术面','开仓结构','开仓资金面','开仓市场状态','开仓价格分位','反弹确认','外资去杠杆','外资最弱席位5日','外资三家合计5日','趋势向下','平仓基本面','平仓外资最弱5日','平仓外资合计5日','平仓价格分位','价格路径(日期:收盘价)','首笔开仓价','加仓明细'];
     const q = v => v == null ? '' : v;
     const rows = A.trades.map(t => { const cl = !!t.exitD, sn = t.snap || {}, sx = t.snapX || {}, rs = t.res || {}, pd = t.pred || {}, fee = planFee(t, per), net = cl ? planPnl(t, t.exitPx) - fee : '', ret = cl ? ((t.side >= 0 ? 1 : -1) * (t.exitPx / t.entryPx - 1) * 100).toFixed(2) : '';
       return [t.entryD, t.side > 0 ? '多' : '空', t.lots, t.contract || '', t.entryPx, t.exitD || '', t.exitPx || '', fee, net, ret, planSrc(t), q(t.refPx), q(t.limPx), q(t.slipO), t.note || '', q(pd.win), q(pd.ev), q(pd.rr), q(pd.stopP), q(pd.med), q(rs.days), q(rs.mfe), q(rs.mae), rs.reason ? REASON_TXT[rs.reason] || rs.reason : '', q(rs.refX), q(rs.slipX), rs.note || '',
-        sn.fund || '', q(sn.fundRatio), sn.tech || '', sn.struct || '', sn.cap || '', sn.regime || '', q(sn.pct), q(sn.confirm), q(sn.delev), q(sn.fsum), q(sn.fsumAll), q(sn.trendDn), sx.fund || '', q(sx.fsum), q(sx.fsumAll), q(sx.pct), (rs.path || []).map(x => x[0] + ':' + x[1]).join(' ')]; });
+        sn.fund || '', q(sn.fundRatio), sn.tech || '', sn.struct || '', sn.cap || '', sn.regime || '', q(sn.pct), q(sn.confirm), q(sn.delev), q(sn.fsum), q(sn.fsumAll), q(sn.trendDn), sx.fund || '', q(sx.fsum), q(sx.fsumAll), q(sx.pct), (rs.path || []).map(x => x[0] + ':' + x[1]).join(' '), q(t.entry0), (t.adds || []).map(a => a.d + ':' + a.lots + '@' + a.px).join(' ')]; });
     const csv = '\ufeff' + [hdr].concat(rows).map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\r\n');
     try { const b = new Blob([csv], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'cockpit-trades-' + todayBJ() + '.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); } catch (_) { planAfter('这个浏览器不支持下载。'); } return;
   }
@@ -3360,7 +3397,7 @@ ABOUT.plan = ['交易计划怎么用', `<p>页面分「交易」和「研究」�
 <li><b>平多</b>（任一触发）：亏4%止损；持仓期间最高浮盈到过 ≥8% 后，从最高价回落4%；外资去杠杆（任一席位 ≤ −2万手）。</li>
 <li><b>平空</b>（任一触发）：亏4%止损；持仓期间最高浮盈到过 ≥8% 后，从最低价反弹4%；外资<b>三家合计</b>5日变化 ≥0（外资回正）；价格站上MA20。</li>
 <li><b>入场价（挂条件单用）</b>：信号出现后，下一个交易日挂<b>限价单</b>：做多 ≤ 信号日收盘价、做空 ≥ 信号日收盘价，当日有效，没成交就作废、不追（第二天信号还在会重新给价）。跳空低开（做空是高开）时按开盘价成交，等于不追高。回测（收盘价限价）：5年终值中位 830万 / 夏普 1.11，95% 的信号能成交，不比开盘市价（735万）差。页面建议价是<b>收盘价回调 0.3%</b>（做空是反弹 0.3%）：成交率约 83%，没成交就作废，回测 5年终值中位 1022万，高于挂收盘价的 830万——但这是少数单的路径、样本小；想求稳就挂收盘价。回调 0.5% 成交率 58%（919万），回调 1% 成交率只剩 22%、终值掉到 337万——<b>回调不要挂得更深</b>。止损价按<b>实际成交价</b>×(1∓4%)重新算，页面给的止损价是按收盘价算的参考。</li>
-<li><b>已有持仓时</b>不加仓；同一时间只持一个方向。</li>
+<li><b>已有持仓时</b>系统不加仓、不发加仓信号；同一时间只持一个方向。要加只能自己在「持仓管理」里记「手动加仓」：手数和成交价加权成新均价，止损和移动止盈按新均价重算，持有天数仍从第一笔开仓算。</li>
 <li><b>占用阶梯</b>：权益<500万 55%（v102.22 起；此前 60%）；500~1500万 40%；1500~5000万 25%；其后 15%（页面底部可展开）。手数 = 权益×占用 ÷（每吨×10吨×保证金）。没有账户回撤熔断。</li>
 <li><b>平空为什么看合计、去杠杆却看单个席位</b>：回测里两种平空口径几乎一样（14笔空单里13笔完全相同，只差一笔 +1.2%），不是证明出来的优劣，按回测验证过的口径写。</li></ul>
 <p><b>权益怎么算</b>：初始资金 + 出入金 + 已平仓盈亏 + 持仓浮动盈亏 − 手续费。要追加资金（比如每年加20万）就记一笔入金；和期货公司账户对不上时用「按实际权益校准」，系统会记一笔差额。</p>
@@ -3453,7 +3490,7 @@ async function cloudFetch() {
   const j = await r.json(); CLOUD.sha = j.sha; let a = null; try { a = JSON.parse(b64d(j.content)); } catch (_) {}
   return { ok: true, acct: a && Array.isArray(a.trades) && Array.isArray(a.flows) ? a : null };
 }
-function posPayload() { const t = planOpen(acctGet().trades); return t ? { side: t.side >= 0 ? 1 : -1, lots: t.lots, entryD: t.entryD, entryPx: t.entryPx, contract: t.contract || (D.contracts[autoKey()] || {}).symbol || null } : { flat: true }; }
+function posPayload() { const t = planOpen(acctGet().trades); return t ? { side: t.side >= 0 ? 1 : -1, lots: t.lots, entryD: t.entryD, entryPx: t.entryPx, entry0: t.entry0 > 0 ? t.entry0 : t.entryPx, contract: t.contract || (D.contracts[autoKey()] || {}).symbol || null } : { flat: true }; }
 async function cloudPushPos() {
   const want = posPayload(); let sha, cur = null;
   const r = await ghApi('GET', 'data/position.json');

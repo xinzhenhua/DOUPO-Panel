@@ -57,12 +57,13 @@ function tradeClose(latest, prices, nowMs) {
   return { key, symbol: sym || null, px: map.get(d), d };
 }
 
-/* 持仓文件：{side:1|-1, lots, entryD, entryPx}；flat:true 或缺字段 = 空仓 */
+/* 持仓文件：{side:1|-1, lots, entryD, entryPx, entry0?}；flat:true 或缺字段 = 空仓。entry0 是第一笔成交价，加仓后 entryPx 是均价。 */
 function normPosition(p) {
   if (!p || p.flat) return null;
   const side = +p.side >= 0 ? (+p.side === 0 ? 0 : 1) : -1, lots = +p.lots, px = +p.entryPx, d = String(p.entryD || '').slice(0, 10);
   if (!side || !(lots >= 1) || !(px > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return null;
-  return { side, lots, entryPx: px, entryD: d };
+  const e0 = +p.entry0;
+  return { side, lots, entryPx: px, entryD: d, entry0: e0 > 0 ? e0 : px };
 }
 
 function compute(dataDir, opts) {
