@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T18:41:12.503362+00:00",
+  "generatedAt": "2026-12-30T19:53:41.892049+00:00",
   "cbotPrice": {
     "available": false,
     "reason": "数据解析失败: 'close'",
@@ -17,16 +17,16 @@
                 "fullExchangeName": "CBOT",
                 "instrumentType": "FUTURE",
                 "firstTradeDate": 958363200,
-                "regularMarketTime": 1798653862,
+                "regularMarketTime": 1798657495,
                 "hasPrePostMarketData": false,
                 "gmtoffset": -18000,
                 "timezone": "EST",
                 "exchangeTimezoneName": "America/New_York",
-                "regularMarketPrice": 340.9,
-                "regularMarketChangePercent": 0.059,
-                "fulldayPrice": 340.9,
-                "fulldayChange": 0.2,
-                "fulldayChangePercent": 0.059,
+                "regularMarketPrice": 342.2,
+                "regularMarketChangePercent": 0.44,
+                "fulldayPrice": 342.2,
+                "fulldayChange": 1.5,
+                "fulldayChangePercent": 0.44,
                 "fiftyTwoWeekHigh": 377.6,
                 "fiftyTwoWeekLow": 286.4,
                 "longName": "Soybean Meal Futures",
@@ -36,20 +36,20 @@
                 "currentTradingPeriod": {
                   "pre": {
                     "timezone": "EST",
-                    "end": 1798606800,
                     "start": 1798606800,
+                    "end": 1798606800,
                     "gmtoffset": -18000
                   },
                   "regular": {
                     "timezone": "EST",
-                    "end": 1798693140,
                     "start": 1798606800,
+                    "end": 1798693140,
                     "gmtoffset": -18000
                   },
                   "post": {
                     "timezone": "EST",
-                    "end": 1798693140,
                     "start": 1798693140,
+                    "end": 1798693140,
                     "gmtoffset": -18000
                   }
                 },
@@ -244,7 +244,10 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    }
+    },
+    "carried": true,
+    "carriedReason": "搜索结果为空(最近21天内没有匹配的文章)",
+    "carriedFrom": "2026-12-30T18:41:12.503362+00:00"
   },
   "mysteelRmSpread": {
     "available": true,
@@ -306,10 +309,7 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    },
-    "carried": true,
-    "carriedReason": "搜索结果为空(最近35天内没有匹配的文章)",
-    "carriedFrom": "2026-12-30T17:57:56.007095+00:00"
+    }
   },
   "mysteelMealStock": {
     "available": true,
@@ -449,7 +449,10 @@
       "cohort": null,
       "sparse": "样本不连续：跨1078天应有约155期，实际只有50期(32%)",
       "window": null
-    }
+    },
+    "carried": true,
+    "carriedReason": "搜索结果为空(最近一年内没有匹配的文章)",
+    "carriedFrom": "2026-12-30T18:41:12.503362+00:00"
   },
   "mysteelMealStu": {
     "available": true,
@@ -477,7 +480,7 @@
     "trend": null,
     "weeklyCheck": null,
     "date": "2026-12-01",
-    "articleAgeDays": 29,
+    "articleAgeDays": 30,
     "articleTitle": "Mysteel：全国豆粕供需平衡表（2026年11月）",
     "bodiesFetched": 2,
     "source": "Mysteel文章(全国豆粕供需平衡表)",
@@ -505,10 +508,7 @@
       },
       "sparse": null,
       "window": null
-    },
-    "carried": true,
-    "carriedReason": "搜索结果为空(最近一年内没有匹配的文章)",
-    "carriedFrom": "2026-12-30T15:08:46.485364+00:00"
+    }
   },
   "mysteelFeedDays": {
     "available": true,
@@ -835,7 +835,7 @@
       "window": null
     },
     "carried": true,
-    "carriedReason": "只找到了较旧的月度数据(最新一期是2026年8月)，已超出允许的滞后范围(今天的上个月是2026年11月，只接受2026年11月和2026年10月)，为避免把旧数据当成最新值，不采用",
+    "carriedReason": "搜索结果为空(最近一年内没有匹配的文章)",
     "carriedFrom": "2026-10-30T19:55:56.873457+00:00"
   },
   "mysteelReserveAuction": {
@@ -985,7 +985,10 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    }
+    },
+    "carried": true,
+    "carriedReason": "搜索结果为空(最近一年内没有匹配的文章)",
+    "carriedFrom": "2026-12-30T18:41:12.503362+00:00"
   },
   "cftcManagedMoney": {
     "available": true,
@@ -2349,6 +2352,7 @@
           "lon": -89.094,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-89.094%2C+%22y%22%3A+42.2711%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
+          "error": "HTTP 502: Bad Gateway",
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point1": {
@@ -23522,11 +23526,12 @@
     }
   },
   "carriedKeys": [
-    "mysteelArrivalForecast",
     "mysteelFeedDays",
-    "mysteelMealStu",
+    "mysteelMealStock",
+    "mysteelPoultryProfit",
     "mysteelReserveAuction",
     "mysteelSoyImport",
-    "ndrcPoultryProfit"
+    "ndrcPoultryProfit",
+    "sowInventory"
   ]
 }
