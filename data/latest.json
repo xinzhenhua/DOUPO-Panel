@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T20:42:15.051669+00:00",
+  "generatedAt": "2026-12-30T21:17:15.415029+00:00",
   "cbotPrice": {
     "available": false,
     "reason": "数据解析失败: 'close'",
@@ -511,10 +511,7 @@
       },
       "sparse": null,
       "window": null
-    },
-    "carried": true,
-    "carriedReason": "搜索结果为空(最近一年内没有匹配的文章)",
-    "carriedFrom": "2026-12-30T19:53:41.892049+00:00"
+    }
   },
   "mysteelFeedDays": {
     "available": true,
@@ -658,7 +655,7 @@
       "window": null
     },
     "carried": true,
-    "carriedReason": "只找到了较旧的月度数据(最新一期是2026年8月)，已超出允许的滞后范围(今天的上个月是2026年11月，只接受2026年11月和2026年10月)，为避免把旧数据当成最新值，不采用",
+    "carriedReason": "搜索结果为空(最近一年内没有匹配的文章)",
     "carriedFrom": "2026-10-30T19:55:56.873457+00:00"
   },
   "mysteelReserveAuction": {
@@ -700,7 +697,7 @@
       "window": null
     },
     "carried": true,
-    "carriedReason": "搜索结果为空(最近一年内没有匹配的文章)",
+    "carriedReason": "最近一次拍卖是51天前(2026-11-10)，超过45天的新鲜度限制，可能国储已暂停拍卖；为避免把旧数据当成最近一次，不采用",
     "carriedFrom": "2026-12-25T15:59:31.471349+00:00"
   },
   "spotBasis": {
@@ -791,8 +788,7 @@
     "articleTitle": "Mysteel解读：季节性脉冲难改宽松格局，生猪市场低位磨底是否延续",
     "quartersSeen": [
       "2026年三季度末",
-      "2026年二季度末",
-      "2026年一季度末"
+      "2026年二季度末"
     ],
     "source": "Mysteel文章(能繁母猪存栏，季度末数据)",
     "sourceUrl": "https://ncp.mysteel.com/a/26120118/6E408A4D51EE89EF.html",
@@ -2077,12 +2073,6 @@
             "forecastDate": "11/30/2026"
           },
           {
-            "outlook": "No_Drought",
-            "outlookLabel": "预计无旱",
-            "targetPeriod": "Dec 2026",
-            "forecastDate": "11/30/2026"
-          },
-          {
             "outlook": "Persistence",
             "outlookLabel": "干旱持续",
             "targetPeriod": "Dec 2026",
@@ -2095,16 +2085,16 @@
             "forecastDate": "11/30/2026"
           }
         ],
-        "totalPoints": 8,
+        "totalPoints": 7,
         "worseningCount": 2,
-        "worseningPct": 25.0,
+        "worseningPct": 28.6,
         "dominantOutlook": "No_Drought",
         "dominantOutlookLabel": "预计无旱",
         "targetPeriod": "Dec 2026"
       }
     },
-    "avgWorseningPct": 29.9,
-    "simpleWorseningPct": 29.2,
+    "avgWorseningPct": 30.0,
+    "simpleWorseningPct": 29.5,
     "overallSignal": 1,
     "source": "NOAA/CPC 月度干旱展望（专家研判，综合ENSO/季节性降雨规律等因素，每州8点采样，按种植面积加权）",
     "sourceUrl": "https://www.cpc.ncep.noaa.gov/products/expert_assessment/mdo_summary.php",
@@ -2774,7 +2764,7 @@
           "lon": -88.7879,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-88.7879%2C+%22y%22%3A+43.7844%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
+          "rawSnippet": "{\"error\":{\"code\":500,\"message\":\"com/esri/discovery/DiscoveryMessageCode\",\"details\":[]}}"
         },
         "point4": {
           "lat": 43.0389,
@@ -23348,7 +23338,6 @@
   "carriedKeys": [
     "mysteelArrivalForecast",
     "mysteelCrushRate",
-    "mysteelMealStu",
     "mysteelPoultryProfit",
     "mysteelReserveAuction",
     "mysteelSoyImport",
