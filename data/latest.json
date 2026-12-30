@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T20:13:34.070559+00:00",
+  "generatedAt": "2026-12-30T20:42:15.051669+00:00",
   "cbotPrice": {
     "available": false,
     "reason": "数据解析失败: 'close'",
@@ -17,16 +17,16 @@
                 "fullExchangeName": "CBOT",
                 "instrumentType": "FUTURE",
                 "firstTradeDate": 958363200,
-                "regularMarketTime": 1798657495,
+                "regularMarketTime": 1798658399,
                 "hasPrePostMarketData": false,
                 "gmtoffset": -18000,
                 "timezone": "EST",
                 "exchangeTimezoneName": "America/New_York",
-                "regularMarketPrice": 342.2,
-                "regularMarketChangePercent": 0.44,
-                "fulldayPrice": 342.2,
-                "fulldayChange": 1.5,
-                "fulldayChangePercent": 0.44,
+                "regularMarketPrice": 342.3,
+                "regularMarketChangePercent": 0.47,
+                "fulldayPrice": 342.3,
+                "fulldayChange": 1.6,
+                "fulldayChangePercent": 0.47,
                 "fiftyTwoWeekHigh": 377.6,
                 "fiftyTwoWeekLow": 286.4,
                 "longName": "Soybean Meal Futures",
@@ -36,20 +36,20 @@
                 "currentTradingPeriod": {
                   "pre": {
                     "timezone": "EST",
-                    "end": 1798606800,
                     "start": 1798606800,
+                    "end": 1798606800,
                     "gmtoffset": -18000
                   },
                   "regular": {
                     "timezone": "EST",
-                    "end": 1798693140,
                     "start": 1798606800,
+                    "end": 1798693140,
                     "gmtoffset": -18000
                   },
                   "post": {
                     "timezone": "EST",
-                    "end": 1798693140,
                     "start": 1798693140,
+                    "end": 1798693140,
                     "gmtoffset": -18000
                   }
                 },
@@ -177,7 +177,10 @@
         "enough": true,
         "minN": 20
       }
-    }
+    },
+    "carried": true,
+    "carriedReason": "搜索结果为空(最近14天内没有匹配的快讯)",
+    "carriedFrom": "2026-12-30T20:13:34.070559+00:00"
   },
   "ndrcPoultryProfit": {
     "available": true,
@@ -244,7 +247,10 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    }
+    },
+    "carried": true,
+    "carriedReason": "搜索结果为空(最近21天内没有匹配的文章)",
+    "carriedFrom": "2026-12-30T20:13:34.070559+00:00"
   },
   "mysteelRmSpread": {
     "available": true,
@@ -277,10 +283,7 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    },
-    "carried": true,
-    "carriedReason": "搜索结果为空(最近7天内没有匹配的文章)",
-    "carriedFrom": "2026-12-30T19:53:41.892049+00:00"
+    }
   },
   "mysteelArrivalForecast": {
     "available": true,
@@ -309,7 +312,10 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    }
+    },
+    "carried": true,
+    "carriedReason": "搜索结果为空(最近35天内没有匹配的文章)",
+    "carriedFrom": "2026-12-30T20:13:34.070559+00:00"
   },
   "mysteelMealStock": {
     "available": true,
@@ -652,7 +658,7 @@
       "window": null
     },
     "carried": true,
-    "carriedReason": "搜索结果为空(最近一年内没有匹配的文章)",
+    "carriedReason": "只找到了较旧的月度数据(最新一期是2026年8月)，已超出允许的滞后范围(今天的上个月是2026年11月，只接受2026年11月和2026年10月)，为避免把旧数据当成最新值，不采用",
     "carriedFrom": "2026-10-30T19:55:56.873457+00:00"
   },
   "mysteelReserveAuction": {
@@ -694,7 +700,7 @@
       "window": null
     },
     "carried": true,
-    "carriedReason": "最近一次拍卖是51天前(2026-11-10)，超过45天的新鲜度限制，可能国储已暂停拍卖；为避免把旧数据当成最近一次，不采用",
+    "carriedReason": "搜索结果为空(最近一年内没有匹配的文章)",
     "carriedFrom": "2026-12-25T15:59:31.471349+00:00"
   },
   "spotBasis": {
@@ -785,7 +791,8 @@
     "articleTitle": "Mysteel解读：季节性脉冲难改宽松格局，生猪市场低位磨底是否延续",
     "quartersSeen": [
       "2026年三季度末",
-      "2026年二季度末"
+      "2026年二季度末",
+      "2026年一季度末"
     ],
     "source": "Mysteel文章(能繁母猪存栏，季度末数据)",
     "sourceUrl": "https://ncp.mysteel.com/a/26120118/6E408A4D51EE89EF.html",
@@ -807,16 +814,16 @@
   "cftcManagedMoney": {
     "available": true,
     "marketName": "SOYBEAN MEAL - CHICAGO BOARD OF TRADE",
-    "reportDate": "2026-12-21",
-    "longPositions": 143791.0,
-    "shortPositions": 20014.0,
-    "netPosition": 123777.0,
-    "longChange": -1225.0,
-    "shortChange": -1088.0,
-    "netChange": -137.0,
-    "streakWeeks": 4,
+    "reportDate": "2026-12-28",
+    "longPositions": 132150.0,
+    "shortPositions": 25937.0,
+    "netPosition": 106213.0,
+    "longChange": -11641.0,
+    "shortChange": 5923.0,
+    "netChange": -17564.0,
+    "streakWeeks": 5,
     "streakDirection": "down",
-    "historyPercentile": 89.7,
+    "historyPercentile": 83.3,
     "historyWeeksUsed": 156,
     "source": "CFTC Disaggregated COT报告(Managed Money/投机资金类别)，每周五发布，覆盖到当周二数据",
     "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm"
@@ -23242,13 +23249,13 @@
       ]
     },
     "cftc": {
-      "net": 123777.0,
-      "netChange": -137.0,
-      "streakWeeks": 4,
+      "net": 106213.0,
+      "netChange": -17564.0,
+      "streakWeeks": 5,
       "streakDirection": "down",
-      "percentile": 89.7,
+      "percentile": 83.3,
       "weeksUsed": 156,
-      "reportDate": "2026-12-21"
+      "reportDate": "2026-12-28"
     },
     "state": {
       "note": "只能判断持仓拥挤度(高盛净多头水平+CFTC管理基金净多的历史分位)。文档里'资金市'还要求的价格突破、无视基本面利空、美豆不涨豆粕涨、高盛连续N日单边增仓，目前都未判断：价格/联动需要美豆数据，'连续N日'需要龙虎榜历史(v101起每天累积，但刚开始，要攒够才能判断，见TODO.md)。",
@@ -23328,7 +23335,7 @@
       "lines": [
         "近5个交易日高盛净多-8,498手。",
         "距文档的12万手警戒线：已低于警戒线27,003手。",
-        "CFTC管理基金净多处近156周的90%分位，连续4周减少(周度数据，截至2026-12-21，未反映之后的交易日；CBOT美国市场，与国内高盛是否同向没有验证过)。",
+        "CFTC管理基金净多处近156周的83%分位，连续5周减少(周度数据，截至2026-12-28，未反映之后的交易日；CBOT美国市场，与国内高盛是否同向没有验证过)。",
         "其他外资席位：摩根大通小幅加仓(连续2日累计+7,051手)，净空48,072手(摩根大通净持仓常在零附近来回，方向意义弱)。"
       ],
       "evidence": [
@@ -23339,9 +23346,11 @@
     }
   },
   "carriedKeys": [
+    "mysteelArrivalForecast",
+    "mysteelCrushRate",
     "mysteelMealStu",
+    "mysteelPoultryProfit",
     "mysteelReserveAuction",
-    "mysteelRmSpread",
     "mysteelSoyImport",
     "ndrcPoultryProfit"
   ]
