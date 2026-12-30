@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T17:16:30.541331+00:00",
+  "generatedAt": "2026-12-30T17:57:56.007095+00:00",
   "cbotPrice": {
     "available": false,
     "reason": "数据解析失败: 'close'",
@@ -177,7 +177,10 @@
         "enough": true,
         "minN": 20
       }
-    }
+    },
+    "carried": true,
+    "carriedReason": "搜索结果为空(最近14天内没有匹配的快讯)",
+    "carriedFrom": "2026-12-30T17:16:30.541331+00:00"
   },
   "ndrcPoultryProfit": {
     "available": true,
@@ -277,10 +280,7 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    },
-    "carried": true,
-    "carriedReason": "搜索结果为空(最近7天内没有匹配的文章)",
-    "carriedFrom": "2026-12-30T16:31:05.762047+00:00"
+    }
   },
   "mysteelArrivalForecast": {
     "available": true,
@@ -835,7 +835,7 @@
       "window": null
     },
     "carried": true,
-    "carriedReason": "只找到了较旧的月度数据(最新一期是2026年8月)，已超出允许的滞后范围(今天的上个月是2026年11月，只接受2026年11月和2026年10月)，为避免把旧数据当成最新值，不采用",
+    "carriedReason": "搜索结果为空(最近一年内没有匹配的文章)",
     "carriedFrom": "2026-10-30T19:55:56.873457+00:00"
   },
   "mysteelReserveAuction": {
@@ -877,7 +877,7 @@
       "window": null
     },
     "carried": true,
-    "carriedReason": "最近一次拍卖是51天前(2026-11-10)，超过45天的新鲜度限制，可能国储已暂停拍卖；为避免把旧数据当成最近一次，不采用",
+    "carriedReason": "搜索结果为空(最近一年内没有匹配的文章)",
     "carriedFrom": "2026-12-25T15:59:31.471349+00:00"
   },
   "spotBasis": {
@@ -1040,39 +1040,8 @@
       }
     },
     "may": {
-      "available": true,
-      "contractMonth": 5,
-      "date": "2026-12-30",
-      "datesAligned": true,
-      "mealSymbol": "M2705",
-      "mealPrice": 2870.0,
-      "oilSymbol": "Y2705",
-      "oilPrice": 8143.0,
-      "beanSymbol": "B2705",
-      "beanPrice": 3562.0,
-      "grossMargin": 197.4,
-      "yieldMeal": 0.785,
-      "yieldOil": 0.185,
-      "source": "DCE豆粕/豆油/豆二盘面价格(新浪财经，经akshare获取)算出的盘面毛利，未扣加工费",
-      "history": {
-        "n": 659,
-        "minPoints": 12,
-        "asOf": "2026-12-30",
-        "since": "2018-12-03",
-        "percentile": 86.8,
-        "min": 39.0,
-        "max": 238.2,
-        "median": 142.6,
-        "seasonal": {
-          "month": 12,
-          "n": 176,
-          "percentile": 88.1,
-          "median": 119.95
-        },
-        "cohort": null,
-        "sparse": null,
-        "window": null
-      }
+      "available": false,
+      "reason": "以下合约价格缺失，无法计算压榨利润: 豆油Y2705(akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10))"
     },
     "jan": {
       "available": true,
@@ -23526,10 +23495,10 @@
     }
   },
   "carriedKeys": [
+    "mysteelCrushRate",
     "mysteelMealStock",
     "mysteelMealStu",
     "mysteelReserveAuction",
-    "mysteelRmSpread",
     "mysteelSoyImport",
     "ndrcPoultryProfit",
     "sowInventory"
