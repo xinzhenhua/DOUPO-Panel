@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T17:57:56.007095+00:00",
+  "generatedAt": "2026-12-30T18:41:12.503362+00:00",
   "cbotPrice": {
     "available": false,
     "reason": "数据解析失败: 'close'",
@@ -17,16 +17,16 @@
                 "fullExchangeName": "CBOT",
                 "instrumentType": "FUTURE",
                 "firstTradeDate": 958363200,
-                "regularMarketTime": 1798650281,
+                "regularMarketTime": 1798653862,
                 "hasPrePostMarketData": false,
                 "gmtoffset": -18000,
                 "timezone": "EST",
                 "exchangeTimezoneName": "America/New_York",
-                "regularMarketPrice": 339.1,
-                "regularMarketChangePercent": -0.47,
-                "fulldayPrice": 339.1,
-                "fulldayChange": -1.6,
-                "fulldayChangePercent": -0.47,
+                "regularMarketPrice": 340.9,
+                "regularMarketChangePercent": 0.059,
+                "fulldayPrice": 340.9,
+                "fulldayChange": 0.2,
+                "fulldayChangePercent": 0.059,
                 "fiftyTwoWeekHigh": 377.6,
                 "fiftyTwoWeekLow": 286.4,
                 "longName": "Soybean Meal Futures",
@@ -177,10 +177,7 @@
         "enough": true,
         "minN": 20
       }
-    },
-    "carried": true,
-    "carriedReason": "搜索结果为空(最近14天内没有匹配的快讯)",
-    "carriedFrom": "2026-12-30T17:16:30.541331+00:00"
+    }
   },
   "ndrcPoultryProfit": {
     "available": true,
@@ -309,7 +306,10 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    }
+    },
+    "carried": true,
+    "carriedReason": "搜索结果为空(最近35天内没有匹配的文章)",
+    "carriedFrom": "2026-12-30T17:57:56.007095+00:00"
   },
   "mysteelMealStock": {
     "available": true,
@@ -449,10 +449,7 @@
       "cohort": null,
       "sparse": "样本不连续：跨1078天应有约155期，实际只有50期(32%)",
       "window": null
-    },
-    "carried": true,
-    "carriedReason": "搜索结果为空(最近一年内没有匹配的文章)",
-    "carriedFrom": "2026-12-30T16:31:05.762047+00:00"
+    }
   },
   "mysteelMealStu": {
     "available": true,
@@ -792,7 +789,10 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    }
+    },
+    "carried": true,
+    "carriedReason": "搜索结果为空(最近一年内没有匹配的文章)",
+    "carriedFrom": "2026-12-30T17:57:56.007095+00:00"
   },
   "mysteelSoyImport": {
     "available": true,
@@ -835,7 +835,7 @@
       "window": null
     },
     "carried": true,
-    "carriedReason": "搜索结果为空(最近一年内没有匹配的文章)",
+    "carriedReason": "只找到了较旧的月度数据(最新一期是2026年8月)，已超出允许的滞后范围(今天的上个月是2026年11月，只接受2026年11月和2026年10月)，为避免把旧数据当成最新值，不采用",
     "carriedFrom": "2026-10-30T19:55:56.873457+00:00"
   },
   "mysteelReserveAuction": {
@@ -931,20 +931,20 @@
   },
   "hogRatio": {
     "available": true,
-    "value": 4.14,
-    "date": "2026-12-30",
-    "pigPrice": 9.55,
-    "cornPricePerTon": 2306.0,
-    "pigLatestDate": "2026-12-30",
-    "cornLatestDate": "2026-12-30",
+    "value": 4.1,
+    "date": "2026-12-31",
+    "pigPrice": 9.38,
+    "cornPricePerTon": 2286.0,
+    "pigLatestDate": "2026-12-31",
+    "cornLatestDate": "2026-12-31",
     "source": "玄田数据(中国养猪网)：外三元生猪价格÷玉米价格，自行计算",
     "sourceUrl": "https://zhujia.zhuwang.com.cn",
     "history": {
-      "n": 449,
+      "n": 450,
       "minPoints": 12,
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "since": "2025-10-07",
-      "percentile": 26.7,
+      "percentile": 23.3,
       "min": 3.65,
       "max": 5.68,
       "median": 4.42,
@@ -968,8 +968,7 @@
     "articleTitle": "Mysteel解读：季节性脉冲难改宽松格局，生猪市场低位磨底是否延续",
     "quartersSeen": [
       "2026年三季度末",
-      "2026年二季度末",
-      "2026年一季度末"
+      "2026年二季度末"
     ],
     "source": "Mysteel文章(能繁母猪存栏，季度末数据)",
     "sourceUrl": "https://ncp.mysteel.com/a/26120118/6E408A4D51EE89EF.html",
@@ -986,10 +985,7 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    },
-    "carried": true,
-    "carriedReason": "搜索结果为空(最近一年内没有匹配的文章)",
-    "carriedFrom": "2026-12-30T15:08:46.485364+00:00"
+    }
   },
   "cftcManagedMoney": {
     "available": true,
@@ -1040,8 +1036,39 @@
       }
     },
     "may": {
-      "available": false,
-      "reason": "以下合约价格缺失，无法计算压榨利润: 豆油Y2705(akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10))"
+      "available": true,
+      "contractMonth": 5,
+      "date": "2026-12-30",
+      "datesAligned": true,
+      "mealSymbol": "M2705",
+      "mealPrice": 2870.0,
+      "oilSymbol": "Y2705",
+      "oilPrice": 8143.0,
+      "beanSymbol": "B2705",
+      "beanPrice": 3562.0,
+      "grossMargin": 197.4,
+      "yieldMeal": 0.785,
+      "yieldOil": 0.185,
+      "source": "DCE豆粕/豆油/豆二盘面价格(新浪财经，经akshare获取)算出的盘面毛利，未扣加工费",
+      "history": {
+        "n": 659,
+        "minPoints": 12,
+        "asOf": "2026-12-30",
+        "since": "2018-12-03",
+        "percentile": 86.8,
+        "min": 39.0,
+        "max": 238.2,
+        "median": 142.6,
+        "seasonal": {
+          "month": 12,
+          "n": 176,
+          "percentile": 88.1,
+          "median": 119.95
+        },
+        "cohort": null,
+        "sparse": null,
+        "window": null
+      }
     },
     "jan": {
       "available": true,
@@ -23495,12 +23522,11 @@
     }
   },
   "carriedKeys": [
-    "mysteelCrushRate",
-    "mysteelMealStock",
+    "mysteelArrivalForecast",
+    "mysteelFeedDays",
     "mysteelMealStu",
     "mysteelReserveAuction",
     "mysteelSoyImport",
-    "ndrcPoultryProfit",
-    "sowInventory"
+    "ndrcPoultryProfit"
   ]
 }
