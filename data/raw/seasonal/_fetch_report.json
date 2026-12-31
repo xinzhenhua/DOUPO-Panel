@@ -1,5 +1,5 @@
 {
- "runAt": "2026-12-31 14:49 UTC",
+ "runAt": "2026-12-31 15:13 UTC",
  "jiangsu": {
   "ok": true,
   "windows": [
@@ -430,7 +430,7 @@
   "firstDay": null,
   "lastDay": null,
   "noDataSamples": [
-   "M2705 2026-12-25: 新浪返回的多/空榜为空(该日期/合约无数据)"
+   "M2705 2026-12-25: ReadTimeout: HTTPSConnectionPool(host='vip.stock.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)"
   ],
   "source": "sina",
   "planned": 8
@@ -438,26 +438,27 @@
  "spot_daily": {
   "ok": true,
   "candidates": [
+   "2026-12-31",
    "2026-12-30",
    "2026-12-29",
-   "2026-12-28",
-   "2026-12-25"
+   "2026-12-28"
   ],
-  "fetched": [],
+  "fetched": [
+   "2026-12-31"
+  ],
   "failed": {},
   "alreadyHad": [
    "2026-12-30",
    "2026-12-29",
-   "2026-12-28",
-   "2026-12-25"
+   "2026-12-28"
   ]
  },
  "refresh": {
   "main": {
    "ok": true,
-   "rows": 5353,
+   "rows": 5354,
    "first": "2005-01-04",
-   "last": "2026-12-30"
+   "last": "2026-12-31"
   },
   "contracts": {
    "ok": true,
@@ -488,37 +489,37 @@
    "RM0": {
     "ok": true,
     "name": "菜粕",
-    "rows": 3396,
+    "rows": 3397,
     "first": "2012-12-28",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "Y0": {
     "ok": true,
     "name": "豆油",
-    "rows": 5096,
+    "rows": 5097,
     "first": "2006-01-09",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "P0": {
     "ok": true,
     "name": "棕榈油",
-    "rows": 4664,
+    "rows": 4665,
     "first": "2007-10-29",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "C0": {
     "ok": true,
     "name": "玉米",
-    "rows": 5347,
+    "rows": 5348,
     "first": "2005-01-04",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "A0": {
     "ok": true,
     "name": "豆一",
-    "rows": 5350,
+    "rows": 5351,
     "first": "2005-01-04",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    }
   }
  }
