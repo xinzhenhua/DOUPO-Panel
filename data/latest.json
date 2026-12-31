@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T01:07:53.224635+00:00",
+  "generatedAt": "2026-12-31T02:07:35.778833+00:00",
   "cbotPrice": {
     "available": false,
     "reason": "数据解析失败: 'close'",
@@ -17,13 +17,13 @@
                 "fullExchangeName": "CBOT",
                 "instrumentType": "FUTURE",
                 "firstTradeDate": 958363200,
-                "regularMarketTime": 1798658399,
+                "regularMarketTime": 1798679068,
                 "hasPrePostMarketData": false,
                 "gmtoffset": -18000,
                 "timezone": "EST",
                 "exchangeTimezoneName": "America/New_York",
-                "regularMarketPrice": 342.3,
-                "fulldayPrice": 342.3,
+                "regularMarketPrice": 341.9,
+                "fulldayPrice": 341.9,
                 "fiftyTwoWeekHigh": 377.6,
                 "fiftyTwoWeekLow": 286.4,
                 "longName": "Soybean Meal Futures",
@@ -2280,7 +2280,6 @@
           "lon": -96.4058,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-96.4058%2C+%22y%22%3A+42.4966%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "error": "HTTP 503: Service Unavailable",
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point1": {
@@ -2309,7 +2308,6 @@
           "lon": -93.625,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-93.625%2C+%22y%22%3A+41.5868%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "error": "HTTP 504: Gateway Time-out",
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point5": {
@@ -3733,15 +3731,6 @@
     "symbol": "M2709",
     "totalBarsReturned": 180,
     "bars": [
-      {
-        "datetime": "2026-11-19 11:15:00",
-        "open": 2907.0,
-        "high": 2908.0,
-        "low": 2900.0,
-        "close": 2903.0,
-        "volume": 23.0,
-        "hold": 317389.0
-      },
       {
         "datetime": "2026-11-19 14:15:00",
         "open": 2903.0,
@@ -5347,11 +5336,20 @@
       {
         "datetime": "2026-12-31 10:00:00",
         "open": 2985.0,
-        "high": 2994.0,
+        "high": 2998.0,
         "low": 2984.0,
         "close": 2993.0,
-        "volume": 3379.0,
-        "hold": 512156.0
+        "volume": 1689.0,
+        "hold": 511292.0
+      },
+      {
+        "datetime": "2026-12-31 11:15:00",
+        "open": 2993.0,
+        "high": 2995.0,
+        "low": 2992.0,
+        "close": 2995.0,
+        "volume": 3.0,
+        "hold": 511325.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -5361,42 +5359,6 @@
     "symbol": "M2709",
     "totalBarsReturned": 300,
     "bars": [
-      {
-        "datetime": "2026-12-14 09:15:00",
-        "open": 3008.0,
-        "high": 3019.0,
-        "low": 3005.0,
-        "close": 3014.0,
-        "volume": 34864.0,
-        "hold": 348836.0
-      },
-      {
-        "datetime": "2026-12-14 09:30:00",
-        "open": 3014.0,
-        "high": 3024.0,
-        "low": 3013.0,
-        "close": 3019.0,
-        "volume": 5394.0,
-        "hold": 349205.0
-      },
-      {
-        "datetime": "2026-12-14 09:45:00",
-        "open": 3019.0,
-        "high": 3020.0,
-        "low": 3007.0,
-        "close": 3009.0,
-        "volume": 3376.0,
-        "hold": 350129.0
-      },
-      {
-        "datetime": "2026-12-14 10:00:00",
-        "open": 3009.0,
-        "high": 3013.0,
-        "low": 3008.0,
-        "close": 3008.0,
-        "volume": 658.0,
-        "hold": 351865.0
-      },
       {
         "datetime": "2026-12-14 10:15:00",
         "open": 3008.0,
@@ -8055,11 +8017,47 @@
       {
         "datetime": "2026-12-31 09:15:00",
         "open": 2985.0,
-        "high": 2994.0,
+        "high": 2995.0,
         "low": 2984.0,
+        "close": 2994.0,
+        "volume": 4833.0,
+        "hold": 511667.0
+      },
+      {
+        "datetime": "2026-12-31 09:30:00",
+        "open": 2994.0,
+        "high": 2997.0,
+        "low": 2993.0,
+        "close": 2996.0,
+        "volume": 4230.0,
+        "hold": 511075.0
+      },
+      {
+        "datetime": "2026-12-31 09:45:00",
+        "open": 2996.0,
+        "high": 2998.0,
+        "low": 2993.0,
+        "close": 2995.0,
+        "volume": 479.0,
+        "hold": 511220.0
+      },
+      {
+        "datetime": "2026-12-31 10:00:00",
+        "open": 2995.0,
+        "high": 2998.0,
+        "low": 2992.0,
         "close": 2993.0,
-        "volume": 3379.0,
-        "hold": 512156.0
+        "volume": 1194.0,
+        "hold": 511292.0
+      },
+      {
+        "datetime": "2026-12-31 10:15:00",
+        "open": 2993.0,
+        "high": 2995.0,
+        "low": 2992.0,
+        "close": 2995.0,
+        "volume": 3.0,
+        "hold": 511325.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -9617,15 +9615,6 @@
     "symbol": "M2705",
     "totalBarsReturned": 180,
     "bars": [
-      {
-        "datetime": "2026-11-19 11:15:00",
-        "open": 2799.0,
-        "high": 2805.0,
-        "low": 2786.0,
-        "close": 2794.0,
-        "volume": 13779.0,
-        "hold": 1158559.0
-      },
       {
         "datetime": "2026-11-19 14:15:00",
         "open": 2795.0,
@@ -11231,11 +11220,20 @@
       {
         "datetime": "2026-12-31 10:00:00",
         "open": 2866.0,
-        "high": 2877.0,
+        "high": 2882.0,
         "low": 2864.0,
-        "close": 2876.0,
-        "volume": 3591.0,
-        "hold": 2060899.0
+        "close": 2874.0,
+        "volume": 9415.0,
+        "hold": 2053288.0
+      },
+      {
+        "datetime": "2026-12-31 11:15:00",
+        "open": 2875.0,
+        "high": 2877.0,
+        "low": 2873.0,
+        "close": 2877.0,
+        "volume": 89.0,
+        "hold": 2052789.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -11245,42 +11243,6 @@
     "symbol": "M2705",
     "totalBarsReturned": 300,
     "bars": [
-      {
-        "datetime": "2026-12-14 09:15:00",
-        "open": 2899.0,
-        "high": 2908.0,
-        "low": 2896.0,
-        "close": 2905.0,
-        "volume": 126650.0,
-        "hold": 1689398.0
-      },
-      {
-        "datetime": "2026-12-14 09:30:00",
-        "open": 2905.0,
-        "high": 2913.0,
-        "low": 2904.0,
-        "close": 2905.0,
-        "volume": 43271.0,
-        "hold": 1696832.0
-      },
-      {
-        "datetime": "2026-12-14 09:45:00",
-        "open": 2906.0,
-        "high": 2907.0,
-        "low": 2892.0,
-        "close": 2893.0,
-        "volume": 55641.0,
-        "hold": 1702977.0
-      },
-      {
-        "datetime": "2026-12-14 10:00:00",
-        "open": 2893.0,
-        "high": 2897.0,
-        "low": 2891.0,
-        "close": 2892.0,
-        "volume": 15663.0,
-        "hold": 1705747.0
-      },
       {
         "datetime": "2026-12-14 10:15:00",
         "open": 2893.0,
@@ -13939,11 +13901,47 @@
       {
         "datetime": "2026-12-31 09:15:00",
         "open": 2866.0,
-        "high": 2877.0,
+        "high": 2878.0,
         "low": 2864.0,
-        "close": 2876.0,
-        "volume": 3591.0,
-        "hold": 2060899.0
+        "close": 2877.0,
+        "volume": 51149.0,
+        "hold": 2060361.0
+      },
+      {
+        "datetime": "2026-12-31 09:30:00",
+        "open": 2877.0,
+        "high": 2881.0,
+        "low": 2876.0,
+        "close": 2879.0,
+        "volume": 46858.0,
+        "hold": 2053995.0
+      },
+      {
+        "datetime": "2026-12-31 09:45:00",
+        "open": 2878.0,
+        "high": 2880.0,
+        "low": 2876.0,
+        "close": 2878.0,
+        "volume": 19373.0,
+        "hold": 2053767.0
+      },
+      {
+        "datetime": "2026-12-31 10:00:00",
+        "open": 2877.0,
+        "high": 2882.0,
+        "low": 2874.0,
+        "close": 2874.0,
+        "volume": 9415.0,
+        "hold": 2053288.0
+      },
+      {
+        "datetime": "2026-12-31 10:15:00",
+        "open": 2875.0,
+        "high": 2877.0,
+        "low": 2873.0,
+        "close": 2877.0,
+        "volume": 89.0,
+        "hold": 2052789.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -16272,15 +16270,6 @@
     "totalBarsReturned": 180,
     "bars": [
       {
-        "datetime": "2026-11-19 11:15:00",
-        "open": 3063.0,
-        "high": 3074.0,
-        "low": 3041.0,
-        "close": 3048.0,
-        "volume": 269451.0,
-        "hold": 1885668.0
-      },
-      {
         "datetime": "2026-11-19 14:15:00",
         "open": 3048.0,
         "high": 3075.0,
@@ -17887,9 +17876,18 @@
         "open": 3073.0,
         "high": 3078.0,
         "low": 3072.0,
-        "close": 3076.0,
-        "volume": 72.0,
-        "hold": 25562.0
+        "close": 3073.0,
+        "volume": 20.0,
+        "hold": 24062.0
+      },
+      {
+        "datetime": "2026-12-31 11:15:00",
+        "open": 3073.0,
+        "high": 3076.0,
+        "low": 3073.0,
+        "close": 3074.0,
+        "volume": 90.0,
+        "hold": 23808.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
@@ -17899,42 +17897,6 @@
     "symbol": "M2701",
     "totalBarsReturned": 300,
     "bars": [
-      {
-        "datetime": "2026-12-14 09:15:00",
-        "open": 3147.0,
-        "high": 3155.0,
-        "low": 3144.0,
-        "close": 3149.0,
-        "volume": 50531.0,
-        "hold": 1029812.0
-      },
-      {
-        "datetime": "2026-12-14 09:30:00",
-        "open": 3149.0,
-        "high": 3155.0,
-        "low": 3146.0,
-        "close": 3147.0,
-        "volume": 29094.0,
-        "hold": 1024781.0
-      },
-      {
-        "datetime": "2026-12-14 09:45:00",
-        "open": 3147.0,
-        "high": 3149.0,
-        "low": 3133.0,
-        "close": 3136.0,
-        "volume": 38902.0,
-        "hold": 1022352.0
-      },
-      {
-        "datetime": "2026-12-14 10:00:00",
-        "open": 3135.0,
-        "high": 3139.0,
-        "low": 3135.0,
-        "close": 3136.0,
-        "volume": 14357.0,
-        "hold": 1019508.0
-      },
       {
         "datetime": "2026-12-14 10:15:00",
         "open": 3136.0,
@@ -20595,9 +20557,45 @@
         "open": 3073.0,
         "high": 3078.0,
         "low": 3072.0,
-        "close": 3076.0,
-        "volume": 72.0,
-        "hold": 25562.0
+        "close": 3075.0,
+        "volume": 2.0,
+        "hold": 25535.0
+      },
+      {
+        "datetime": "2026-12-31 09:30:00",
+        "open": 3075.0,
+        "high": 3078.0,
+        "low": 3074.0,
+        "close": 3077.0,
+        "volume": 2.0,
+        "hold": 24853.0
+      },
+      {
+        "datetime": "2026-12-31 09:45:00",
+        "open": 3077.0,
+        "high": 3078.0,
+        "low": 3074.0,
+        "close": 3075.0,
+        "volume": 110.0,
+        "hold": 24546.0
+      },
+      {
+        "datetime": "2026-12-31 10:00:00",
+        "open": 3075.0,
+        "high": 3077.0,
+        "low": 3073.0,
+        "close": 3073.0,
+        "volume": 20.0,
+        "hold": 24062.0
+      },
+      {
+        "datetime": "2026-12-31 10:15:00",
+        "open": 3073.0,
+        "high": 3076.0,
+        "low": 3073.0,
+        "close": 3074.0,
+        "volume": 90.0,
+        "hold": 23808.0
       }
     ],
     "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
