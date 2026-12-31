@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T13:07:36.397759+00:00",
+  "generatedAt": "2026-12-31T13:28:25.423804+00:00",
   "cbotPrice": {
     "available": false,
     "reason": "数据解析失败: 'close'",
@@ -17,13 +17,16 @@
                 "fullExchangeName": "CBOT",
                 "instrumentType": "FUTURE",
                 "firstTradeDate": 958363200,
-                "regularMarketTime": 1798718688,
+                "regularMarketTime": 1798722240,
                 "hasPrePostMarketData": false,
                 "gmtoffset": -18000,
                 "timezone": "EST",
                 "exchangeTimezoneName": "America/New_York",
-                "regularMarketPrice": 342.6,
-                "fulldayPrice": 342.6,
+                "regularMarketPrice": 343.1,
+                "regularMarketChangePercent": 0.117,
+                "fulldayPrice": 343.1,
+                "fulldayChange": 0.4,
+                "fulldayChangePercent": 0.117,
                 "fiftyTwoWeekHigh": 377.6,
                 "fiftyTwoWeekLow": 286.4,
                 "longName": "Soybean Meal Futures",
@@ -33,20 +36,20 @@
                 "currentTradingPeriod": {
                   "pre": {
                     "timezone": "EST",
-                    "start": 1798693200,
                     "end": 1798693200,
+                    "start": 1798693200,
                     "gmtoffset": -18000
                   },
                   "regular": {
                     "timezone": "EST",
-                    "start": 1798693200,
                     "end": 1798779540,
+                    "start": 1798693200,
                     "gmtoffset": -18000
                   },
                   "post": {
                     "timezone": "EST",
-                    "start": 1798779540,
                     "end": 1798779540,
+                    "start": 1798779540,
                     "gmtoffset": -18000
                   }
                 },
@@ -22345,23 +22348,23 @@
   "exportSales": {
     "available": true,
     "commodity": "Soybeans(大豆)",
-    "weekEnding": "2026-12-17T00:00:00",
+    "weekEnding": "2026-12-24T00:00:00",
     "marketYearUsed": 2027,
-    "dataAgeDays": 14,
+    "dataAgeDays": 7,
     "isStale": false,
-    "netSalesMT": 430625,
-    "prevNetSalesMT": 1041032,
-    "avg4wNetSalesMT": 1377141,
-    "vs4wAvgPct": -68.7,
-    "wowChangePct": -58.6,
-    "shipmentsMT": 1293535,
+    "netSalesMT": 1140442,
+    "prevNetSalesMT": 430625,
+    "avg4wNetSalesMT": 1295298,
+    "vs4wAvgPct": -12.0,
+    "wowChangePct": 164.8,
+    "shipmentsMT": 1475839,
     "chinaNetSalesMT": 0,
     "unknownNetSalesMT": 0,
-    "otherNetSalesMT": 430625,
+    "otherNetSalesMT": 1140442,
     "chinaShipmentsMT": 0,
     "china4wSumMT": 0,
     "unknown4wSumMT": 0,
-    "total4wSumMT": 5181192,
+    "total4wSumMT": 4881568,
     "chinaShare4wPct": 0.0,
     "latestIsRollover": false,
     "rolloverAdjustedWeeks": [
@@ -22371,12 +22374,6 @@
     "chinaMatched": false,
     "countryNamesSeen": [],
     "recentWeeks": [
-      {
-        "weekEnding": "2026-10-29T00:00:00",
-        "netSalesMT": 1456120,
-        "chinaNetSalesMT": 0,
-        "unknownNetSalesMT": 0
-      },
       {
         "weekEnding": "2026-11-05T00:00:00",
         "netSalesMT": 1165972,
@@ -22418,23 +22415,29 @@
         "netSalesMT": 430625,
         "chinaNetSalesMT": 0,
         "unknownNetSalesMT": 0
+      },
+      {
+        "weekEnding": "2026-12-24T00:00:00",
+        "netSalesMT": 1140442,
+        "chinaNetSalesMT": 0,
+        "unknownNetSalesMT": 0
       }
     ],
     "source": "USDA-FAS ESR API",
     "sourceUrl": "https://apps.fas.usda.gov/esrqs/",
     "history": {
-      "n": 623,
+      "n": 624,
       "minPoints": 12,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-24",
       "since": "2014-10-02",
-      "percentile": 72.4,
+      "percentile": 67.8,
       "min": 19,
       "max": 11244808,
-      "median": 3326118,
+      "median": 3329246.0,
       "seasonal": {
         "month": 12,
         "n": 51,
-        "percentile": 52.9,
+        "percentile": 39.2,
         "median": 5115107
       },
       "cohort": null,
