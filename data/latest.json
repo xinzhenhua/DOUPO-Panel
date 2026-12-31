@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T20:54:42.642686+00:00",
+  "generatedAt": "2026-12-31T21:22:11.694565+00:00",
   "cbotPrice": {
     "available": false,
     "reason": "数据解析失败: 'close'",
@@ -20631,7 +20631,10 @@
         "hold": 17621.0
       }
     ],
-    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
+    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟",
+    "carried": true,
+    "carriedReason": "akshare小时K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)",
+    "carriedFrom": "2026-12-31T20:54:42.642686+00:00"
   },
   "dceM09PositionRank": {
     "available": true,
@@ -23545,6 +23548,7 @@
   "carriedKeys": [
     "mysteelReserveAuction",
     "mysteelSoyImport",
-    "ndrcPoultryProfit"
+    "ndrcPoultryProfit",
+    "dceM01Min15"
   ]
 }
