@@ -1,5 +1,5 @@
 {
- "runAt": "2026-12-31 15:13 UTC",
+ "runAt": "2026-12-31 16:42 UTC",
  "jiangsu": {
   "ok": true,
   "windows": [
@@ -419,7 +419,7 @@
  },
  "rank_auto": {
   "ok": true,
-  "written": 0,
+  "written": 1,
   "skippedExisting": 7,
   "noData": 1,
   "failed": 0,
@@ -427,13 +427,13 @@
   "stoppedByBudget": false,
   "stoppedByFailures": false,
   "firstError": null,
-  "firstDay": null,
-  "lastDay": null,
+  "firstDay": "2026-12-31",
+  "lastDay": "2026-12-31",
   "noDataSamples": [
-   "M2705 2026-12-25: ReadTimeout: HTTPSConnectionPool(host='vip.stock.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)"
+   "M2705 2026-12-25: 新浪返回的多/空榜为空(该日期/合约无数据)"
   ],
   "source": "sina",
-  "planned": 8
+  "planned": 9
  },
  "spot_daily": {
   "ok": true,
