@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T14:07:40.821058+00:00",
+  "generatedAt": "2026-12-31T14:51:44.946209+00:00",
   "cbotPrice": {
     "available": false,
     "reason": "数据解析失败: 'close'",
@@ -17,16 +17,16 @@
                 "fullExchangeName": "CBOT",
                 "instrumentType": "FUTURE",
                 "firstTradeDate": 958363200,
-                "regularMarketTime": 1798722240,
+                "regularMarketTime": 1798724695,
                 "hasPrePostMarketData": false,
                 "gmtoffset": -18000,
                 "timezone": "EST",
                 "exchangeTimezoneName": "America/New_York",
-                "regularMarketPrice": 343.1,
-                "regularMarketChangePercent": 0.117,
-                "fulldayPrice": 343.1,
-                "fulldayChange": 0.4,
-                "fulldayChangePercent": 0.117,
+                "regularMarketPrice": 343.2,
+                "regularMarketChangePercent": 0.146,
+                "fulldayPrice": 343.2,
+                "fulldayChange": 0.5,
+                "fulldayChangePercent": 0.146,
                 "fiftyTwoWeekHigh": 377.6,
                 "fiftyTwoWeekLow": 286.4,
                 "longName": "Soybean Meal Futures",
@@ -36,20 +36,20 @@
                 "currentTradingPeriod": {
                   "pre": {
                     "timezone": "EST",
-                    "end": 1798693200,
                     "start": 1798693200,
+                    "end": 1798693200,
                     "gmtoffset": -18000
                   },
                   "regular": {
                     "timezone": "EST",
-                    "end": 1798779540,
                     "start": 1798693200,
+                    "end": 1798779540,
                     "gmtoffset": -18000
                   },
                   "post": {
                     "timezone": "EST",
-                    "end": 1798779540,
                     "start": 1798779540,
+                    "end": 1798779540,
                     "gmtoffset": -18000
                   }
                 },
@@ -948,7 +948,10 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    }
+    },
+    "carried": true,
+    "carriedReason": "生猪价格(外三元)获取失败: akshare猪粮比/生猪产能接口调用失败(已重试2次): HTTPSConnectionPool(host='xt.yangzhu.vip', port=443): Max retries exceeded with url: /data/getzhujiahitsdata?ptype=1&areano=-1&datetype=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='xt.yangzhu.vip', port=443) at 0x7fd9bf972b90>, 'Connection to x",
+    "carriedFrom": "2026-12-31T14:07:40.821058+00:00"
   },
   "sowInventory": {
     "available": true,
@@ -23539,6 +23542,7 @@
     }
   },
   "carriedKeys": [
+    "hogRatio",
     "mysteelReserveAuction",
     "mysteelSoyImport",
     "ndrcPoultryProfit"
