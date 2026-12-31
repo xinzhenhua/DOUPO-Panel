@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T07:08:24.414168+00:00",
+  "generatedAt": "2026-12-31T07:53:58.385393+00:00",
   "cbotPrice": {
     "available": false,
     "reason": "数据解析失败: 'close'",
@@ -17,13 +17,13 @@
                 "fullExchangeName": "CBOT",
                 "instrumentType": "FUTURE",
                 "firstTradeDate": 958363200,
-                "regularMarketTime": 1798697067,
+                "regularMarketTime": 1798700682,
                 "hasPrePostMarketData": false,
                 "gmtoffset": -18000,
                 "timezone": "EST",
                 "exchangeTimezoneName": "America/New_York",
-                "regularMarketPrice": 343.1,
-                "fulldayPrice": 343.1,
+                "regularMarketPrice": 342.8,
+                "fulldayPrice": 342.8,
                 "fiftyTwoWeekHigh": 377.6,
                 "fiftyTwoWeekLow": 286.4,
                 "longName": "Soybean Meal Futures",
@@ -2065,6 +2065,12 @@
             "forecastDate": "11/30/2026"
           },
           {
+            "outlook": "Persistence",
+            "outlookLabel": "干旱持续",
+            "targetPeriod": "Dec 2026",
+            "forecastDate": "11/30/2026"
+          },
+          {
             "outlook": "No_Drought",
             "outlookLabel": "预计无旱",
             "targetPeriod": "Dec 2026",
@@ -2077,9 +2083,9 @@
             "forecastDate": "11/30/2026"
           }
         ],
-        "totalPoints": 7,
-        "worseningCount": 2,
-        "worseningPct": 28.6,
+        "totalPoints": 8,
+        "worseningCount": 3,
+        "worseningPct": 37.5,
         "dominantOutlook": "No_Drought",
         "dominantOutlookLabel": "预计无旱",
         "targetPeriod": "Dec 2026"
@@ -2262,8 +2268,8 @@
         "targetPeriod": "Dec 2026"
       }
     },
-    "avgWorseningPct": 29.0,
-    "simpleWorseningPct": 28.4,
+    "avgWorseningPct": 29.9,
+    "simpleWorseningPct": 29.2,
     "overallSignal": 1,
     "source": "NOAA/CPC 月度干旱展望（专家研判，综合ENSO/季节性降雨规律等因素，每州8点采样，按种植面积加权）",
     "sourceUrl": "https://www.cpc.ncep.noaa.gov/products/expert_assessment/mdo_summary.php",
@@ -2301,7 +2307,6 @@
           "lat": 41.5868,
           "lon": -93.625,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-93.625%2C+%22y%22%3A+41.5868%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2309,7 +2314,6 @@
           "lat": 41.9779,
           "lon": -91.6656,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-91.6656%2C+%22y%22%3A+41.9779%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2405,7 +2409,6 @@
           "lat": 46.7867,
           "lon": -92.1005,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-92.1005%2C+%22y%22%3A+46.7867%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2413,7 +2416,6 @@
           "lat": 46.358,
           "lon": -94.2008,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-94.2008%2C+%22y%22%3A+46.358%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2421,7 +2423,6 @@
           "lat": 44.9778,
           "lon": -93.265,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-93.265%2C+%22y%22%3A+44.9778%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"Persistence\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2452,7 +2453,6 @@
           "lat": 41.6764,
           "lon": -86.252,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-86.252%2C+%22y%22%3A+41.6764%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2460,7 +2460,6 @@
           "lat": 41.0793,
           "lon": -85.1394,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-85.1394%2C+%22y%22%3A+41.0793%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2519,7 +2518,6 @@
           "lat": 42.0977,
           "lon": -102.871,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-102.871%2C+%22y%22%3A+42.0977%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"Persistence\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2541,7 +2539,6 @@
           "lat": 41.1239,
           "lon": -100.7654,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-100.7654%2C+%22y%22%3A+41.1239%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"Persistence\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2549,7 +2546,6 @@
           "lat": 40.8136,
           "lon": -96.7026,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-96.7026%2C+%22y%22%3A+40.8136%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2564,7 +2560,6 @@
           "lat": 40.2013,
           "lon": -100.6254,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-100.6254%2C+%22y%22%3A+40.2013%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         }
@@ -2609,7 +2604,6 @@
           "lat": 39.3292,
           "lon": -82.1013,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-82.1013%2C+%22y%22%3A+39.3292%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2617,7 +2611,6 @@
           "lat": 39.1031,
           "lon": -84.512,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-84.512%2C+%22y%22%3A+39.1031%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2641,7 +2634,6 @@
           "lat": 39.7084,
           "lon": -91.3585,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-91.3585%2C+%22y%22%3A+39.7084%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2670,7 +2662,6 @@
           "lat": 38.627,
           "lon": -90.1994,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-90.1994%2C+%22y%22%3A+38.627%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"Persistence\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2701,7 +2692,6 @@
           "lat": 44.3114,
           "lon": -96.7984,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-96.7984%2C+%22y%22%3A+44.3114%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2737,7 +2727,6 @@
           "lat": 42.8711,
           "lon": -97.3973,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-97.3973%2C+%22y%22%3A+42.8711%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2754,7 +2743,6 @@
           "lat": 48.233,
           "lon": -101.2957,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-101.2957%2C+%22y%22%3A+48.233%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2769,7 +2757,6 @@
           "lat": 46.8083,
           "lon": -100.7837,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-100.7837%2C+%22y%22%3A+46.8083%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"Persistence\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2791,7 +2778,8 @@
           "lat": 48.1128,
           "lon": -103.621,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-103.621%2C+%22y%22%3A+48.1128%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out"
+          "httpStatus": 200,
+          "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"Persistence\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
         "point6": {
           "lat": 46.0555,
@@ -2855,7 +2843,6 @@
           "lat": 39.3475,
           "lon": -101.7104,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-101.7104%2C+%22y%22%3A+39.3475%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         },
@@ -2979,7 +2966,6 @@
           "lat": 45.8666,
           "lon": -91.2429,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-91.2429%2C+%22y%22%3A+45.8666%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
-          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"Persistence\",\"fcst_date\":\"11/30/2026\",\"target\":\"Dec 2026\"}}]}"
         }
@@ -20617,417 +20603,424 @@
   "dceM09PositionRank": {
     "available": true,
     "symbol": "M2709",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "tables": {
       "netLong": [
         {
           "rank": 1,
           "name": "国投期货",
-          "value": 39063,
-          "change": -401,
+          "value": 38834,
+          "change": -229,
           "isForeign": false
         },
         {
           "rank": 2,
           "name": "大越期货",
-          "value": 18556,
-          "change": -968,
+          "value": 18287,
+          "change": -269,
           "isForeign": false
         },
         {
           "rank": 3,
           "name": "盛达期货",
-          "value": 17921,
-          "change": 4034,
+          "value": 17642,
+          "change": -279,
           "isForeign": false
         },
         {
           "rank": 4,
-          "name": "国泰君安",
-          "value": 15991,
-          "change": -217,
+          "name": "五矿期货",
+          "value": 10710,
+          "change": 7094,
           "isForeign": false
         },
         {
           "rank": 5,
           "name": "方正中期",
-          "value": 6139,
-          "change": -836,
+          "value": 5795,
+          "change": -344,
           "isForeign": false
         },
         {
           "rank": 6,
-          "name": "五矿期货",
-          "value": 3616,
-          "change": 8444,
+          "name": "国泰君安",
+          "value": 5710,
+          "change": -10281,
           "isForeign": false
         },
         {
           "rank": 7,
-          "name": "摩根大通",
-          "value": 2949,
-          "change": -1858,
-          "isForeign": true
-        },
-        {
-          "rank": 8,
-          "name": "混沌天成",
-          "value": 2511,
-          "change": -1407,
+          "name": "格林大华",
+          "value": 4223,
+          "change": 1812,
           "isForeign": false
         },
         {
+          "rank": 8,
+          "name": "摩根大通",
+          "value": 2717,
+          "change": -232,
+          "isForeign": true
+        },
+        {
           "rank": 9,
-          "name": "格林大华",
-          "value": 2411,
-          "change": -1947,
+          "name": "混沌天成",
+          "value": 2302,
+          "change": -209,
           "isForeign": false
         },
         {
           "rank": 10,
           "name": "浙商期货",
-          "value": 930,
-          "change": -1514,
+          "value": 765,
+          "change": -165,
           "isForeign": false
         },
         {
           "rank": 11,
-          "name": "中金财富",
-          "value": 363,
-          "change": -1948,
+          "name": "中泰期货",
+          "value": 377,
+          "change": 333,
           "isForeign": false
         },
         {
           "rank": 12,
-          "name": "中泰期货",
-          "value": 44,
-          "change": -1478,
+          "name": "中金财富",
+          "value": 211,
+          "change": -152,
+          "isForeign": false
+        },
+        {
+          "rank": 13,
+          "name": "中财期货",
+          "value": 36,
+          "change": null,
           "isForeign": false
         }
       ],
       "netShort": [
         {
           "rank": 1,
-          "name": "中粮期货",
-          "value": 25558,
-          "change": -264,
+          "name": "东证期货",
+          "value": 24785,
+          "change": -438,
           "isForeign": false
         },
         {
           "rank": 2,
-          "name": "东证期货",
-          "value": 25223,
-          "change": 6972,
+          "name": "中粮期货",
+          "value": 24131,
+          "change": -1427,
           "isForeign": false
         },
         {
           "rank": 3,
           "name": "中信期货",
-          "value": 17080,
-          "change": 515,
+          "value": 19797,
+          "change": 2717,
           "isForeign": false
         },
         {
           "rank": 4,
           "name": "高盛期货",
-          "value": 14302,
-          "change": -1085,
+          "value": 13219,
+          "change": -1083,
           "isForeign": true
         },
         {
           "rank": 5,
           "name": "正信期货",
-          "value": 13434,
-          "change": -1190,
+          "value": 11071,
+          "change": -2363,
           "isForeign": false
         },
         {
           "rank": 6,
           "name": "宏源期货",
-          "value": 8501,
-          "change": -993,
+          "value": 7460,
+          "change": -1041,
           "isForeign": false
         },
         {
           "rank": 7,
           "name": "一德期货",
-          "value": 7928,
-          "change": -862,
+          "value": 6984,
+          "change": -944,
           "isForeign": false
         },
         {
           "rank": 8,
-          "name": "广发期货",
-          "value": 6817,
-          "change": -831,
+          "name": "银河期货",
+          "value": 6714,
+          "change": -9,
           "isForeign": false
         },
         {
           "rank": 9,
-          "name": "银河期货",
-          "value": 6723,
-          "change": -1172,
+          "name": "广发期货",
+          "value": 4936,
+          "change": -1881,
           "isForeign": false
         },
         {
           "rank": 10,
           "name": "新湖期货",
-          "value": 4084,
-          "change": -1366,
+          "value": 3126,
+          "change": -958,
           "isForeign": false
         },
         {
           "rank": 11,
-          "name": "永安期货",
-          "value": 3888,
-          "change": 19883,
+          "name": "华泰期货",
+          "value": 2659,
+          "change": 26,
           "isForeign": false
         },
         {
           "rank": 12,
-          "name": "华泰期货",
-          "value": 2633,
-          "change": 190,
+          "name": "南华期货",
+          "value": 2591,
+          "change": 608,
           "isForeign": false
         },
         {
           "rank": 13,
-          "name": "先融期货",
-          "value": 2096,
-          "change": -1273,
+          "name": "永安期货",
+          "value": 2269,
+          "change": -1619,
           "isForeign": false
         },
         {
           "rank": 14,
-          "name": "南华期货",
-          "value": 1983,
-          "change": -917,
-          "isForeign": false
+          "name": "瑞银期货",
+          "value": 1786,
+          "change": 1047,
+          "isForeign": true
         },
         {
           "rank": 15,
           "name": "大地期货",
-          "value": 1975,
-          "change": -89,
+          "value": 1418,
+          "change": -557,
           "isForeign": false
         },
         {
           "rank": 16,
-          "name": "瑞银期货",
-          "value": 739,
-          "change": null,
-          "isForeign": true
+          "name": "先融期货",
+          "value": 442,
+          "change": -1654,
+          "isForeign": false
         }
       ],
       "longUp": [
         {
           "rank": 1,
           "name": "五矿期货",
-          "value": 11643,
-          "change": 9994,
+          "value": 17638,
+          "change": 5995,
           "isForeign": false
         },
         {
           "rank": 2,
-          "name": "盛达期货",
-          "value": 24639,
-          "change": 6001,
+          "name": "格林大华",
+          "value": 11151,
+          "change": 2022,
           "isForeign": false
         },
         {
           "rank": 3,
-          "name": "方正中期",
-          "value": 12857,
-          "change": 1131,
+          "name": "永安期货",
+          "value": 22457,
+          "change": 1556,
           "isForeign": false
         },
         {
           "rank": 4,
-          "name": "大越期货",
-          "value": 25274,
-          "change": 999,
+          "name": "广发期货",
+          "value": 24930,
+          "change": 1303,
           "isForeign": false
         },
         {
           "rank": 5,
           "name": "中财期货",
-          "value": 5979,
-          "change": 571,
+          "value": 6964,
+          "change": 985,
           "isForeign": false
         },
         {
           "rank": 6,
-          "name": "混沌天成",
-          "value": 9229,
-          "change": 560,
+          "name": "中粮期货",
+          "value": 42585,
+          "change": 862,
           "isForeign": false
         },
         {
           "rank": 7,
-          "name": "浙商期货",
-          "value": 7648,
-          "change": 453,
+          "name": "中泰期货",
+          "value": 11647,
+          "change": 141,
           "isForeign": false
         },
         {
           "rank": 8,
-          "name": "银河期货",
-          "value": 8398,
-          "change": 257,
+          "name": "中金财富",
+          "value": 7139,
+          "change": 58,
           "isForeign": false
         },
         {
           "rank": 9,
-          "name": "永安期货",
-          "value": 20901,
-          "change": 155,
+          "name": "浙商期货",
+          "value": 7693,
+          "change": 45,
           "isForeign": false
         },
         {
           "rank": 10,
-          "name": "摩根大通",
-          "value": 9667,
-          "change": 109,
-          "isForeign": true
+          "name": "华泰期货",
+          "value": 15121,
+          "change": 24,
+          "isForeign": false
         },
         {
           "rank": 11,
-          "name": "中粮期货",
-          "value": 41723,
-          "change": 38,
+          "name": "混沌天成",
+          "value": 9230,
+          "change": 1,
           "isForeign": false
         },
         {
           "rank": 12,
-          "name": "格林大华",
-          "value": 9129,
-          "change": 20,
+          "name": "华闻期货",
+          "value": null,
+          "change": null,
           "isForeign": false
         },
         {
           "rank": 13,
-          "name": "中金财富",
-          "value": 7081,
-          "change": 19,
+          "name": "迈科期货",
+          "value": null,
+          "change": null,
           "isForeign": false
         },
         {
           "rank": 14,
-          "name": "冠通期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 15,
-          "name": "南华期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 16,
-          "name": "宏源期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 17,
-          "name": "正信期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 18,
-          "name": "先融期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 19,
-          "name": "新湖期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 20,
-          "name": "瑞银期货",
-          "value": null,
-          "change": null,
-          "isForeign": true
-        }
-      ],
-      "longDown": [
-        {
-          "rank": 1,
-          "name": "东证期货",
-          "value": 14107,
-          "change": -9585,
-          "isForeign": false
-        },
-        {
-          "rank": 2,
-          "name": "国泰君安",
-          "value": 80194,
-          "change": -1328,
-          "isForeign": false
-        },
-        {
-          "rank": 3,
-          "name": "广发期货",
-          "value": 23627,
-          "change": -1314,
-          "isForeign": false
-        },
-        {
-          "rank": 4,
-          "name": "中泰期货",
-          "value": 11506,
-          "change": -1214,
-          "isForeign": false
-        },
-        {
-          "rank": 5,
-          "name": "国投期货",
-          "value": 47005,
-          "change": -649,
-          "isForeign": false
-        },
-        {
-          "rank": 6,
-          "name": "中信期货",
-          "value": 13817,
-          "change": -578,
-          "isForeign": false
-        },
-        {
-          "rank": 7,
-          "name": "华泰期货",
-          "value": 15097,
-          "change": -391,
-          "isForeign": false
-        },
-        {
-          "rank": 8,
           "name": "招商期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
-          "rank": 9,
-          "name": "海通期货",
+          "rank": 15,
+          "name": "宏源期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
+          "rank": 16,
+          "name": "高盛期货",
+          "value": null,
+          "change": null,
+          "isForeign": true
+        },
+        {
+          "rank": 17,
+          "name": "先融期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 18,
+          "name": "正信期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 19,
+          "name": "瑞银期货",
+          "value": null,
+          "change": null,
+          "isForeign": true
+        },
+        {
+          "rank": 20,
+          "name": "大地期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        }
+      ],
+      "longDown": [
+        {
+          "rank": 1,
+          "name": "国泰君安",
+          "value": 70501,
+          "change": -9693,
+          "isForeign": false
+        },
+        {
+          "rank": 2,
+          "name": "中信期货",
+          "value": 10775,
+          "change": -3042,
+          "isForeign": false
+        },
+        {
+          "rank": 3,
+          "name": "东证期货",
+          "value": 13883,
+          "change": -224,
+          "isForeign": false
+        },
+        {
+          "rank": 4,
+          "name": "方正中期",
+          "value": 12723,
+          "change": -134,
+          "isForeign": false
+        },
+        {
+          "rank": 5,
+          "name": "银河期货",
+          "value": 8264,
+          "change": -134,
+          "isForeign": false
+        },
+        {
+          "rank": 6,
+          "name": "国投期货",
+          "value": 46931,
+          "change": -74,
+          "isForeign": false
+        },
+        {
+          "rank": 7,
+          "name": "盛达期货",
+          "value": 24570,
+          "change": -69,
+          "isForeign": false
+        },
+        {
+          "rank": 8,
+          "name": "大越期货",
+          "value": 25215,
+          "change": -59,
+          "isForeign": false
+        },
+        {
+          "rank": 9,
+          "name": "摩根大通",
+          "value": 9645,
+          "change": -22,
+          "isForeign": true
+        },
+        {
           "rank": 10,
-          "name": "国信期货",
+          "name": "新湖期货",
           "value": null,
           "change": null,
           "isForeign": false
@@ -21048,28 +21041,28 @@
         },
         {
           "rank": 13,
+          "name": "南华期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 14,
           "name": "瑞银期货",
           "value": null,
           "change": null,
           "isForeign": true
         },
         {
-          "rank": 14,
-          "name": "新湖期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
           "rank": 15,
-          "name": "先融期货",
+          "name": "正信期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
           "rank": 16,
-          "name": "正信期货",
+          "name": "先融期货",
           "value": null,
           "change": null,
           "isForeign": false
@@ -21090,14 +21083,14 @@
         },
         {
           "rank": 19,
-          "name": "南华期货",
+          "name": "招商期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
           "rank": 20,
-          "name": "冠通期货",
+          "name": "迈科期货",
           "value": null,
           "change": null,
           "isForeign": false
@@ -21109,105 +21102,105 @@
   "dceM05PositionRank": {
     "available": true,
     "symbol": "M2705",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "tables": {
       "netLong": [
         {
           "rank": 1,
           "name": "高盛期货",
-          "value": 92997,
-          "change": -3254,
+          "value": 96758,
+          "change": 3761,
           "isForeign": true
         },
         {
           "rank": 2,
           "name": "永安期货",
-          "value": 51310,
-          "change": 20991,
+          "value": 49950,
+          "change": -1360,
           "isForeign": false
         },
         {
           "rank": 3,
-          "name": "中信期货",
-          "value": 35023,
-          "change": 11473,
+          "name": "东证期货",
+          "value": 37665,
+          "change": 6622,
           "isForeign": false
         },
         {
           "rank": 4,
-          "name": "东证期货",
-          "value": 31043,
-          "change": 21792,
+          "name": "中信期货",
+          "value": 32323,
+          "change": -2700,
           "isForeign": false
         },
         {
           "rank": 5,
           "name": "国元期货",
-          "value": 28718,
-          "change": 215,
+          "value": 29719,
+          "change": 1001,
           "isForeign": false
         },
         {
           "rank": 6,
           "name": "中信建投",
-          "value": 27825,
-          "change": 715,
+          "value": 27765,
+          "change": -60,
           "isForeign": false
         },
         {
           "rank": 7,
           "name": "中泰期货",
-          "value": 22441,
-          "change": 913,
+          "value": 21928,
+          "change": -513,
           "isForeign": false
         },
         {
           "rank": 8,
           "name": "华泰期货",
-          "value": 20143,
-          "change": -2343,
+          "value": 19956,
+          "change": -187,
           "isForeign": false
         },
         {
           "rank": 9,
           "name": "国富期货",
-          "value": 14183,
-          "change": -22,
+          "value": 14774,
+          "change": 591,
           "isForeign": false
         },
         {
           "rank": 10,
           "name": "银河期货",
-          "value": 13188,
-          "change": -7057,
+          "value": 12343,
+          "change": -845,
           "isForeign": false
         },
         {
           "rank": 11,
           "name": "南华期货",
-          "value": 11627,
-          "change": 567,
+          "value": 12325,
+          "change": 698,
           "isForeign": false
         },
         {
           "rank": 12,
           "name": "宏源期货",
-          "value": 7927,
-          "change": 613,
+          "value": 8717,
+          "change": 790,
           "isForeign": false
         },
         {
           "rank": 13,
           "name": "华安期货",
-          "value": 5631,
-          "change": 685,
+          "value": 6385,
+          "change": 754,
           "isForeign": false
         },
         {
           "rank": 14,
           "name": "光大期货",
-          "value": 3568,
-          "change": -634,
+          "value": 3214,
+          "change": -354,
           "isForeign": false
         }
       ],
@@ -21215,367 +21208,360 @@
         {
           "rank": 1,
           "name": "中粮期货",
-          "value": 214329,
-          "change": 7836,
+          "value": 212746,
+          "change": -1583,
           "isForeign": false
         },
         {
           "rank": 2,
           "name": "国投期货",
-          "value": 93255,
-          "change": 3316,
+          "value": 91071,
+          "change": -2184,
           "isForeign": false
         },
         {
           "rank": 3,
           "name": "一德期货",
-          "value": 79035,
-          "change": 2762,
+          "value": 81317,
+          "change": 2282,
           "isForeign": false
         },
         {
           "rank": 4,
           "name": "广发期货",
-          "value": 66416,
-          "change": 11387,
+          "value": 63595,
+          "change": -2821,
           "isForeign": false
         },
         {
           "rank": 5,
-          "name": "摩根大通",
-          "value": 48072,
-          "change": -3398,
-          "isForeign": true
+          "name": "国泰君安",
+          "value": 51213,
+          "change": 8064,
+          "isForeign": false
         },
         {
           "rank": 6,
-          "name": "国泰君安",
-          "value": 43149,
-          "change": 174,
-          "isForeign": false
+          "name": "摩根大通",
+          "value": 49494,
+          "change": 1422,
+          "isForeign": true
         },
         {
           "rank": 7,
           "name": "五矿期货",
-          "value": 34319,
-          "change": 3231,
+          "value": 35055,
+          "change": 736,
           "isForeign": false
         },
         {
           "rank": 8,
           "name": "海通期货",
-          "value": 28489,
-          "change": 9115,
+          "value": 30176,
+          "change": 1687,
           "isForeign": false
         },
         {
           "rank": 9,
           "name": "北京首创",
-          "value": 18368,
-          "change": 2942,
+          "value": 25674,
+          "change": 7306,
           "isForeign": false
         },
         {
           "rank": 10,
           "name": "中金财富",
-          "value": 5261,
-          "change": 4264,
+          "value": 5774,
+          "change": 513,
           "isForeign": false
         },
         {
           "rank": 11,
           "name": "国贸期货",
-          "value": 2466,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 12,
-          "name": "新湖期货",
-          "value": 147,
-          "change": null,
+          "value": 3485,
+          "change": 1019,
           "isForeign": false
         }
       ],
       "longUp": [
         {
           "rank": 1,
-          "name": "东证期货",
-          "value": 166600,
-          "change": 3358,
-          "isForeign": false
+          "name": "高盛期货",
+          "value": 119561,
+          "change": 3719,
+          "isForeign": true
         },
         {
           "rank": 2,
-          "name": "国泰君安",
-          "value": 173741,
-          "change": 3013,
+          "name": "华泰期货",
+          "value": 54612,
+          "change": 19,
           "isForeign": false
         },
         {
           "rank": 3,
-          "name": "中信期货",
-          "value": 198348,
-          "change": 2977,
+          "name": "华闻期货",
+          "value": null,
+          "change": null,
           "isForeign": false
         },
         {
           "rank": 4,
-          "name": "中泰期货",
-          "value": 60862,
-          "change": 1906,
-          "isForeign": false
-        },
-        {
-          "rank": 5,
-          "name": "摩根大通",
-          "value": 37989,
-          "change": 525,
-          "isForeign": true
-        },
-        {
-          "rank": 6,
-          "name": "永安期货",
-          "value": 103983,
-          "change": 488,
-          "isForeign": false
-        },
-        {
-          "rank": 7,
-          "name": "中信建投",
-          "value": 59594,
-          "change": 375,
-          "isForeign": false
-        },
-        {
-          "rank": 8,
-          "name": "华安期货",
-          "value": 28476,
-          "change": 196,
-          "isForeign": false
-        },
-        {
-          "rank": 9,
-          "name": "中金财富",
-          "value": 23163,
-          "change": 142,
-          "isForeign": false
-        },
-        {
-          "rank": 10,
-          "name": "宏源期货",
-          "value": 30772,
-          "change": 124,
-          "isForeign": false
-        },
-        {
-          "rank": 11,
-          "name": "广发期货",
-          "value": 26469,
-          "change": 124,
-          "isForeign": false
-        },
-        {
-          "rank": 12,
-          "name": "南华期货",
-          "value": 34472,
-          "change": 78,
-          "isForeign": false
-        },
-        {
-          "rank": 13,
-          "name": "五矿期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 14,
-          "name": "徽商期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 15,
-          "name": "新湖期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 16,
           "name": "北京首创",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
-          "rank": 17,
-          "name": "一德期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 18,
+          "rank": 5,
           "name": "国贸期货",
           "value": null,
           "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 19,
-          "name": "华闻期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 20,
-          "name": "浙商期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        }
-      ],
-      "longDown": [
-        {
-          "rank": 1,
-          "name": "银河期货",
-          "value": 63492,
-          "change": -7225,
-          "isForeign": false
-        },
-        {
-          "rank": 2,
-          "name": "国投期货",
-          "value": 66155,
-          "change": -4228,
-          "isForeign": false
-        },
-        {
-          "rank": 3,
-          "name": "中粮期货",
-          "value": 43868,
-          "change": -3881,
-          "isForeign": false
-        },
-        {
-          "rank": 4,
-          "name": "高盛期货",
-          "value": 115842,
-          "change": -3743,
-          "isForeign": true
-        },
-        {
-          "rank": 5,
-          "name": "华泰期货",
-          "value": 54593,
-          "change": -2376,
           "isForeign": false
         },
         {
           "rank": 6,
-          "name": "光大期货",
-          "value": 26413,
-          "change": -1123,
+          "name": "山金期货",
+          "value": null,
+          "change": null,
           "isForeign": false
         },
         {
           "rank": 7,
-          "name": "国富期货",
-          "value": 37028,
-          "change": -511,
-          "isForeign": false
-        },
-        {
-          "rank": 8,
-          "name": "国元期货",
-          "value": 51563,
-          "change": -274,
-          "isForeign": false
-        },
-        {
-          "rank": 9,
-          "name": "海通期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 10,
-          "name": "兴证期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 11,
-          "name": "招商期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 12,
           "name": "浙商期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
-          "rank": 13,
-          "name": "华闻期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 14,
-          "name": "国贸期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 15,
-          "name": "一德期货",
-          "value": null,
-          "change": null,
-          "isForeign": false
-        },
-        {
-          "rank": 16,
+          "rank": 8,
           "name": "瑞达期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
-          "rank": 17,
-          "name": "北京首创",
+          "rank": 9,
+          "name": "招商期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
-          "rank": 18,
-          "name": "新湖期货",
+          "rank": 10,
+          "name": "大地期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
-          "rank": 19,
+          "rank": 11,
           "name": "徽商期货",
           "value": null,
           "change": null,
           "isForeign": false
         },
         {
-          "rank": 20,
+          "rank": 12,
+          "name": "新湖期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 13,
+          "name": "东方财富",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 14,
+          "name": "海通期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 15,
+          "name": "一德期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 16,
           "name": "五矿期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 17,
+          "name": "国元期货",
+          "value": 51447,
+          "change": -116,
+          "isForeign": false
+        },
+        {
+          "rank": 18,
+          "name": "宏源期货",
+          "value": 30445,
+          "change": -327,
+          "isForeign": false
+        },
+        {
+          "rank": 19,
+          "name": "中信建投",
+          "value": 59243,
+          "change": -351,
+          "isForeign": false
+        },
+        {
+          "rank": 20,
+          "name": "华安期货",
+          "value": 28113,
+          "change": -363,
+          "isForeign": false
+        }
+      ],
+      "longDown": [
+        {
+          "rank": 1,
+          "name": "国泰君安",
+          "value": 168638,
+          "change": -5103,
+          "isForeign": false
+        },
+        {
+          "rank": 2,
+          "name": "中信期货",
+          "value": 194616,
+          "change": -3732,
+          "isForeign": false
+        },
+        {
+          "rank": 3,
+          "name": "摩根大通",
+          "value": 35585,
+          "change": -2404,
+          "isForeign": true
+        },
+        {
+          "rank": 4,
+          "name": "东证期货",
+          "value": 164630,
+          "change": -1970,
+          "isForeign": false
+        },
+        {
+          "rank": 5,
+          "name": "广发期货",
+          "value": 24581,
+          "change": -1888,
+          "isForeign": false
+        },
+        {
+          "rank": 6,
+          "name": "光大期货",
+          "value": 24942,
+          "change": -1471,
+          "isForeign": false
+        },
+        {
+          "rank": 7,
+          "name": "中粮期货",
+          "value": 42495,
+          "change": -1373,
+          "isForeign": false
+        },
+        {
+          "rank": 8,
+          "name": "中泰期货",
+          "value": 59667,
+          "change": -1195,
+          "isForeign": false
+        },
+        {
+          "rank": 9,
+          "name": "永安期货",
+          "value": 102950,
+          "change": -1033,
+          "isForeign": false
+        },
+        {
+          "rank": 10,
+          "name": "国投期货",
+          "value": 65209,
+          "change": -946,
+          "isForeign": false
+        },
+        {
+          "rank": 11,
+          "name": "银河期货",
+          "value": 62676,
+          "change": -816,
+          "isForeign": false
+        },
+        {
+          "rank": 12,
+          "name": "中金财富",
+          "value": 22519,
+          "change": -644,
+          "isForeign": false
+        },
+        {
+          "rank": 13,
+          "name": "国富期货",
+          "value": 36502,
+          "change": -526,
+          "isForeign": false
+        },
+        {
+          "rank": 14,
+          "name": "南华期货",
+          "value": 34053,
+          "change": -419,
+          "isForeign": false
+        },
+        {
+          "rank": 15,
+          "name": "华安期货",
+          "value": 28113,
+          "change": -363,
+          "isForeign": false
+        },
+        {
+          "rank": 16,
+          "name": "中信建投",
+          "value": 59243,
+          "change": -351,
+          "isForeign": false
+        },
+        {
+          "rank": 17,
+          "name": "宏源期货",
+          "value": 30445,
+          "change": -327,
+          "isForeign": false
+        },
+        {
+          "rank": 18,
+          "name": "国元期货",
+          "value": 51447,
+          "change": -116,
+          "isForeign": false
+        },
+        {
+          "rank": 19,
+          "name": "一德期货",
+          "value": null,
+          "change": null,
+          "isForeign": false
+        },
+        {
+          "rank": 20,
+          "name": "海通期货",
           "value": null,
           "change": null,
           "isForeign": false
@@ -23270,40 +23256,39 @@
     "mainContract": {
       "key": "may",
       "symbol": "M2705",
-      "gross": 633306,
-      "liquidity": 998930,
+      "gross": 649600,
+      "liquidity": 1023422,
       "oi": 2065836.0
     },
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "members": {
       "高盛期货": {
-        "net": 92997,
-        "change": -3254,
+        "net": 96758,
+        "change": 3761,
         "side": "long",
         "rank": 1,
         "foreign": true,
         "history": {
-          "n": 172,
+          "n": 173,
           "since": "2026-04-13",
           "run": {
-            "direction": "down",
-            "days": 4,
-            "total": -16481,
-            "since": "2026-12-25",
+            "direction": "up",
+            "days": 1,
+            "total": 3761,
+            "since": "2026-12-31",
             "contract": "M2705"
           },
           "change5": {
-            "change": -8498,
-            "from": "2026-12-23",
-            "to": "2026-12-30",
+            "change": -12720,
+            "from": "2026-12-24",
+            "to": "2026-12-31",
             "contract": "M2705",
-            "n": 5,
-            "basis": "net"
+            "n": 5
           },
           "change20": {
-            "change": 50125,
-            "from": "2026-12-02",
-            "to": "2026-12-30",
+            "change": 47756,
+            "from": "2026-12-03",
+            "to": "2026-12-31",
             "contract": "M2705",
             "n": 20,
             "approx": 1
@@ -23311,36 +23296,34 @@
         }
       },
       "摩根大通": {
-        "net": -48072,
-        "change": 3398,
+        "net": -49494,
+        "change": -1422,
         "side": "short",
-        "rank": 5,
+        "rank": 6,
         "foreign": true,
         "history": {
-          "n": 1121,
+          "n": 1122,
           "since": "2022-01-04",
           "run": {
-            "direction": "up",
-            "days": 2,
-            "total": 7051,
-            "since": "2026-12-29",
+            "direction": "down",
+            "days": 1,
+            "total": -1422,
+            "since": "2026-12-31",
             "contract": "M2705"
           },
           "change5": {
-            "change": -2819,
-            "from": "2026-12-23",
-            "to": "2026-12-30",
+            "change": -8748,
+            "from": "2026-12-24",
+            "to": "2026-12-31",
             "contract": "M2705",
-            "n": 5,
-            "basis": "net"
+            "n": 5
           },
           "change20": {
-            "change": -32595,
-            "from": "2026-12-02",
-            "to": "2026-12-30",
+            "change": -30348,
+            "from": "2026-12-03",
+            "to": "2026-12-31",
             "contract": "M2705",
-            "n": 20,
-            "approx": 1
+            "n": 20
           }
         }
       },
@@ -23352,66 +23335,64 @@
         "foreign": true
       },
       "中粮期货": {
-        "net": -214329,
-        "change": -7836,
+        "net": -212746,
+        "change": 1583,
         "side": "short",
         "rank": 1,
         "foreign": false,
         "history": {
-          "n": 1180,
+          "n": 1181,
           "since": "2022-01-03",
           "run": {
-            "direction": "down",
+            "direction": "up",
             "days": 1,
-            "total": -7836,
-            "since": "2026-12-30",
+            "total": 1583,
+            "since": "2026-12-31",
             "contract": "M2705"
           },
           "change5": {
-            "change": 22780,
-            "from": "2026-12-23",
-            "to": "2026-12-30",
+            "change": 22453,
+            "from": "2026-12-24",
+            "to": "2026-12-31",
             "contract": "M2705",
-            "n": 5,
-            "basis": "net"
+            "n": 5
           },
           "change20": {
-            "change": -26377,
-            "from": "2026-12-02",
-            "to": "2026-12-30",
+            "change": -22719,
+            "from": "2026-12-03",
+            "to": "2026-12-31",
             "contract": "M2705",
             "n": 20
           }
         }
       },
       "国投期货": {
-        "net": -93255,
-        "change": -3316,
+        "net": -91071,
+        "change": 2184,
         "side": "short",
         "rank": 2,
         "foreign": false,
         "history": {
-          "n": 1174,
+          "n": 1175,
           "since": "2022-01-03",
           "run": {
-            "direction": "down",
+            "direction": "up",
             "days": 1,
-            "total": -3316,
-            "since": "2026-12-30",
+            "total": 2184,
+            "since": "2026-12-31",
             "contract": "M2705"
           },
           "change5": {
-            "change": 8915,
-            "from": "2026-12-23",
-            "to": "2026-12-30",
+            "change": 11038,
+            "from": "2026-12-24",
+            "to": "2026-12-31",
             "contract": "M2705",
-            "n": 5,
-            "basis": "net"
+            "n": 5
           },
           "change20": {
-            "change": -36919,
-            "from": "2026-12-02",
-            "to": "2026-12-30",
+            "change": -33634,
+            "from": "2026-12-03",
+            "to": "2026-12-31",
             "contract": "M2705",
             "n": 20
           }
@@ -23419,9 +23400,9 @@
       }
     },
     "industry": {
-      "net": -307584,
-      "change": -11152,
-      "changePct": -3.63,
+      "net": -303817,
+      "change": 3767,
+      "changePct": 1.24,
       "members": [
         "中粮期货",
         "国投期货"
@@ -23446,61 +23427,61 @@
     "source": "大商所龙虎榜(东方财富，T+1)+日线持仓量(新浪)+CFTC；主力优先用日线持仓量最大的合约，辅以龙虎榜活跃度，并保留昨日主力粘性(≥最优的85%不换月)，避免外资5日序列被换月切断",
     "trend": {
       "高盛期货": {
-        "n": 22,
+        "n": 23,
         "contract": "M2705",
         "high": 120000,
         "code": "retreating",
         "last": {
-          "d": "2026-12-30",
-          "v": 92997
+          "d": "2026-12-31",
+          "v": 96758
         },
         "run": {
-          "direction": "down",
-          "days": 4,
-          "total": -16481,
-          "since": "2026-12-25"
+          "direction": "up",
+          "days": 1,
+          "total": 3761,
+          "since": "2026-12-31"
         },
-        "dayChange": -3254,
+        "dayChange": 3761,
         "change5": {
-          "change": -8498,
-          "from": "2026-12-23",
-          "to": "2026-12-30"
+          "change": -12720,
+          "from": "2026-12-24",
+          "to": "2026-12-31"
         },
         "peak": {
           "v": 109478,
           "d": "2026-12-24"
         },
-        "drawdown": 16481,
-        "drawdownPct": 15.1,
+        "drawdown": 12720,
+        "drawdownPct": 11.6,
         "acrossHoliday": false,
         "approx": false
       },
       "摩根大通": {
-        "n": 22,
+        "n": 23,
         "contract": "M2705",
         "high": null,
-        "code": "adding",
+        "code": "flat",
         "last": {
-          "d": "2026-12-30",
-          "v": -48072
+          "d": "2026-12-31",
+          "v": -49494
         },
         "run": {
-          "direction": "up",
-          "days": 2,
-          "total": 7051,
-          "since": "2026-12-29"
+          "direction": "down",
+          "days": 1,
+          "total": -1422,
+          "since": "2026-12-31"
         },
-        "dayChange": 3398,
+        "dayChange": -1422,
         "change5": {
-          "change": -2819,
-          "from": "2026-12-23",
-          "to": "2026-12-30"
+          "change": -8748,
+          "from": "2026-12-24",
+          "to": "2026-12-31"
         },
         "peak": {
           "v": -9441,
           "d": "2026-12-01"
         },
-        "drawdown": 38631,
+        "drawdown": 40053,
         "drawdownPct": null,
         "acrossHoliday": false,
         "approx": false
@@ -23510,12 +23491,12 @@
       "code": "retreat",
       "level": "yellow",
       "short": "外资减仓中",
-      "label": "外资减仓中：高盛净多92,997手，连续4个交易日减仓累计16,481手",
+      "label": "外资减仓中：高盛净多96,758手，近5个交易日-12,720手",
       "lines": [
-        "近5个交易日高盛净多-8,498手。",
-        "距文档的12万手警戒线：已低于警戒线27,003手。",
+        "近5个交易日高盛净多-12,720手。",
+        "距文档的12万手警戒线：已低于警戒线23,242手。",
         "CFTC管理基金净多处近156周的83%分位，连续5周减少(周度数据，截至2026-12-28，未反映之后的交易日；CBOT美国市场，与国内高盛是否同向没有验证过)。",
-        "其他外资席位：摩根大通小幅加仓(连续2日累计+7,051手)，净空48,072手(摩根大通净持仓常在零附近来回，方向意义弱)。"
+        "其他外资席位：摩根大通近5日基本持平，净空49,494手(摩根大通净持仓常在零附近来回，方向意义弱)。"
       ],
       "evidence": [
         "历史检验(龙虎榜2022-01~2026-10，摩根大通+高盛+瑞银合计，v101.24 校准)：外资3日净加仓≥2万手后，未来10个交易日平均约+1.9%(约31个独立事件，胜率约68%，基准约+0.6%)，方向偏涨；但前半段(2022-24)约+3.5%、后半段(2025-26)约+0.9%，越近越弱，样本仍小；",
