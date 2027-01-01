@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T15:08:43.485150+00:00",
+  "generatedAt": "2027-01-01T15:18:38.174164+00:00",
   "cbotPrice": {
     "available": false,
     "reason": "数据解析失败: 'close'",
@@ -36,20 +36,20 @@
                 "currentTradingPeriod": {
                   "pre": {
                     "timezone": "EST",
-                    "start": 1798693200,
                     "end": 1798693200,
+                    "start": 1798693200,
                     "gmtoffset": -18000
                   },
                   "regular": {
                     "timezone": "EST",
-                    "start": 1798693200,
                     "end": 1798779540,
+                    "start": 1798693200,
                     "gmtoffset": -18000
                   },
                   "post": {
                     "timezone": "EST",
-                    "start": 1798779540,
                     "end": 1798779540,
+                    "start": 1798779540,
                     "gmtoffset": -18000
                   }
                 },
@@ -20624,7 +20624,10 @@
         "hold": 17621.0
       }
     ],
-    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
+    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟",
+    "carried": true,
+    "carriedReason": "akshare小时K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)",
+    "carriedFrom": "2027-01-01T15:08:43.485150+00:00"
   },
   "dceM09PositionRank": {
     "available": true,
@@ -23537,6 +23540,7 @@
   "carriedKeys": [
     "mysteelReserveAuction",
     "mysteelSoyImport",
-    "ndrcPoultryProfit"
+    "ndrcPoultryProfit",
+    "dceM01Min15"
   ]
 }
