@@ -1,5 +1,5 @@
 {
- "runAt": "2027-01-01 14:06 UTC",
+ "runAt": "2027-01-01 15:12 UTC",
  "jiangsu": {
   "ok": true,
   "windows": [
@@ -438,18 +438,19 @@
  "spot_daily": {
   "ok": true,
   "candidates": [
+   "2027-01-01",
    "2026-12-31",
    "2026-12-30",
-   "2026-12-29",
-   "2026-12-28"
+   "2026-12-29"
   ],
   "fetched": [],
-  "failed": {},
+  "failed": {
+   "2027-01-01": "没有返回数据(非交易日、数据还没发布或被站点限流)"
+  },
   "alreadyHad": [
    "2026-12-31",
    "2026-12-30",
-   "2026-12-29",
-   "2026-12-28"
+   "2026-12-29"
   ]
  },
  "refresh": {
@@ -462,8 +463,8 @@
   "contracts": {
    "ok": true,
    "updated": [
-    "M2612",
     "M2701",
+    "M2703",
     "M2705",
     "M2707",
     "M2708",
@@ -472,14 +473,13 @@
     "M2712"
    ],
    "keptOld": [],
-   "failed": {
-    "M2703": "akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)"
-   },
+   "failed": {},
    "missing": [
     "M2704",
     "M2706",
     "M2801",
-    "M2803"
+    "M2803",
+    "M2804"
    ]
   }
  },
