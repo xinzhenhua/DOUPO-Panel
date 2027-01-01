@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T05:38:45.960237+00:00",
+  "generatedAt": "2027-01-01T06:37:38.303938+00:00",
   "cbotPrice": {
     "available": false,
     "reason": "数据解析失败: 'close'",
@@ -1159,8 +1159,29 @@
     "reason": "没有取到任何合约的CBOT美豆价或榨利卡盘面价，成本锚不计算"
   },
   "brazilPlantingProgress": {
-    "available": false,
-    "reason": "CONAB接口调用失败: SourceUnavailableError: conab unavailable: ConnectTimeout:  after 3 retries"
+    "available": true,
+    "safra": "2026/27",
+    "weekLabel": "2026-12-25",
+    "pctCurrent": 96.01,
+    "pctYearAgo": 96.63,
+    "pctPrevWeek": 95.44,
+    "pctFiveYearAvg": 97.38,
+    "source": "CONAB(巴西农业部旗下国家商品供应公司)每周播种进度报告，经agrobr库解析(httpx+xlsx，非浏览器)",
+    "sourceUrl": "https://www.gov.br/conab",
+    "history": {
+      "n": 11,
+      "minPoints": 12,
+      "asOf": "2026-12-25",
+      "since": "2026-10-09",
+      "percentile": null,
+      "min": 15.6,
+      "max": 95.44,
+      "median": 75.02,
+      "seasonal": null,
+      "cohort": null,
+      "sparse": null,
+      "window": null
+    }
   },
   "droughtMonitor": {
     "available": true,
@@ -8042,7 +8063,10 @@
         "hold": 514429.0
       }
     ],
-    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
+    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟",
+    "carried": true,
+    "carriedReason": "akshare小时K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)",
+    "carriedFrom": "2027-01-01T05:38:45.960237+00:00"
   },
   "dceM05Daily": {
     "available": true,
@@ -13936,7 +13960,10 @@
         "hold": 2030530.0
       }
     ],
-    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟"
+    "source": "新浪财经(经akshare库获取)，非官方实时数据，可能有几秒到几分钟延迟",
+    "carried": true,
+    "carriedReason": "akshare小时K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10)",
+    "carriedFrom": "2027-01-01T05:38:45.960237+00:00"
   },
   "dceM01Daily": {
     "available": true,
@@ -23513,6 +23540,8 @@
   "carriedKeys": [
     "mysteelReserveAuction",
     "mysteelSoyImport",
-    "ndrcPoultryProfit"
+    "ndrcPoultryProfit",
+    "dceM09Min15",
+    "dceM05Min15"
   ]
 }
