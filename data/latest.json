@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T21:18:08.923402+00:00",
+  "generatedAt": "2027-01-01T21:42:23.174181+00:00",
   "cbotPrice": {
     "available": false,
     "reason": "数据解析失败: 'close'",
@@ -1062,34 +1062,8 @@
       }
     },
     "jan": {
-      "available": true,
-      "contractMonth": 1,
-      "date": "2026-12-31",
-      "datesAligned": true,
-      "mealSymbol": "M2701",
-      "mealPrice": 3059.0,
-      "oilSymbol": "Y2701",
-      "oilPrice": 8296.0,
-      "beanSymbol": "B2701",
-      "beanPrice": 3780.0,
-      "grossMargin": 156.1,
-      "yieldMeal": 0.785,
-      "yieldOil": 0.185,
-      "source": "DCE豆粕/豆油/豆二盘面价格(新浪财经，经akshare获取)算出的盘面毛利，未扣加工费",
-      "history": {
-        "n": 645,
-        "minPoints": 12,
-        "asOf": "2026-12-31",
-        "since": "2019-08-01",
-        "percentile": 55.9,
-        "min": -2.9,
-        "max": 264.6,
-        "median": 146.2,
-        "seasonal": null,
-        "cohort": null,
-        "sparse": null,
-        "window": null
-      }
+      "available": false,
+      "reason": "以下合约价格缺失，无法计算压榨利润: 豆粕M2701(akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10))"
     }
   },
   "termSpreads": {
