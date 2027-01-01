@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T03:08:10.164477+00:00",
+  "generatedAt": "2027-01-01T05:38:45.960237+00:00",
   "cbotPrice": {
     "available": false,
     "reason": "数据解析失败: 'close'",
@@ -33,20 +33,20 @@
                 "currentTradingPeriod": {
                   "pre": {
                     "timezone": "EST",
-                    "end": 1798693200,
                     "start": 1798693200,
+                    "end": 1798693200,
                     "gmtoffset": -18000
                   },
                   "regular": {
                     "timezone": "EST",
-                    "end": 1798779540,
                     "start": 1798693200,
+                    "end": 1798779540,
                     "gmtoffset": -18000
                   },
                   "post": {
                     "timezone": "EST",
-                    "end": 1798779540,
                     "start": 1798779540,
+                    "end": 1798779540,
                     "gmtoffset": -18000
                   }
                 },
@@ -1159,29 +1159,8 @@
     "reason": "没有取到任何合约的CBOT美豆价或榨利卡盘面价，成本锚不计算"
   },
   "brazilPlantingProgress": {
-    "available": true,
-    "safra": "2026/27",
-    "weekLabel": "2026-12-25",
-    "pctCurrent": 96.01,
-    "pctYearAgo": 96.63,
-    "pctPrevWeek": 95.44,
-    "pctFiveYearAvg": 97.38,
-    "source": "CONAB(巴西农业部旗下国家商品供应公司)每周播种进度报告，经agrobr库解析(httpx+xlsx，非浏览器)",
-    "sourceUrl": "https://www.gov.br/conab",
-    "history": {
-      "n": 11,
-      "minPoints": 12,
-      "asOf": "2026-12-25",
-      "since": "2026-10-09",
-      "percentile": null,
-      "min": 15.6,
-      "max": 95.44,
-      "median": 75.02,
-      "seasonal": null,
-      "cohort": null,
-      "sparse": null,
-      "window": null
-    }
+    "available": false,
+    "reason": "CONAB接口调用失败: SourceUnavailableError: conab unavailable: ConnectTimeout:  after 3 retries"
   },
   "droughtMonitor": {
     "available": true,
