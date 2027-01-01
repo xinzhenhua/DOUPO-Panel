@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T11:37:41.343976+00:00",
+  "generatedAt": "2027-01-01T13:08:09.257546+00:00",
   "cbotPrice": {
     "available": false,
     "reason": "数据解析失败: 'close'",
@@ -23,7 +23,10 @@
                 "timezone": "EST",
                 "exchangeTimezoneName": "America/New_York",
                 "regularMarketPrice": 342.2,
+                "regularMarketChangePercent": -0.146,
                 "fulldayPrice": 342.2,
+                "fulldayChange": -0.5,
+                "fulldayChangePercent": -0.146,
                 "fiftyTwoWeekHigh": 377.6,
                 "fiftyTwoWeekLow": 286.4,
                 "longName": "Soybean Meal Futures",
@@ -33,20 +36,20 @@
                 "currentTradingPeriod": {
                   "pre": {
                     "timezone": "EST",
-                    "end": 1798693200,
                     "start": 1798693200,
+                    "end": 1798693200,
                     "gmtoffset": -18000
                   },
                   "regular": {
                     "timezone": "EST",
-                    "end": 1798779540,
                     "start": 1798693200,
+                    "end": 1798779540,
                     "gmtoffset": -18000
                   },
                   "post": {
                     "timezone": "EST",
-                    "end": 1798779540,
                     "start": 1798779540,
+                    "end": 1798779540,
                     "gmtoffset": -18000
                   }
                 },
@@ -2009,21 +2012,9 @@
             "outlookLabel": "预计无旱",
             "targetPeriod": "Jan 2027",
             "forecastDate": "12/31/2026"
-          },
-          {
-            "outlook": "No_Drought",
-            "outlookLabel": "预计无旱",
-            "targetPeriod": "Jan 2027",
-            "forecastDate": "12/31/2026"
-          },
-          {
-            "outlook": "No_Drought",
-            "outlookLabel": "预计无旱",
-            "targetPeriod": "Jan 2027",
-            "forecastDate": "12/31/2026"
           }
         ],
-        "totalPoints": 8,
+        "totalPoints": 6,
         "worseningCount": 0,
         "worseningPct": 0.0,
         "dominantOutlook": "No_Drought",
@@ -2706,7 +2697,7 @@
           "lon": -97.1152,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-97.1152%2C+%22y%22%3A+44.8996%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"12/31/2026\",\"target\":\"Jan 2027\"}}]}"
+          "rawSnippet": "{\"status\":\"error\",\"messages\":[\"Could not access any server machines. Please contact your system administrator.  \"]}"
         },
         "point4": {
           "lat": 43.7094,
@@ -2734,7 +2725,7 @@
           "lon": -100.351,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-100.351%2C+%22y%22%3A+44.3683%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
           "httpStatus": 200,
-          "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"No_Drought\",\"fcst_date\":\"12/31/2026\",\"target\":\"Jan 2027\"}}]}"
+          "rawSnippet": "{\"status\":\"error\",\"messages\":[\"Could not access any server machines. Please contact your system administrator.  \"]}"
         }
       },
       "ND": {
@@ -2858,6 +2849,7 @@
           "lat": 43.6211,
           "lon": -84.228,
           "url": "https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/cpc_drought_outlk/MapServer/1/query?geometry=%7B%22x%22%3A+-84.228%2C+%22y%22%3A+43.6211%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=outlook%2Cfcst_date%2Ctarget&returnGeometry=false&f=json",
+          "error": "The read operation timed out",
           "httpStatus": 200,
           "rawSnippet": "{\"displayFieldName\":\"outlook\",\"fieldAliases\":{\"outlook\":\"Outlook\",\"fcst_date\":\"Forecast Date\",\"target\":\"Target\"},\"fields\":[{\"name\":\"outlook\",\"type\":\"esriFieldTypeString\",\"alias\":\"Outlook\",\"length\":254},{\"name\":\"fcst_date\",\"type\":\"esriFieldTypeString\",\"alias\":\"Forecast Date\",\"length\":254},{\"name\":\"target\",\"type\":\"esriFieldTypeString\",\"alias\":\"Target\",\"length\":254}],\"features\":[{\"attributes\":{\"outlook\":\"Persistence\",\"fcst_date\":\"12/31/2026\",\"target\":\"Jan 2027\"}}]}"
         },
