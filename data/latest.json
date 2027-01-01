@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T13:57:18.857719+00:00",
+  "generatedAt": "2027-01-01T14:08:15.719965+00:00",
   "cbotPrice": {
     "available": false,
     "reason": "数据解析失败: 'close'",
@@ -947,7 +947,10 @@
       "cohort": null,
       "sparse": null,
       "window": null
-    }
+    },
+    "carried": true,
+    "carriedReason": "生猪价格(外三元)获取失败: akshare猪粮比/生猪产能接口调用失败(已重试2次): HTTPSConnectionPool(host='xt.yangzhu.vip', port=443): Max retries exceeded with url: /data/getzhujiahitsdata?ptype=1&areano=-1&datetype=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='xt.yangzhu.vip', port=443) at 0x7faf4a48c510>, 'Connection to x",
+    "carriedFrom": "2027-01-01T13:57:18.857719+00:00"
   },
   "sowInventory": {
     "available": true,
@@ -1027,12 +1030,69 @@
       }
     },
     "may": {
-      "available": false,
-      "reason": "以下合约价格缺失，无法计算压榨利润: 豆粕M2705(akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10))"
+      "available": true,
+      "contractMonth": 5,
+      "date": "2026-12-31",
+      "datesAligned": true,
+      "mealSymbol": "M2705",
+      "mealPrice": 2884.0,
+      "oilSymbol": "Y2705",
+      "oilPrice": 8216.0,
+      "beanSymbol": "B2705",
+      "beanPrice": 3586.0,
+      "grossMargin": 197.9,
+      "yieldMeal": 0.785,
+      "yieldOil": 0.185,
+      "source": "DCE豆粕/豆油/豆二盘面价格(新浪财经，经akshare获取)算出的盘面毛利，未扣加工费",
+      "history": {
+        "n": 660,
+        "minPoints": 12,
+        "asOf": "2026-12-31",
+        "since": "2018-12-03",
+        "percentile": 87.1,
+        "min": 39.0,
+        "max": 238.2,
+        "median": 142.75,
+        "seasonal": {
+          "month": 12,
+          "n": 176,
+          "percentile": 88.6,
+          "median": 119.95
+        },
+        "cohort": null,
+        "sparse": null,
+        "window": null
+      }
     },
     "jan": {
-      "available": false,
-      "reason": "以下合约价格缺失，无法计算压榨利润: 豆二B2701(akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10))"
+      "available": true,
+      "contractMonth": 1,
+      "date": "2026-12-31",
+      "datesAligned": true,
+      "mealSymbol": "M2701",
+      "mealPrice": 3059.0,
+      "oilSymbol": "Y2701",
+      "oilPrice": 8296.0,
+      "beanSymbol": "B2701",
+      "beanPrice": 3780.0,
+      "grossMargin": 156.1,
+      "yieldMeal": 0.785,
+      "yieldOil": 0.185,
+      "source": "DCE豆粕/豆油/豆二盘面价格(新浪财经，经akshare获取)算出的盘面毛利，未扣加工费",
+      "history": {
+        "n": 645,
+        "minPoints": 12,
+        "asOf": "2026-12-31",
+        "since": "2019-08-01",
+        "percentile": 55.9,
+        "min": -2.9,
+        "max": 264.6,
+        "median": 146.2,
+        "seasonal": null,
+        "cohort": null,
+        "sparse": null,
+        "window": null
+      }
     }
   },
   "termSpreads": {
@@ -1041,8 +1101,36 @@
       "reason": "以下合约价格缺失，无法计算月差: 远月M2801(新浪没有合约M2801的数据(远月尚未上市，或太久以前已下市))"
     },
     "may": {
-      "available": false,
-      "reason": "以下合约价格缺失，无法计算月差: 远月M2709(akshare日K线接口调用失败: HTTPSConnectionPool(host='stock2.finance.sina.com.cn', port=443): Read timed out. (read timeout=10))"
+      "available": true,
+      "contractMonth": 5,
+      "date": "2026-12-31",
+      "datesAligned": true,
+      "nearSymbol": "M2705",
+      "nearPrice": 2884.0,
+      "farSymbol": "M2709",
+      "farPrice": 3001.0,
+      "spread": -117.0,
+      "spreadPct": -4.06,
+      "source": "DCE豆粕近远月合约盘面价格(新浪财经，经akshare获取)",
+      "history": {
+        "n": 660,
+        "minPoints": 12,
+        "asOf": "2026-12-31",
+        "since": "2018-12-03",
+        "percentile": 11.4,
+        "min": -6.53,
+        "max": 4.74,
+        "median": -1.94,
+        "seasonal": {
+          "month": 12,
+          "n": 176,
+          "percentile": 17.6,
+          "median": -1.67
+        },
+        "cohort": null,
+        "sparse": null,
+        "window": null
+      }
     },
     "jan": {
       "available": true,
@@ -23450,6 +23538,7 @@
     }
   },
   "carriedKeys": [
+    "hogRatio",
     "mysteelReserveAuction",
     "mysteelSoyImport",
     "ndrcPoultryProfit"
